@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="bn"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"><meta name="robots" content="noindex, nofollow, noarchive"><title>RUDRAJIT PODDER OMI</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Hind+Siliguri:wght@500;600;700&family=Orbitron:wght@700;800;900&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg-dark:#040308;--bg-card:rgba(14,12,26,.85);--text-main:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Syne','Hind Siliguri',sans-serif}
+body{background-color:var(--bg-dark);background-image:radial-gradient(circle at 15% 15%,rgba(255,0,128,.25) 0%,transparent 45%),radial-gradient(circle at 85% 20%,rgba(0,240,255,.22) 0%,transparent 45%),radial-gradient(circle at 50% 90%,rgba(255,174,0,.22) 0%,transparent 50%),linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);background-size:100% 100%,100% 100%,100% 100%,34px 34px,34px 34px;color:var(--text-main);min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:20px;overflow-x:hidden}
+.wrapper{width:100%;max-width:1000px;margin:auto;display:flex;flex-direction:column;gap:26px}
+@keyframes flowRainbow{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+@keyframes pulseGlow{0%,100%{filter:drop-shadow(0 0 8px rgba(255,0,128,.85)) drop-shadow(0 0 18px rgba(0,240,255,.65))}50%{filter:drop-shadow(0 0 14px rgba(255,200,0,.95)) drop-shadow(0 0 26px rgba(168,85,247,.85))}}
+.rainbow-text{background:linear-gradient(90deg,#ff2a85,#ff8c00,#ffe600,#00ff9d,#00e5ff,#b829ff,#ff2a85);background-size:300% 300%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:flowRainbow 4s linear infinite,pulseGlow 3s ease-in-out infinite}
+.rainbow-subtext{background:linear-gradient(90deg,#00f5d4,#ffbe0b,#ff006e,#8338ec,#3a86ff,#00f5d4);background-size:300% 300%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:flowRainbow 5.5s linear infinite;filter:drop-shadow(0 0 8px rgba(0,229,255,.45))}
+.header,.seg-card,.col-card,.exam-interface{position:relative;background:var(--bg-card);overflow:hidden}
+.header::before,.seg-card::before,.col-card::before,.exam-interface::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:2.5px;background:linear-gradient(120deg,#ff2a85,#ffae00,#00ff9d,#00e5ff,#a855f7,#ff2a85);background-size:300% 300%;animation:flowRainbow 4s linear infinite;-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.col-card::before{padding:1.5px}
+.header{backdrop-filter:blur(22px);border-radius:26px;padding:26px 30px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:18px;box-shadow:0 20px 55px rgba(0,0,0,.85),0 0 40px rgba(255,42,133,.25)}
+.brand{display:flex;align-items:center;gap:20px;cursor:pointer}
+.logo-wrap{position:relative;padding:3px;border-radius:20px;background:linear-gradient(135deg,#ff2a85,#ffae00,#00e5ff,#a855f7);background-size:300% 300%;animation:flowRainbow 3.5s linear infinite;box-shadow:0 0 28px rgba(255,107,0,.7),0 0 45px rgba(0,229,255,.45);transition:transform .3s}
+.brand:hover .logo-wrap{transform:scale(1.07) rotate(-2deg)}
+.logo{display:block;width:76px;height:76px;border-radius:17px;object-fit:cover}
+.brand-title{font-family:'Cinzel Decorative','Orbitron',sans-serif;font-size:26px;font-weight:900;letter-spacing:1.5px;margin-bottom:6px}
+.brand-sub{font-size:14px;font-weight:700;line-height:1.55}
+.header-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.db-badge,.scope-badge{font-size:12px;font-weight:800;padding:7px 14px;border-radius:999px}
+.db-badge{background:rgba(16,185,129,.16);color:#6ee7b7;border:1px solid rgba(16,185,129,.55);text-shadow:0 0 10px rgba(52,211,153,.8)}
+.scope-badge{background:rgba(255,42,133,.2);color:#ffd166;border:1px solid rgba(255,174,0,.65);text-shadow:0 0 10px rgba(255,174,0,.8)}
+.btn{border:none;border-radius:13px;padding:11px 20px;font-size:13.5px;font-weight:800;cursor:pointer;transition:all .25s;display:inline-flex;align-items:center;justify-content:center;gap:7px;text-decoration:none}
+.btn:hover:not(:disabled){transform:translateY(-2px)}
+.btn:disabled{opacity:.35;cursor:not-allowed;transform:none}
+.btn-rainbow{background:linear-gradient(90deg,#ff2a85,#ff8c00,#00e5ff,#a855f7,#ff2a85);background-size:300% 300%;animation:flowRainbow 4s linear infinite;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.75);box-shadow:0 0 24px rgba(255,42,133,.6),0 0 36px rgba(0,229,255,.35)}
+.btn-orange{background:linear-gradient(135deg,#ff6b00,#ffae00);color:#09090b;box-shadow:0 0 22px rgba(255,107,0,.65)}
+.btn-cyber{background:linear-gradient(135deg,#7c3aed,#ec4899);color:#fff;box-shadow:0 0 20px rgba(236,72,153,.55)}
+.btn-emerald{background:linear-gradient(135deg,#10b981,#00e5ff);color:#042f2e;box-shadow:0 0 20px rgba(16,185,129,.55)}
+.btn-share{background:linear-gradient(135deg,#00e5ff,#6366f1);color:#fff;box-shadow:0 0 18px rgba(0,229,255,.55)}
+.btn-danger{background:rgba(239,68,68,.22);color:#fca5a5;border:1px solid rgba(239,68,68,.6)}
+.btn-danger:hover{background:#ef4444;color:#fff}
+.btn-glass{background:rgba(255,255,255,.08);color:#f8fafc;border:1px solid rgba(0,229,255,.35)}
+.btn-glass:hover:not(:disabled){background:rgba(255,42,133,.22);border-color:#ffae00}
+.btn-sm{padding:6px 12px;font-size:12px;border-radius:9px}
+.home-row{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+@media(max-width:680px){.home-row{gap:10px}.seg-card{padding:20px 10px!important}.seg-title{font-size:15px!important}}
+.seg-card{backdrop-filter:blur(18px);border-radius:24px;padding:32px 22px;cursor:pointer;transition:all .3s;box-shadow:0 14px 38px rgba(0,0,0,.75);display:flex;flex-direction:column;align-items:flex-start}
+.seg-card:hover{transform:translateY(-7px) scale(1.02);box-shadow:0 20px 48px rgba(255,42,133,.35),0 0 30px rgba(0,229,255,.3)}
+.seg-icon{width:54px;height:54px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:26px;margin-bottom:16px;background:linear-gradient(135deg,rgba(255,42,133,.25),rgba(0,229,255,.2));border:1px solid rgba(255,174,0,.6);box-shadow:0 0 22px rgba(255,42,133,.45)}
+.seg-title,.glow-item-title,.breadcrumb span{background:linear-gradient(90deg,#ffbe0b,#ff006e,#00f5d4,#8338ec,#ffbe0b);background-size:300% 300%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:flowRainbow 4s linear infinite}
+.seg-title{font-family:'Orbitron','Hind Siliguri',sans-serif;font-size:22px;font-weight:900;filter:drop-shadow(0 0 10px rgba(255,0,110,.75))}
+.single-col{display:flex;flex-direction:column;gap:15px}
+.col-card{border-radius:20px;padding:18px 24px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;cursor:pointer;transition:all .25s;box-shadow:0 10px 28px rgba(0,0,0,.65)}
+.col-card:hover{background:rgba(26,20,44,.95);transform:translateX(6px);box-shadow:0 14px 36px rgba(255,42,133,.3)}
+.col-card.dragging,.seg-card.dragging{opacity:.45;transform:scale(.98)}
+.col-card.drag-over,.seg-card.drag-over{outline:2px dashed #00f5d4;outline-offset:3px;background:rgba(0,245,212,.12)!important}
+.drag-grip{cursor:grab;color:#7dd3fc;font-size:16px;padding:4px 6px;border-radius:8px;background:rgba(255,255,255,.06);user-select:none}
+.drag-grip:active{cursor:grabbing}
+.glow-item-title{font-size:18px;font-weight:800;filter:drop-shadow(0 0 8px rgba(0,245,212,.6))}
+.folder-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:4px;font-size:12px;color:#94a3b8;font-weight:700}
+.path-pill{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:10px;background:rgba(0,229,255,.1);border:1px solid rgba(0,229,255,.3);color:#7dd3fc;font-size:12px;font-weight:700;margin-bottom:12px}
+.exam-interface{border-radius:26px;padding:40px 30px;text-align:center;max-width:580px;margin:10px auto;box-shadow:0 22px 60px rgba(0,0,0,.85),0 0 42px rgba(255,42,133,.3)}
+.exam-pill{display:none;padding:7px 18px;border-radius:999px;font-family:'Orbitron',sans-serif;font-size:11.5px;font-weight:800;letter-spacing:1.5px;background:rgba(255,42,133,.22);color:#ffd166;border:1px solid rgba(255,174,0,.6);margin-bottom:18px}
+.exam-interface h2{font-size:27px;font-weight:900;margin-bottom:14px}
+.exam-interface p{font-size:15px;color:#e2e8f0;line-height:1.7;margin-bottom:28px}
+.admin-box{background:rgba(16,13,28,.96);border:1px solid rgba(255,174,0,.55);border-radius:22px;padding:22px;box-shadow:0 14px 38px rgba(0,0,0,.7),0 0 25px rgba(255,42,133,.2)}
+.admin-box h3{font-size:16.5px;margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.form-row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.input{flex:1;min-width:190px;background:rgba(0,0,0,.6);border:1px solid rgba(0,229,255,.35);border-radius:12px;padding:11px 14px;color:#fff;font-size:14px;outline:none}
+.input:focus{border-color:#ff2a85;box-shadow:0 0 16px rgba(255,42,133,.45)}
+.topbar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.breadcrumb{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:16px;font-weight:800;color:#94a3b8}
+.breadcrumb span{cursor:pointer}.breadcrumb span:hover{text-decoration:underline}
+.badge{padding:4px 10px;border-radius:7px;font-size:11px;font-weight:800}
+.badge-exam{background:rgba(255,107,0,.25);color:#ffd166;border:1px solid rgba(255,174,0,.55)}
+.badge-pdf{background:rgba(236,72,153,.25);color:#f9a8d4;border:1px solid rgba(236,72,153,.55)}
+.badge-open{background:rgba(16,185,129,.25);color:#6ee7b7}.badge-lock{background:rgba(148,163,184,.25);color:#e2e8f0}
+.empty-state{background:var(--bg-card);border:1px dashed rgba(0,229,255,.45);border-radius:20px;padding:38px 20px;text-align:center;font-size:16px;font-weight:700}
+.modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.8);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:16px;z-index:100}
+.modal-backdrop.active{display:flex}
+.modal{background:#100e1c;border:1.5px solid #ff2a85;border-radius:24px;padding:28px;width:100%;max-width:470px;box-shadow:0 24px 60px rgba(0,0,0,.9),0 0 35px rgba(255,42,133,.4)}
+.modal h3{font-size:20px;margin-bottom:10px}.modal p{font-size:13.5px;color:#cbd5e1;margin-bottom:14px;line-height:1.6}
+.share-box{background:rgba(0,0,0,.65);border:1px solid rgba(0,229,255,.5);border-radius:12px;padding:12px;font-size:12px;color:#7dd3fc;word-break:break-all;margin-bottom:14px;max-height:95px;overflow-y:auto}
+.pdf-frame{width:100%;height:75vh;border-radius:16px;border:1.5px solid #00e5ff;background:#fff}
+.exam-window{display:flex;flex-direction:column;gap:12px;background:var(--bg-card);border:1.5px solid rgba(0,229,255,.55);border-radius:22px;padding:16px;box-shadow:0 20px 55px rgba(0,0,0,.85),0 0 36px rgba(0,229,255,.22)}
+.exam-window:fullscreen{padding:14px;border-radius:0;background:#040308}
+.exam-window:fullscreen .pdf-frame{height:calc(100vh - 95px)!important}
+.exam-status-bar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:8px 14px;border-radius:12px;background:rgba(0,229,255,.09);border:1px solid rgba(0,229,255,.28);font-size:13px;font-weight:700;color:#e2e8f0}
+.exam-countdown{color:#ffd166;font-family:'Orbitron','Hind Siliguri',sans-serif;font-weight:800}
+.toast{position:fixed;bottom:22px;right:22px;background:linear-gradient(90deg,#ff2a85,#ff8c00,#00e5ff);color:#fff;font-weight:800;padding:12px 22px;border-radius:14px;font-size:13.5px;display:none;z-index:200;box-shadow:0 12px 28px rgba(0,0,0,.65)}
+.res-modal{max-width:860px!important;max-height:90vh;overflow-y:auto}
+.res-table-wrap{overflow-x:auto;border:1px solid rgba(0,229,255,.3);border-radius:14px;margin-top:12px;background:rgba(0,0,0,.45)}
+.res-table{width:100%;border-collapse:collapse;font-size:13px;text-align:left}
+.res-table th{background:rgba(255,42,133,.16);color:#ffd166;padding:10px 12px;font-weight:800;border-bottom:1px solid rgba(255,255,255,.12);white-space:nowrap}
+.res-table td{padding:10px 12px;border-bottom:1px solid rgba(255,255,255,.07);color:#f1f5f9;vertical-align:middle}
+.res-table tr:hover td{background:rgba(255,255,255,.04)}
+</style></head>
+<body>
+<div class="wrapper">
+<header class="header"><div class="brand" onclick="handleBrandClick()"><div class="logo-wrap"><img class="logo" src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBQYFBAYGBQYHBwYIChAKCgkJChQODwwQFxQYGBcUFhYaHSUfGhsjHBYWICwgIyYnKSopGR8tMC0oMCUoKSj/2wBDAQcHBwoIChMKChMoGhYaKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCj/wAARCAB4AHgDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDHA5qRfekApwFeK2ewoiNHnkUzZVhPenNFkZWlzFcpWC0u2pQtOCcUuYfKQheavWoyKg2GrdovNZykUoj5o+OKoyLya2JY/krOkTk1MZDlEpFaTbxU5XmmkVqpkOJARSFamIppFUpEuJAy0U9hRV8xLiSgUuKDwaUHBrHmN+UVVqxEKiDKFyTgDqagnvobZWlkkTZjghs1DbZSjY0DGpOB96mhVzjIz6ZrhfEni5Fcw2LlmyMsjEDj3rAv/Eeq3d1FdxypDPGMKY0xx6HPWtI0ZPfQl1Io9cEeelTwJhhXlun/ABD1O3kVb+1guF6ErlG/qP0r0zw9qdrrVgl3ZMSucMh+8jehrGrTnTV2aU5Rnsa8keYgazZo+tbyJuhxWbcw4auaEzRxuZTJg1Ey1ekTmoHXFbqRm4lVl5pjDFTkUxhVqRPKV2oqRwBRV8xPKNJpAcmlam5qGzblJo/asDx2sMHh64upUj84AJGQuDkn1/Wt6M81z/xLQv4Smb+5LGf1x/WnS/iJCmrQbPK7d1Y89a1LcDjBrDiq/byMuPSvSnE4oM1pbRJo8j7wrQ8G6nNoWtxuSfs0pCTL2K+v1HWs+1nzjNa1vZpdYxjNclSVotS2OmELu6PVL67/ALcddK0mXKlszToeAB6GuV13VNf8MalBHesLqyUEKzD/AFq+7ddw/wC5rrfhnpt3p8LyyWpa2mwu/GD+HtUPjjw/rur28kqhTApO21HBwO+D1P615NGvBVOR7HdOi3G63ItH1ez1u2M9izHacOjDDIfQ1ZkjrzHw9fSeHNTaZ1ZoXGyaPoSP8RXp9rdQX9pHc2jiSGQZBH8j6GuirHkemxjDVa7lZ0A61Xc4NXJVNU5BSjIHEgkaimy0VsmZtHO+HfEkWo6cs148EEoX5gWxk88gHtVrRNetNYmuUtN+IccsMbs55HtxXlFpfQxaVPbtExuGYFJAcYA7Gl07UZrIu8E0sMhAA8s43HP8XrXoSwqd7HJHFNWTPaLm+t7KIyXUyRJ/tHGfp615p4/uZX12QxXMj2s8SMqhjtx6Y+ozWbf39xq7xzXtwGdRtAI2hfoBUp08XEUbtI6RINrO68KcZx19qVKiqTu3qXUquqrJGREKuRLUO1VYgHIzwaswHnpW0mZwRct15rrfDCj7XEGIwWH3un41y9upOM8V23hHSXvCs5kEdsGKswPzZA7D8a83F6wPQw2jPq7wDBYy6QrxCKUjC8AYAA4wKzPiG1hp2J5HSPcpLD1+grgPDNxLpmDY30yMB/F0P5UmvyHUJml1OZp2P8IJA/xryFiFKgqEoLmT3NI4KUMQ63Pp2PCfFM32nUrqcjHmyM+PTJrL0fXr7RLgvZyZjb78T8q34evvXrd/4b0a6yTbHPtI3+NcD488O2mmJBPp6yIsjFGQksBxnOT/ACr18PWhNKm0YV6co++jrdA8RW2vWzNEDHOmPMibqPcHuKuynrXhhaWCQPE7o4OQynBFes6Fqq6ppMNwGHmY2yj0Ydf8aVbD+z96OwUa3tPde5flNFQSPRUJFs8IWpV60wKfxFIz7Tgdf5V7rPDRaDKn3uvpQ9xJLhWY7R0GaqKSxyc5qzEMdahm0SeIdKuxOqDmqHmgdKQSZNZSjc2jKxq/aSTweK63wDqM6X0ltuYwMhcjspHeuCR+a1tHu5LeVvLkZCwxlTisatJSi0b0qnLJM9vtb7YQSwA9zUl/qcLgKsql/QGvK7a/lmZfOmZgOBuOa09Rw1luVscda8p4aKlZnf7d2vY64X+1uTxUdzJaapBNaSEOCMMvp7j3Fec2mu3NrOPOZp4MYxnp+NbOiXqfbWkiZ2E4LdSdpznBHat3hnHVGftlLQ5nV7AW15PATu8tiufWs22mutNuBNZysjA5K54b2I712Pim3BnW6GNsvyt7MB/WuWuYcZIrspzurM4qkLPQ9CguRc2kU68LIgYD0zRXL+ENQKyNYTNlWy0Wex7j+tFZOHK7HRGfMrmb4j02DT9LkmW08uTIVWyeM964wDJr0XxpLH/wjreapSVpECjPU9f5ZrzkvjpXpwbaPIlZMlBC0vmZqvnmnA1VgUiwrVIpxVYGpFapaLTLaNzVqOTHfpWeh9amRuazkjaMjcs52aRSxrqnlEmnke1cRZyfOvNdLFMfs/tiuCvC7TOujPRpnMXxKTNgkc8U+31e4t8eU5TH909+9Jq4xKWFZLNXdBKSOKcnFnRt4kkmsnt7kyyZOdxI/Dj60yG5WdOvzVzhbmnRztG2QaUqKewKs/tG2WeCdJYiQ6HcD6Giq0F2sq4Y/NRUcvcvm7FfxDJiWOFJXeMDfhmzgmsc1qeKNi6w6xxrGFVcqBjnGen41lEgD3rtitDhb1CnA1FmnA81QXJQeaerVCDT1NQ0WmWA3FORsGq+6nK1RY0UjTtX+cV0FrLmEjNctbPhhW1ay4OPWuStDU6aciDVOVzWIzc1tX7AqRWZaWM99ceVbhM/3ncIo/E1vS+Ewq7lUtxTQSTgck9AK7S08DSYVr28iIPQQnIP41uW/h62tIsQxRRyYHzgkk/iT/Kr54kckjhNMsCJFlvSYolOdpBy3scdKK9Cls7dVIlhhcnk7QRiip5kws0eWa5d/a9ZvJx0eQ4+nQVSzRRXUkc17hmloopMdxQaeDgUUUikANPU0UUmikyeF8EGtOF8EUUVz1EdFN6EjsrTIHzsJ5xRJHbgkxXMQyfusMUUUU9iamo5GugoWG5UqhyFSQjFOj1TUbeX95MwA7HDZ/SiiuiyZg20WpfFl4qbVghDeuOKKKKXJHsJzbP/2Q==" alt="Logo"></div><div><div class="brand-title rainbow-text">RUDRAJIT PODDER OMI</div><div class="brand-sub rainbow-subtext">studying in<br>Department of Electrical and Electronic Engineering,<br>University of Dhaka</div></div></div><div class="header-actions" id="authArea"></div></header>
+<main id="app"></main></div>
+<div class="modal-backdrop" id="pinModal"><div class="modal"><h3 class="rainbow-text">🔐 Admin Security PIN</h3><p>অ্যাডমিন কন্ট্রোল আনলক করতে পিন দিন।</p><div class="form-row"><input type="password" id="pinInput" class="input" placeholder="PIN লিখুন..." onkeydown="if(event.key==='Enter')verifyPin()"><button class="btn btn-rainbow" onclick="verifyPin()">Unlock</button></div><div style="text-align:right;margin-top:8px"><button class="btn btn-glass btn-sm" onclick="closePinModal()">বাতিল</button></div></div></div>
+<div class="modal-backdrop" id="cloudModal"><div class="modal"><h3 class="rainbow-text">☁️ Live Cloud Sync Setup</h3><p>jsonbin.io-এর ফ্রি Bin ID ও API Key দিন, তাহলে সব শিক্ষার্থীর লিংকে পরিবর্তন তাৎক্ষণিক আপডেট হবে।</p><div class="form-row"><input type="text" id="cloudBinInput" class="input" placeholder="JSONBin Bin ID দিন..."></div><div class="form-row"><input type="password" id="cloudKeyInput" class="input" placeholder="X-Master-Key দিন..."></div><div style="display:flex;justify-content:flex-end;gap:8px;margin-top:10px"><button class="btn btn-glass btn-sm" onclick="closeCloudModal()">বাতিল</button><button class="btn btn-emerald btn-sm" onclick="saveCloudConfig()">কানেক্ট ও সিঙ্ক</button></div></div></div>
+<div class="modal-backdrop" id="shareModal" style="z-index:150"><div class="modal"><h3 class="rainbow-text" id="shareModalTitle">🔗 এক্সক্লুসিভ শেয়ার লিংক</h3><p id="shareModalDesc"></p><div class="share-box" id="shareLinkDisplay"></div><div style="display:flex;justify-content:flex-end;gap:8px"><button class="btn btn-glass btn-sm" onclick="closeShareModal()">বন্ধ করুন</button><button class="btn btn-share btn-sm" onclick="copyCurrentShareUrl()">📋 লিংক কপি করুন</button></div></div></div>
+<div class="modal-backdrop" id="mvModal"><div class="modal"><h3 class="rainbow-text">📦 কোন ফোল্ডারে সরাবেন?</h3><p id="mvName"></p><select id="mvSel" class="input" style="width:100%"></select><div style="display:flex;justify-content:flex-end;gap:8px;margin-top:12px"><button class="btn btn-glass btn-sm" onclick="closeMv()">বাতিল</button><button class="btn btn-emerald btn-sm" onclick="doMove()">সরান</button></div></div></div>
+<div class="modal-backdrop" id="schModal"><div class="modal" style="max-height:92vh;overflow-y:auto"><h3 class="rainbow-text">🕒 পরীক্ষার সময়সূচি</h3><p>শুরু ও শেষের সময় দিন। শুরুর আগে শিক্ষার্থীরা শুধু সময়টা দেখবে।</p><div>অবস্থা</div><select id="schOv" class="input"><option value="auto">সময়সূচি অনুযায়ী</option><option value="locked">সবসময় লক</option><option value="open">সবসময় উন্মুক্ত (সময় উপেক্ষা)</option></select><div>শুরু</div><input type="datetime-local" id="schStart" class="input"><div>শেষ</div><input type="datetime-local" id="schEnd" class="input"><div>শেষ হওয়ার পরে (উত্তরপত্র দেখা)</div><select id="schAfter" class="input"><option value="lock">🔒 বন্ধ থাকবে (লক)</option><option value="open">🔓 খোলা থাকবে — শুধু অংশগ্রহণকারীরা উত্তরপত্র দেখতে পারবে</option></select><div style="margin-top:8px">উত্তরপত্র / মার্কস লিংক (ঐচ্ছিক)</div><input type="text" id="schAnsUrl" class="input" style="width:100%" placeholder="উত্তরপত্র বা রেজাল্টের আলাদা লিংক (দিলে সময় শেষে মূল এক্সাম আর খুলবে না)"><div style="display:flex;justify-content:flex-end;gap:8px;margin-top:12px;flex-wrap:wrap"><button class="btn btn-glass btn-sm" onclick="closeSched()">বাতিল</button><button class="btn btn-danger btn-sm" onclick="saveSched(true)">সময়সূচি মুছুন</button><button class="btn btn-emerald btn-sm" onclick="saveSched(false)">সেভ</button></div></div></div>
+<div class="modal-backdrop" id="askModal"><div class="modal"><h3 class="rainbow-text" id="askTitle"></h3><p id="askDesc"></p><div class="form-row"><input type="text" id="askInput" class="input" onkeydown="if(event.key==='Enter')askOk()"><button class="btn btn-rainbow" onclick="askOk()">ঠিক আছে</button></div><div style="text-align:right;margin-top:8px"><button class="btn btn-glass btn-sm" onclick="closeAsk()">বাতিল</button></div></div></div>
+<div class="modal-backdrop" id="delModal" style="z-index:160"><div class="modal"><h3 class="rainbow-text" id="delTitle">🗑️ স্থায়ীভাবে মুছে ফেলুন</h3><p id="delDesc"></p><div style="display:flex;justify-content:flex-end;gap:8px;margin-top:12px"><button class="btn btn-glass btn-sm" onclick="closeDelModal()">বাতিল</button><button class="btn btn-danger btn-sm" onclick="confirmDeleteAction()">হ্যাঁ, স্থায়ীভাবে মুছুন</button></div></div></div>
+<div class="modal-backdrop" id="resultsModal"><div class="modal res-modal">
+  <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:10px">
+    <h3 class="rainbow-text" style="margin:0">📊 স্টুডেন্ট রেজাল্ট ও উত্তরপত্র</h3>
+    <button class="btn btn-glass btn-sm" onclick="closeResultsModal()">✕ বন্ধ করুন</button>
+  </div>
+  <div class="form-row" style="align-items:center">
+    <select id="resSubjectSelect" class="input" onchange="loadCloudResults()">
+      <option value="hsc-physics1-ch10-rpo">পদার্থবিজ্ঞান ১ম পত্র — অধ্যায় ১০ (আদর্শ গ্যাস)</option>
+      <option value="hsc-math1-ch7-rpo">উচ্চতর গণিত ১ম পত্র — অধ্যায় ৭ (ত্রিকোণমিতি)</option>
+    </select>
+    <button class="btn btn-orange btn-sm" onclick="loadCloudResults()">🔄 রিফ্রেশ</button>
+    <button class="btn btn-emerald btn-sm" onclick="exportResultsCsv()">📥 CSV</button>
+  </div>
+  <div class="form-row" style="margin-bottom:8px">
+    <input type="text" id="resExamUrlInput" class="input" placeholder="উত্তরপত্র দেখার এক্সাম লিংক (ঐচ্ছিক, থাকলে 'উত্তরপত্র' বাটনে সরাসরি খুলবে)">
+    <input type="text" id="resSearchInput" class="input" placeholder="নাম বা ইমেইল দিয়ে খুঁজুন..." oninput="renderResultsTable()">
+  </div>
+  <div id="resCloudStatus" style="font-size:12px;font-weight:700;color:#6ee7b7;margin-bottom:6px">লোড হচ্ছে...</div>
+  <div class="res-table-wrap">
+    <table class="res-table">
+      <thead><tr><th>#</th><th>নাম ও ইমেইল</th><th>নম্বর</th><th>সঠিক / ভুল / ফাঁকা</th><th>সময়</th><th style="text-align:right">অ্যাকশন</th></tr></thead>
+      <tbody id="resTableBody"><tr><td colspan="6" style="text-align:center;padding:24px;color:#94a3b8">লোড হচ্ছে...</td></tr></tbody>
+    </table>
+  </div>
+</div></div>
+<div class="toast" id="toast"></div>
+<script>
+const ADMIN_PIN="064",DB_NAME="OmiAcademicSiteDB",DB_STORE="siteStore",LS_KEY="omi_site_backup_v9",CLOUD_CFG_KEY="omi_cloud_cfg_v3",TOMBSTONE_KEY="omi_deleted_ids_v1",ATTEMPT_KEY="omi_attempted_exams_v1";
+const defaultData={updatedAt:Date.now(),segments:[{id:"seg_ssc",name:"SSC (এসএসসি)",shared:true,subsegments:[],items:[]},{id:"seg_hsc",name:"HSC (এইচএসসি)",shared:true,subsegments:[],items:[]},{id:"seg_uni",name:"University (ইউনিভার্সিটি)",shared:true,subsegments:[],items:[]}]};
+let data=defaultData,isAdmin=sessionStorage.getItem("omi_admin_unlocked")==="true",path=[],activeExam=null,activePdf=null,cloudStatus="🟢 Local DB",lockedScope=null,currentGeneratedShareUrl="",pendingPdfData="";
+
+/* শিক্ষার্থী নির্ধারিত সময়ে পরীক্ষায় অংশ নিয়েছে কি না তা ট্র্যাক করা */
+function getAttemptedMap(){try{return JSON.parse(localStorage.getItem(ATTEMPT_KEY)||"{}")}catch(e){return{}}}
+function hasAttemptedExam(id){return !!getAttemptedMap()[String(id)]}
+function markExamAttempted(id){if(!id)return;try{const m=getAttemptedMap();if(!m[String(id)]){m[String(id)]=Date.now();localStorage.setItem(ATTEMPT_KEY,JSON.stringify(m))}}catch(e){}}
+
+/* স্থায়ীভাবে মুছে ফেলা আইডি ট্র্যাকিং যাতে রিলোড বা ক্লাউড সিঙ্কে আর ফিরে না আসে */
+function getDeletedSet(){try{return new Set(JSON.parse(localStorage.getItem(TOMBSTONE_KEY)||"[]"))}catch(e){return new Set()}}
+function markDeletedIds(ids){try{const s=getDeletedSet();ids.forEach(id=>{if(id)s.add(String(id))});localStorage.setItem(TOMBSTONE_KEY,JSON.stringify([...s].slice(-500)))}catch(e){}}
+function collectNodeIds(node,acc=[]){if(!node)return acc;if(node.id)acc.push(String(node.id));(node.items||[]).forEach(i=>{if(i&&i.id)acc.push(String(i.id))});(node.subsegments||[]).forEach(sub=>collectNodeIds(sub,acc));return acc}
+function pruneDeleted(tree){const del=getDeletedSet();if(!del.size||!tree||!Array.isArray(tree.segments))return tree;tree.segments=tree.segments.filter(s=>!del.has(String(s.id)));const clean=n=>{if(Array.isArray(n.items))n.items=n.items.filter(i=>!del.has(String(i.id)));if(Array.isArray(n.subsegments)){n.subsegments=n.subsegments.filter(sub=>!del.has(String(sub.id)));n.subsegments.forEach(clean)}};tree.segments.forEach(clean);return tree}
+
+/* কাস্টম কনফার্মেশন মডাল */
+let _delCb=null;
+function askDelete(title,desc,cb){document.getElementById("delTitle").textContent=title;document.getElementById("delDesc").textContent=desc;_delCb=cb;document.getElementById("delModal").classList.add("active")}
+function closeDelModal(){document.getElementById("delModal").classList.remove("active");_delCb=null}
+async function confirmDeleteAction(){const fn=_delCb;closeDelModal();if(fn)await fn()}
+
+function parseUrlScope(){try{const m=(window.location.hash||"").match(/access=([^&]+)/);if(m&&m[1]){const p=JSON.parse(decodeURIComponent(escape(atob(decodeURIComponent(m[1])))));if(p.type==="node"||p.type==="item"||p.type==="all"){lockedScope=p;if((p.type==="node"||p.type==="item")&&Array.isArray(p.path))path=[...p.path]}}}catch(e){console.warn("Invalid access token")}}
+parseUrlScope();
+const DEFAULT_BIN="6b093dd33957a11c13b642ba";const SITE_URL=""; /* এখানে আপনার Public Bin ID বসান, তারপর Netlify-তে আপলোড করুন */
+function getCloudCfg(){try{const s=JSON.parse(localStorage.getItem(CLOUD_CFG_KEY)||"null");if(s&&s.binId&&s.apiKey)return s}catch(e){}if(lockedScope&&lockedScope.cloud&&lockedScope.cloud.binId)return{binId:lockedScope.cloud.binId};if(DEFAULT_BIN)return{binId:DEFAULT_BIN};return null}
+let cloudOk=false;
+function stripPdf(n){const c=JSON.parse(JSON.stringify(n));const w=x=>{(x.items||[]).forEach(i=>{if(i.url&&i.url.startsWith("data:")){i.url="";i.localOnly=true}});(x.subsegments||[]).forEach(w)};w(c);return c}
+function makeSnap(type,p,itemId){try{if(type==="item"){const n=findNode(p),it=n&&(n.items||[]).find(i=>i.id===itemId);if(it&&!(it.url||"").startsWith("data:"))return{item:{id:it.id,type:it.type,title:it.title,url:it.url,ansUrl:it.ansUrl||"",start:it.start,end:it.end,after:it.after,ov:it.ov}}}else if(type==="node"){const n=findNode(p);if(n){const c=stripPdf(n);if(JSON.stringify(c).length<5000){const names=[];let l=data.segments;p.forEach(id=>{const x=l.find(y=>y.id===id);names.push(x?x.name:"");l=(x&&x.subsegments)||[]});return{node:c,names}}}}}catch(e){}return null}
+function injectSnap(){const s=lockedScope&&lockedScope.snap;if(!s||!s.node||cloudOk)return;const p=lockedScope.path;if(findNode(p))return;let l=data.segments;p.forEach((id,i)=>{let x=l.find(y=>y.id===id);if(!x){x=i===p.length-1?s.node:{id,name:(s.names&&s.names[i])||"…",shared:true,subsegments:[],items:[]};l.push(x)}l=(x.subsegments=x.subsegments||[])})}
+let ADMINPW=sessionStorage.getItem("omi_apw")||"",cloudDoc=null,_askCb=null;const unlocked=new Set();isAdmin=isAdmin&&!!ADMINPW;
+const enc=new TextEncoder(),dec=new TextDecoder();
+const b64=u=>{let s='';for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode(...u.subarray(i,i+32768));return btoa(s)};
+const unb64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function pk(pw,salt){const k=await crypto.subtle.importKey('raw',enc.encode(pw),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt:enc.encode(salt),iterations:200000,hash:'SHA-256'},k,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
+async function aesE(key,bytes){const iv=crypto.getRandomValues(new Uint8Array(12));const c=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},key,bytes));const o=new Uint8Array(12+c.length);o.set(iv);o.set(c,12);return b64(o)}
+async function aesD(key,s){const u=unb64(s);return new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:u.slice(0,12)},key,u.slice(12)))}
+const impK=raw=>crypto.subtle.importKey('raw',raw,'AES-GCM',true,['encrypt','decrypt']);
+async function openSeg(r,pw,admin){const raw=await aesD(await pk(pw,'omi:'+r.id),admin?r.wa:r.ws);return JSON.parse(dec.decode(await aesD(await impK(raw),r.c)))}
+function migrate(){if(data.v===2)return;data.segments.forEach(s=>{if(s.pw===undefined)s.pw={seg_ssc:"516",seg_hsc:"075"}[s.id]||"";s.adminOnly=!s.pw});data.v=2}
+function mergeSeg(n){pruneDeleted({segments:[n]});const i=data.segments.findIndex(s=>s.id===n.id);if(i>=0)data.segments[i]=n;else data.segments.push(n)}
+function publicList(){const del=getDeletedSet();if(cloudDoc&&cloudDoc.segs&&!(data.v===2&&(data.updatedAt||0)>(cloudDoc.updatedAt||0)))return cloudDoc.segs.filter(r=>r.pub&&!del.has(String(r.id))).map(r=>({id:r.id,name:r.nm,priv:r.priv}));return data.segments.filter(s=>s.name&&!del.has(String(s.id))).map(s=>({id:s.id,name:s.name,priv:!s.pw}))}
+function autoUnlockLocal(){if(isAdmin){migrate();return}try{const sv=JSON.parse(localStorage.getItem("omi_seg_pw")||"{}");data.segments.forEach(s=>{if(s.pw&&sv[s.id]===s.pw)unlocked.add(s.id)})}catch(e){}}
+async function tryUnlock(id,pw){let node=null;const r=cloudDoc&&cloudDoc.segs.find(x=>x.id===id);if(r&&r.ws&&!(data.v===2&&(data.updatedAt||0)>(cloudDoc.updatedAt||0))){try{node=await openSeg(r,pw,false)}catch(e){}}else{const s=data.segments.find(x=>x.id===id);if(s&&s.pw&&s.pw===pw)node=s}if(!node){showToast("ভুল পাসওয়ার্ড");return false}mergeSeg(node);unlocked.add(id);try{const sv=JSON.parse(localStorage.getItem("omi_seg_pw")||"{}");sv[id]=pw;localStorage.setItem("omi_seg_pw",JSON.stringify(sv))}catch(e){}return true}
+async function adminLoadAll(pv,fromPull){const rec=cloudDoc,nodes=[];for(const r of rec.segs)nodes.push(await openSeg(r,pv,true));ADMINPW=pv;const localTs=data.updatedAt||0,cloudTs=rec.updatedAt||0;if(data.v===2&&localTs>cloudTs){pruneDeleted(data);if(fromPull)await pushCloud();return true}const keep=localPdfs(data);data.segments=nodes;data.v=2;data.updatedAt=cloudTs||Date.now();pruneDeleted(data);restorePdfs(data,keep);await saveLocalOnly();return true}
+async function adminCheck(pv){if(cloudDoc&&cloudDoc.segs&&cloudDoc.segs.length){try{return await adminLoadAll(pv,false)}catch(e){return false}}if(pv==="064"){migrate();ADMINPW=pv;return true}return false}
+async function pullV2(){const cfg=getCloudCfg();if(!cfg||!cfg.binId)return;try{const r=await fetch(`https://api.jsonbin.io/v3/b/${cfg.binId}/latest`,{headers:cfg.apiKey?{"X-Master-Key":cfg.apiKey}:{}});if(!r.ok){showToast("ক্লাউড থেকে ডেটা আনা যায়নি ("+r.status+") — বিনটি Public করুন");return}const rec=(await r.json()).record;if(rec&&rec.v===2){cloudDoc=rec;const localIsNewer=data.v===2&&(data.updatedAt||0)>(rec.updatedAt||0);if(isAdmin&&ADMINPW){await adminLoadAll(ADMINPW,true)}else if(!localIsNewer){let sv={};try{sv=JSON.parse(localStorage.getItem("omi_seg_pw")||"{}")}catch(e){}const del=getDeletedSet();const ordered=[];for(const x of rec.segs){if(del.has(String(x.id)))continue;if(!sv[x.id]){const ex=data.segments.find(s=>s.id===x.id);if(ex)ordered.push(ex);continue}try{const decNode=await openSeg(x,sv[x.id],false);pruneDeleted({segments:[decNode]});ordered.push(decNode);unlocked.add(x.id)}catch(e){unlocked.delete(x.id);delete sv[x.id]}}if(ordered.length)data.segments=ordered;pruneDeleted(data);await saveLocalOnly();try{localStorage.setItem("omi_seg_pw",JSON.stringify(sv))}catch(e){}}render()}else if(isAdmin){migrate()}}catch(e){showToast("ক্লাউড থেকে ডেটা আনা যায়নি")}}
+async function pushCloud(){const cfg=getCloudCfg();if(isAdmin&&cfg&&cfg.binId&&!cfg.apiKey){showToast("⚠️ Cloud Sync-এ Master Key দিন, নইলে পরিবর্তন সবার কাছে যাবে না");return false}if(!cfg||!cfg.binId||!cfg.apiKey||!isAdmin||!ADMINPW)return false;try{pruneDeleted(data);const segs=[];for(const s of data.segments){if(!s.k)s.k=b64(crypto.getRandomValues(new Uint8Array(32)));const c=stripPdf(s);c.adminOnly=!c.pw;const raw=unb64(c.k),K=await impK(raw);const r={id:c.id,pub:true,priv:c.adminOnly,nm:c.name,wa:await aesE(await pk(ADMINPW,'omi:'+c.id),raw),c:await aesE(K,enc.encode(JSON.stringify(c)))};if(c.pw)r.ws=await aesE(await pk(c.pw,'omi:'+c.id),raw);segs.push(r)}const sch={},exs=[];const wk=n=>{(n.items||[]).forEach(i=>{if(i.type==="exam")exs.push(i)});(n.subsegments||[]).forEach(wk)};data.segments.forEach(wk);for(const i of exs){const o={start:i.start||0,end:i.end||0,after:i.after||"lock",ov:i.ov||"auto",ansUrl:i.ansUrl||""};sch[i.id]=o}const doc={v:2,updatedAt:data.updatedAt||Date.now(),segs,sch};const res=await fetch(`https://api.jsonbin.io/v3/b/${cfg.binId}`,{method:"PUT",headers:{"Content-Type":"application/json","X-Master-Key":cfg.apiKey},body:JSON.stringify(doc)});if(res.ok){cloudDoc=doc;cloudStatus="☁️ Live Cloud";renderAuth();return true}showToast("ক্লাউডে সেভ হয়নি ("+res.status+")");return false}catch(e){showToast("ক্লাউডে সেভ হয়নি — ইন্টারনেট/Key দেখুন");return false}}
+async function pushNow(){const c=getCloudCfg();if(!c||!c.apiKey){showToast("আগে Cloud Sync-এ Bin ID ও Master Key দিন");return}if(!isAdmin){showToast("আগে অ্যাডমিন আনলক করুন");return}data.updatedAt=Date.now();await saveLocalOnly();if(await pushCloud())showToast("✅ ক্লাউডে সেভ হয়েছে")}
+function askModal(t,d,type,cb){document.getElementById("askTitle").textContent=t;document.getElementById("askDesc").textContent=d;const i=document.getElementById("askInput");i.type=type||"text";i.value="";_askCb=cb;document.getElementById("askModal").classList.add("active");setTimeout(()=>i.focus(),50)}
+function closeAsk(){document.getElementById("askModal").classList.remove("active")}
+function askOk(){const v=document.getElementById("askInput").value;closeAsk();if(_askCb)_askCb(v)}
+function changeSegPw(id){const s=data.segments.find(x=>x.id===id);if(!s)return;askModal("🔑 "+s.name+" — নতুন পাসওয়ার্ড","খালি রাখলে সেগমেন্টটি শুধু আপনি (অ্যাডমিন) দেখবেন। কমপক্ষে ৮ অক্ষর দিলে নিরাপদ।","text",async v=>{s.pw=v.trim();s.adminOnly=!s.pw;s.k="";await saveToDB();render();showToast("পাসওয়ার্ড বদলানো হয়েছে")})}
+function changeAdminPw(){askModal("🔐 নতুন অ্যাডমিন পাসওয়ার্ড","কমপক্ষে ৮ অক্ষর দিন। হারালে ডেটা উদ্ধার করা যাবে না।","text",async v=>{v=v.trim();if(v.length<3){showToast("পাসওয়ার্ড খুব ছোট");return}ADMINPW=v;sessionStorage.setItem("omi_apw",v);await saveToDB();showToast("অ্যাডমিন পাসওয়ার্ড বদলানো হয়েছে")})}
+const en=s=>s.replace(/[\u09e6-\u09ef]/g,d=>d.charCodeAt(0)-0x09e6),fmtD=ms=>en(new Date(ms).toLocaleDateString('bn-BD',{weekday:'long',day:'numeric',month:'long',year:'numeric'})),fmtT=ms=>en(new Date(ms).toLocaleTimeString('bn-BD',{hour:'numeric',minute:'2-digit'}));
+function schedOf(it){return(cloudDoc&&cloudDoc.sch&&cloudDoc.sch[it.id])||it}
+function isExamEndedForStudent(it){if(isAdmin||!it)return false;const s=schedOf(it);return !!(s.end&&Date.now()>s.end&&s.ov!=='open')}
+function getExamDisplayUrl(it){if(!it)return"#";const s=schedOf(it);if(isExamEndedForStudent(it)){if((s.ansUrl||it.ansUrl)&&s.after==='open')return normalizeExamUrl(s.ansUrl||it.ansUrl);let u=normalizeExamUrl(it.url);if(!/docs\.google\.com\/forms\//i.test(u))u+=(u.includes("?")?"&":"?")+"mode=result&end="+(s.end||0);return u}let u=normalizeExamUrl(it.url);if(!isAdmin&&s.end&&s.ov!=='open'&&!/docs\.google\.com\/forms\//i.test(u))u+=(u.includes("?")?"&":"?")+"end="+s.end;return u}
+function examGate(it){if(isAdmin)return null;if(getCloudCfg()&&!window.pullDone&&!(cloudDoc&&cloudDoc.sch&&cloudDoc.sch[it.id]))return{t:'wait'};const s=schedOf(it),n=Date.now();if(s.ov==='locked')return{t:'manual',s};if(s.ov==='open')return null;if(s.start&&n<s.start)return{t:'before',s};return null}
+function lockedHtml(it){const g=examGate(it),s=g.s||{};let m;if(g.t==='wait')m="যাচাই হচ্ছে…";else if(g.t==='before')m=`এক্সামটি লক করা আছে। পরীক্ষাটি ${fmtD(s.start)} তারিখে ${fmtT(s.start)} সময় থেকে শুরু হবে।`+(s.end?` পরীক্ষাটি ${fmtD(s.end)} তারিখে ${fmtT(s.end)} সময়ে শেষ হবে।`:"");else if(g.t==='ended_no_attempt')m=`এক্সামটির সময় শেষ হয়ে গেছে। আপনি নির্ধারিত সময়ের মধ্যে পরীক্ষায় অংশগ্রহণ করেননি, তাই এক্সামটি আর ওপেন করা যাবে না।`;else if(g.t==='ended')m=`এক্সামটির সময় শেষ হয়ে গেছে।`;else m="এক্সামটি এখন লক করা আছে।";const back=(lockedScope&&lockedScope.type==="item")?"":`<button class="btn btn-glass" onclick="activeExam=null;render();">← ফিরে যান</button>`;return`<div class="exam-interface"><h2 class="rainbow-text">🔒 ${it.title}</h2><p>${m}</p>${back}</div>`}
+function schedBadge(it){return""}
+function schedLabel(s){if(s.ov==='locked')return'🔒 সবসময় লক';if(s.ov==='open')return'🔓 সবসময় উন্মুক্ত';if(!s.start&&!s.end)return'🕒 সময় সেট করুন';return'🕒 '+(s.start?fmtD(s.start)+' '+fmtT(s.start):'')+(s.end?' → '+fmtD(s.end)+' '+fmtT(s.end):'')}
+let _sid=null;const locStr=ms=>ms?new Date(ms-new Date(ms).getTimezoneOffset()*60000).toISOString().slice(0,16):"";
+function openSched(id){const it=findNode(path).items.find(i=>i.id===id);if(!it)return;_sid=id;document.getElementById("schOv").value=it.ov||"auto";document.getElementById("schStart").value=locStr(it.start);document.getElementById("schEnd").value=locStr(it.end);document.getElementById("schAfter").value=it.after||"lock";document.getElementById("schAnsUrl").value=it.ansUrl||"";document.getElementById("schModal").classList.add("active")}
+function closeSched(){document.getElementById("schModal").classList.remove("active")}
+async function saveSched(clear){const it=findNode(path).items.find(i=>i.id===_sid);if(!it)return;if(clear){delete it.start;delete it.end;delete it.after;delete it.ov;delete it.ansUrl}else{const v=x=>document.getElementById(x).value,st=v("schStart")?new Date(v("schStart")).getTime():0,en=v("schEnd")?new Date(v("schEnd")).getTime():0;if(st&&en&&en<=st){showToast("শেষ সময় শুরুর পরে হতে হবে");return}it.ov=v("schOv");it.start=st;it.end=en;it.after=v("schAfter");it.ansUrl=v("schAnsUrl").trim()}closeSched();await saveToDB();render();showToast("সময়সূচি সেভ হয়েছে")}
+function fmtRem(ms){if(ms<=0)return"00:00:00";const sec=Math.floor(ms/1000),h=Math.floor(sec/3600),m=Math.floor((sec%3600)/60),sc=sec%60;return[h,m,sc].map(v=>String(v).padStart(2,'0')).join(':')}
+function updateExamTimerUI(){if(!activeExam||!examOpen||isAdmin||activeExam._verifiedScriptUrl)return;if(examGate(activeExam)){render();return}const s=schedOf(activeExam),note=document.getElementById("examStatusNote"),cd=document.getElementById("examCountdown");if(!note||!s.end||s.ov==='open')return;const rem=s.end-Date.now();if(rem<=0){render();return}else{if(cd)cd.textContent="বাকি: "+fmtRem(rem)}}
+setInterval(()=>{if(!activeExam)return;if(!isAdmin&&!examOpen&&!examGate(activeExam)){examOpen=true;render();return}if(examOpen)updateExamTimerUI()},1000);
+function addEndNote(){const it=activeExam;if(!it||isAdmin||examGate(it))return;const box=document.querySelector('.exam-interface');if(!box||box.dataset.n)return;const s=schedOf(it);if(!s.end||s.ov==='open')return;const over=s.end<Date.now();box.dataset.n=1;const p=document.createElement('p');p.style.fontWeight='700';p.textContent=over?"পরীক্ষা শেষ হয়েছে। আপনি এখানেই আপনার উত্তরপত্র দেখতে পারবেন।":`পরীক্ষাটি ${fmtD(s.end)} তারিখে ${fmtT(s.end)} সময়ে শেষ হবে।`;box.querySelector('h2').after(p)}
+function locate(id){let res=null;const w=(list,parent)=>{list.forEach(n=>{if(String(n.id)===String(id))res={n,list,parent,kind:'f'};const j=(n.items||[]).findIndex(x=>String(x.id)===String(id));if(j>=0)res={n:n.items[j],list:n.items,parent:n,kind:'i'};if(n.subsegments)w(n.subsegments,n)})};w(data.segments,null);return res}
+function renameNode(id){const r=locate(id);if(!r)return;askModal("✏️ নতুন নাম","","text",async v=>{v=v.trim();if(!v)return;if(r.kind==='i')r.n.title=v;else r.n.name=v;await saveToDB();render();showToast("নাম বদলানো হয়েছে")});document.getElementById("askInput").value=r.kind==='i'?r.n.title:r.n.name}
+let _mv=null;
+function destList(ex){const out=[];const w=(list,pre)=>list.forEach(n=>{if(String(n.id)===String(ex))return;const lb=pre?pre+" > "+n.name:n.name;out.push({id:n.id,label:lb});if(n.subsegments)w(n.subsegments,lb)});w(data.segments,"");return out}
+function moveNode(id){const r=locate(id);if(!r)return;_mv=id;document.getElementById("mvName").textContent=`"${r.kind==='i'?r.n.title:r.n.name}" কোন ফোল্ডারে নিতে চান তা সিলেক্ট করুন:`;const sel=document.getElementById("mvSel");sel.innerHTML=destList(r.kind==='f'?id:null).map(o=>`<option value="${o.id}">${String(o.label).replace(/&/g,'&amp;').replace(/</g,'&lt;')}</option>`).join("");if(r.parent)sel.value=r.parent.id;document.getElementById("mvModal").classList.add("active")}
+function closeMv(){document.getElementById("mvModal").classList.remove("active")}
+async function doMove(){const r=locate(_mv),dst=document.getElementById("mvSel").value;closeMv();if(!r)return;if(r.parent&&String(r.parent.id)===String(dst))return;const d=locate(dst);if(!d||d.kind!=='f')return;r.list.splice(r.list.indexOf(r.n),1);if(r.kind==='i')(d.n.items=d.n.items||[]).push(r.n);else(d.n.subsegments=d.n.subsegments||[]).push(r.n);await saveToDB();render();showToast(`"${d.n.name}" ফোল্ডারের ভেতরে সরানো হয়েছে!`)}
+function addInside(id){const r=locate(id);if(!r)return;askModal("📁 "+r.n.name+" — ভেতরে নতুন ফোল্ডার","এই ফোল্ডারের ভেতরে আরেকটি ফোল্ডার তৈরি করতে নাম লিখুন (যেমন: ১ম পত্র, অধ্যায় ১)","text",async v=>{v=v.trim();if(!v)return;const subId="sub_"+Date.now()+"_"+Math.floor(Math.random()*1000);(r.n.subsegments=r.n.subsegments||[]).push({id:subId,name:v,shared:true,subsegments:[],items:[]});await saveToDB();render();showToast(`"${r.n.name}"-এর ভেতরে "${v}" ফোল্ডার তৈরি হয়েছে!`)})}
+function openAndFocusAdd(id){path.push(id);render();setTimeout(()=>{const el=document.getElementById("examTitleInput");if(el){el.scrollIntoView({behavior:"smooth",block:"center"});el.focus()}},80)}
+
+/* ক্রম পরিবর্তন / শাফেলিং (উপরে-নিচে ও ড্র্যাগ-অ্যান্ড-ড্রপ) */
+async function swapListOrder(list,id,dir){
+  if(!Array.isArray(list))return false;
+  const idx=list.findIndex(x=>String(x.id)===String(id));
+  const target=idx+dir;
+  if(idx<0||target<0||target>=list.length)return false;
+  const tmp=list[idx];list[idx]=list[target];list[target]=tmp;
+  await saveToDB();render();showToast("ক্রম পরিবর্তন সেভ হয়েছে!");return true;
+}
+async function moveSegOrder(id,dir){await swapListOrder(data.segments,id,dir)}
+async function moveSubOrder(id,dir){const cur=findNode(path);if(cur)await swapListOrder(cur.subsegments,id,dir)}
+async function moveItemOrder(id,dir){const cur=findNode(path);if(cur)await swapListOrder(cur.items,id,dir)}
+
+let _dragKind=null,_dragId=null;
+function onCardDragStart(e,kind,id){
+  if(!isAdmin)return;
+  _dragKind=kind;_dragId=String(id);
+  e.dataTransfer.effectAllowed="move";
+  try{e.dataTransfer.setData("text/plain",kind+":"+id)}catch(err){}
+  e.currentTarget.classList.add("dragging");
+}
+function onCardDragOver(e,kind,id){
+  if(!isAdmin||_dragKind!==kind||String(id)===_dragId)return;
+  e.preventDefault();
+  e.dataTransfer.dropEffect="move";
+  e.currentTarget.classList.add("drag-over");
+}
+function onCardDragLeave(e){
+  e.currentTarget.classList.remove("drag-over");
+}
+function onCardDragEnd(e){
+  e.currentTarget.classList.remove("dragging");
+  document.querySelectorAll(".drag-over").forEach(el=>el.classList.remove("drag-over"));
+  _dragKind=null;_dragId=null;
+}
+async function onCardDrop(e,kind,targetId){
+  e.preventDefault();
+  e.currentTarget.classList.remove("drag-over");
+  if(!isAdmin||_dragKind!==kind||!_dragId||String(targetId)===_dragId)return;
+  let list=null;
+  if(kind==="seg")list=data.segments;
+  else if(kind==="sub"){const cur=findNode(path);list=cur&&cur.subsegments}
+  else if(kind==="item"){const cur=findNode(path);list=cur&&cur.items}
+  if(!Array.isArray(list))return;
+  const fromIdx=list.findIndex(x=>String(x.id)===_dragId);
+  const toIdx=list.findIndex(x=>String(x.id)===String(targetId));
+  if(fromIdx<0||toIdx<0||fromIdx===toIdx)return;
+  const [moved]=list.splice(fromIdx,1);
+  list.splice(toIdx,0,moved);
+  _dragKind=null;_dragId=null;
+  await saveToDB();render();showToast("ক্রম পরিবর্তন সেভ হয়েছে!");
+}
+
+function encodeToken(o){return encodeURIComponent(btoa(unescape(encodeURIComponent(JSON.stringify(o)))))}
+function openShareByPath(type,pathStr,itemId=null,lbl=""){generateGranularShare(type,JSON.parse(decodeURIComponent(pathStr)),itemId,decodeURIComponent(lbl))}
+function generateGranularShare(type,targetPath,itemId=null,label=""){const cfg=getCloudCfg(),base=SITE_URL||(window.location.origin+window.location.pathname);currentGeneratedShareUrl=`${base}#access=${encodeToken({type,path:targetPath,itemId,cloud:cfg?{binId:cfg.binId}:null,snap:makeSnap(type,targetPath,itemId)})}`;
+document.getElementById("shareModalTitle").textContent=`🔗 শেয়ার লিংক: ${label}`;
+document.getElementById("shareModalDesc").innerHTML=type==="item"?`এই লিংকে শুধুমাত্র <strong>এই নির্দিষ্ট ফাইল/এক্সামটিই</strong> দেখা যাবে।`:type==="node"?`এই লিংকে শুধুমাত্র <strong>"${label}"</strong>-এর ভেতরের উন্মুক্ত কনটেন্ট দেখা যাবে।`:`এই লিংকে সাইটের সব উন্মুক্ত সেগমেন্ট দেখা যাবে।`;
+document.getElementById("shareLinkDisplay").textContent=currentGeneratedShareUrl;if(type!=="all"&&!makeSnap(type,targetPath,itemId))showToast("⚠️ এই অংশ বড়, লিংকে ধরবে না — আলাদা আলাদা এক্সাম/পিডিএফ শেয়ার করুন");if(/^(file:|null)|claude/i.test(base))showToast("⚠️ এটা Netlify সাইট নয়! আগে Netlify-তে আপলোড করে সেখান থেকে লিংক বানান");document.getElementById("shareModal").classList.add("active")}
+function closeShareModal(){document.getElementById("shareModal").classList.remove("active")}
+function copyCurrentShareUrl(){navigator.clipboard?.writeText(currentGeneratedShareUrl);showToast("এক্সক্লুসিভ শেয়ার লিংক কপি হয়েছে!")}
+function openDB(){return new Promise((res,rej)=>{const r=indexedDB.open(DB_NAME,1);r.onupgradeneeded=e=>{const db=e.target.result;if(!db.objectStoreNames.contains(DB_STORE))db.createObjectStore(DB_STORE)};r.onsuccess=e=>res(e.target.result);r.onerror=e=>rej(e.target.error)})}
+function fromLS(){try{const ls=localStorage.getItem(LS_KEY);if(ls)data=JSON.parse(ls)}catch(e){}}
+async function afterLoad(){pruneDeleted(data);autoUnlockLocal();applyScopeInitialView();render();await pullFromCloud()}
+async function loadInitialData(){try{const db=await openDB(),req=db.transaction(DB_STORE,"readonly").objectStore(DB_STORE).get("mainData");req.onsuccess=async()=>{if(req.result&&req.result.segments)data=req.result;else fromLS();await afterLoad()};req.onerror=async()=>{fromLS();await afterLoad()}}catch(e){fromLS();await afterLoad()}}
+function applyScopeInitialView(){injectSnap();if(!isAdmin&&lockedScope){if(lockedScope.type==="node"){path=[...lockedScope.path];activeExam=null;activePdf=null}else if(lockedScope.type==="item"){path=[...lockedScope.path];const n=findNode(path);if(!cloudOk&&!(n&&(n.items||[]).find(i=>i.id===lockedScope.itemId))&&lockedScope.snap&&lockedScope.snap.item){const si=lockedScope.snap.item;if(si.type==="exam"){activeExam=si;examOpen=true;activePdf=null}else{activePdf=si;activeExam=null;examOpen=false}return}if(n&&n.items){const t=n.items.find(i=>i.id===lockedScope.itemId);if(t){if(t.type==="exam"){activeExam=t;examOpen=true;activePdf=null}else{activePdf=t;activeExam=null;examOpen=false}}}}}}
+async function pullFromCloud(){try{return await pullV2()}finally{window.pullDone=true;render()}}
+async function saveLocalOnly(){pruneDeleted(data);try{localStorage.setItem(LS_KEY,JSON.stringify(data))}catch(e){}try{const db=await openDB();db.transaction(DB_STORE,"readwrite").objectStore(DB_STORE).put(data,"mainData")}catch(e){}}
+function cloudCopy(){const c=JSON.parse(JSON.stringify(data));const w=n=>{(n.items||[]).forEach(i=>{if(i.url&&i.url.startsWith("data:")){i.url="";i.localOnly=true}});(n.subsegments||[]).forEach(w)};c.segments.forEach(w);return c}
+function localPdfs(d){const m={};const w=n=>{(n.items||[]).forEach(i=>{if(i.url&&i.url.startsWith("data:"))m[i.id]=i.url});(n.subsegments||[]).forEach(w)};(d.segments||[]).forEach(w);return m}
+function restorePdfs(d,m){const w=n=>{(n.items||[]).forEach(i=>{if(!i.url&&m[i.id])i.url=m[i.id]});(n.subsegments||[]).forEach(w)};d.segments.forEach(w)}
+async function saveToDB(){data.v=2;data.updatedAt=Date.now();await saveLocalOnly();if(isAdmin&&ADMINPW){await pushCloud()}}
+function openCloudModal(){const c=getCloudCfg()||{};document.getElementById("cloudBinInput").value=c.binId||"";document.getElementById("cloudKeyInput").value=c.apiKey||"";document.getElementById("cloudModal").classList.add("active")}
+function closeCloudModal(){document.getElementById("cloudModal").classList.remove("active")}
+async function saveCloudConfig(){const binId=document.getElementById("cloudBinInput").value.trim(),apiKey=document.getElementById("cloudKeyInput").value.trim();if(!binId||!apiKey){showToast("Bin ID এবং API Key দুটিই দিন!");return}localStorage.setItem(CLOUD_CFG_KEY,JSON.stringify({binId,apiKey}));closeCloudModal();showToast("ক্লাউড ডেটাবেসের সাথে সিঙ্ক হচ্ছে...");await saveToDB();showToast("☁️ Live Cloud Database যুক্ত হয়েছে!")}
+function showToast(m){const t=document.getElementById("toast");t.textContent=m;t.style.display="block";setTimeout(()=>{t.style.display="none"},2800)}
+function normalizeUrl(raw){let u=(raw||"").trim();if(!u)return"#";if(!/^https?:\/\//i.test(u)&&!u.startsWith("data:"))u="https://"+u;return u}
+function normalizeExamUrl(raw){let u=normalizeUrl(raw);if(/docs\.google\.com\/forms\//i.test(u)&&!/[?&]embedded=true/i.test(u)){u+=(u.includes("?")?"&":"?")+"embedded=true"}return u}
+function reloadExamFrame(){const f=document.getElementById("examFrame");if(f&&activeExam){f.src=getExamDisplayUrl(activeExam);showToast("এক্সাম উইন্ডো রিলোড হচ্ছে...")}}
+function toggleExamFullscreen(){const w=document.getElementById("examWindowWrap");if(!w)return;if(!document.fullscreenElement){w.requestFullscreen?.().catch(()=>showToast("ফুলস্ক্রিন সাপোর্ট করছে না"))}else{document.exitFullscreen?.()}}
+function closeExamWindow(){if(document.fullscreenElement)document.exitFullscreen?.();if(activeExam)delete activeExam._verifiedScriptUrl;activeExam=null;examOpen=false;render()}
+function renderAuth(){const a=document.getElementById("authArea"),cfg=getCloudCfg(),b=(cfg&&cfg.binId)?"☁️ Live Cloud":cloudStatus;
+if(isAdmin)a.innerHTML=`<span class="db-badge">${b}</span><button class="btn btn-cyber btn-sm" onclick="switchToStudentView()">👁️ Student Interface</button><button class="btn btn-danger btn-sm" onclick="lockAdmin()">🔒 Lock</button>`;
+else{const r=lockedScope&&(lockedScope.type==="node"||lockedScope.type==="item");a.innerHTML=`${r?`<span class="scope-badge">🔒 Exclusive Access</span>`:`<span class="db-badge">${b}</span>`}<button class="btn btn-rainbow" onclick="openPinModal()">🔑 Admin Unlock</button>`}}
+function openPinModal(){document.getElementById("pinModal").classList.add("active");document.getElementById("pinInput").value="";setTimeout(()=>document.getElementById("pinInput").focus(),50)}
+function closePinModal(){document.getElementById("pinModal").classList.remove("active")}
+async function verifyPin(){const pv=document.getElementById("pinInput").value.trim();let ok=false;try{ok=await adminCheck(pv)}catch(e){}if(ok){isAdmin=true;sessionStorage.setItem("omi_admin_unlocked","true");sessionStorage.setItem("omi_apw",pv);closePinModal();showToast("Admin Mode আনলক হয়েছে!");render()}else showToast("ভুল পিন! আবার চেষ্টা করুন।")}
+function switchToStudentView(){isAdmin=false;sessionStorage.removeItem("omi_admin_unlocked");showToast("Student Interface চালু হয়েছে");render()}
+function lockAdmin(){isAdmin=false;sessionStorage.removeItem("omi_admin_unlocked");showToast("Admin Mode লক করা হয়েছে");render()}
+function handleBrandClick(){if(!isAdmin&&lockedScope){if(lockedScope.type==="node"){path=[...lockedScope.path];activeExam=null;activePdf=null;render();return}if(lockedScope.type==="item"){applyScopeInitialView();render();return}}goHome()}
+function goHome(){if(!isAdmin&&lockedScope&&(lockedScope.type==="node"||lockedScope.type==="item")){handleBrandClick();return}path=[];activeExam=null;activePdf=null;render()}
+function findNode(p){if(!p.length)return null;let n=data.segments.find(s=>String(s.id)===String(p[0]));for(let i=1;i<p.length;i++){if(!n)return null;n=(n.subsegments||[]).find(s=>String(s.id)===String(p[i]))}return n}
+function folderStats(node){return""}
+function pathNames(p){const names=[];let list=data.segments;for(const id of p){const f=list.find(x=>String(x.id)===String(id));if(!f)break;names.push(f.name);list=f.subsegments||[]}return names}
+function render(){renderAuth();const app=document.getElementById("app"),single=!isAdmin&&lockedScope&&lockedScope.type==="item",nodeLocked=!isAdmin&&lockedScope&&lockedScope.type==="node";
+setTimeout(addEndNote,0);if(activeExam&&!isAdmin&&examGate(activeExam)){app.innerHTML=lockedHtml(activeExam);return}
+if(activeExam){const s=schedOf(activeExam),now=Date.now(),ended=isExamEndedForStudent(activeExam);if(!isAdmin&&ended&&!activeExam._verifiedScriptUrl){app.innerHTML=`<div class="exam-interface"><h2 class="rainbow-text">⏳ ${activeExam.title}</h2><p style="margin-bottom:16px">আগে পরীক্ষা দিয়ে থাকলে আপনার ইমেইল আইডি দিয়ে উত্তরপত্র দেখুন</p><div class="form-row"><input type="email" id="portalEndedEmailInput" class="input" placeholder="আপনার ইমেইল আইডি লিখুন..." onkeydown="if(event.key==='Enter')verifyEndedEmailInPortal()"></div><div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><button type="button" id="btnPortalVerifyEmail" class="btn btn-rainbow" onclick="verifyEndedEmailInPortal()">📋 উত্তরপত্র দেখুন</button>${single?'':`<button type="button" class="btn btn-glass" onclick="closeExamWindow()">← ফিরে যান</button>`}</div><p id="portalEndedEmailMsg" style="display:none;color:#fca5a5;font-weight:800;margin-top:16px;margin-bottom:0"></p></div>`;return}if(!isAdmin&&!ended){markExamAttempted(activeExam.id)}const frameUrl=activeExam._verifiedScriptUrl||getExamDisplayUrl(activeExam);let noteText="📝 এখানেই পরীক্ষা দিন";if(isAdmin)noteText="👁️ অ্যাডমিন প্রিভিউ (এক্সাম উইন্ডো)";else if(activeExam._verifiedScriptUrl)noteText="📋 আপনার উত্তরপত্র";else if(s.ov==='open')noteText="🔓 পরীক্ষা উন্মুক্ত আছে — এখানেই অংশগ্রহণ করুন";else if(s.end)noteText=`⏳ পরীক্ষাটি ${fmtD(s.end)} তারিখে ${fmtT(s.end)} সময়ে শেষ হবে`;const remText=(!isAdmin&&!activeExam._verifiedScriptUrl&&s.end&&s.ov!=='open'&&s.end>now)?("বাকি: "+fmtRem(s.end-now)):"";app.innerHTML=`<div id="examWindowWrap" class="exam-window"><div class="topbar"><div class="glow-item-title">📝 ${activeExam.title}</div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-glass btn-sm" onclick="reloadExamFrame()">🔄 রিলোড</button><button class="btn btn-cyber btn-sm" onclick="toggleExamFullscreen()">⛶ ফুলস্ক্রিন</button>${single?'':`<button class="btn btn-glass btn-sm" onclick="closeExamWindow()">← ফিরে যান</button>`}</div></div><div class="exam-status-bar"><span id="examStatusNote" ${ended?'data-ended="1"':''}>${noteText}</span><span id="examCountdown" class="exam-countdown">${remText}</span></div>${activeExam._verifiedRecord ? `<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:12px 16px;border-radius:12px;background:rgba(16,185,129,.12);border:1px solid rgba(16,185,129,.4);font-size:13px"><div><strong style="color:#fff;font-size:15px">${activeExam._verifiedRecord.studentName || ''}</strong> <span style="color:#7dd3fc">(${activeExam._verifiedRecord.studentEmail || ''})</span><div style="margin-top:4px;color:#e2e8f0">প্রাপ্ত নম্বর: <strong style="color:#ffae00;font-size:15px">${Number(activeExam._verifiedRecord.score || 0).toFixed(2)} / 50</strong> | সঠিক: <span style="color:#6ee7b7">${activeExam._verifiedRecord.correctCount || 0}</span> | ভুল: <span style="color:#fca5a5">${activeExam._verifiedRecord.wrongCount || 0}</span> | ফাঁকা: ${activeExam._verifiedRecord.skippedCount || 0}</div></div><a class="btn btn-share btn-sm" href="${frameUrl}" target="_blank" rel="noopener">🔗 পূর্ণাঙ্গ উত্তরপত্র খুলুন</a></div>` : ''}<iframe id="examFrame" class="pdf-frame" style="height:78vh" allow="fullscreen; clipboard-write; camera; microphone" referrerpolicy="no-referrer-when-downgrade"></iframe></div>`;document.getElementById("examFrame").src=frameUrl;return}
+if(activePdf){app.innerHTML=`<div class="topbar"><div class="glow-item-title">📄 ${activePdf.title}</div>${single?'':`<button class="btn btn-glass btn-sm" onclick="activePdf=null;render();">← ফিরে যান</button>`}</div><iframe class="pdf-frame" src="${activePdf.url}"></iframe>`;return}
+if(single){app.innerHTML=`<div class="empty-state rainbow-subtext">নির্ধারিত কনটেন্টটি লোড হচ্ছে অথবা অ্যাডমিন কর্তৃক সরানো হয়েছে।</div>`;return}
+if(path.length===0){let top="";
+if(isAdmin)top=`<div class="admin-box" style="margin-bottom:20px"><h3><span class="rainbow-text">➕ সেগমেন্ট ও লাইভ ক্লাউড কন্ট্রোল</span><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-rainbow btn-sm" onclick="openResultsModal()">📊 স্টুডেন্ট রেজাল্ট</button><button class="btn btn-emerald btn-sm" onclick="pushNow()">⬆️ এখনই ক্লাউডে পাঠান</button><button class="btn btn-orange btn-sm" onclick="changeAdminPw()">🔐 অ্যাডমিন পাসওয়ার্ড</button><button class="btn btn-cyber btn-sm" onclick="openCloudModal()">☁️ Cloud Sync</button><button class="btn btn-share btn-sm" onclick="generateGranularShare('all',[],null,'সম্পূর্ণ সাইট')">🔗 ফুল সাইট লিংক</button><button class="btn btn-emerald btn-sm" onclick="exportBackup()">💾 ব্যাকআপ</button><label class="btn btn-glass btn-sm" style="cursor:pointer">📂 রিস্টোর<input type="file" accept=".json" style="display:none" onchange="importBackup(event)"></label></div></h3><div class="form-row" style="margin-bottom:0"><input type="text" id="newMainPw" class="input" placeholder="পাসওয়ার্ড (খালি = শুধু অ্যাডমিন)"><input type="text" id="newMainSeg" class="input" placeholder="নতুন সেগমেন্টের নাম লিখুন..."><button class="btn btn-rainbow" onclick="addMainSegment()">+ সেগমেন্ট যোগ</button></div></div>`;
+const vis=isAdmin?data.segments:publicList();
+const cards=vis.map((seg,idx)=>`<div class="seg-card" ${isAdmin?`draggable="true" ondragstart="onCardDragStart(event,'seg','${seg.id}')" ondragover="onCardDragOver(event,'seg','${seg.id}')" ondragleave="onCardDragLeave(event)" ondragend="onCardDragEnd(event)" ondrop="onCardDrop(event,'seg','${seg.id}')"`:''} onclick="enterSegment('${seg.id}')"><div class="seg-icon">📘</div><div class="seg-title">${seg.name}</div>${isAdmin?`<div style="margin-top:14px;display:flex;gap:6px;flex-wrap:wrap" onclick="event.stopPropagation()"><button class="btn btn-glass btn-sm" title="আগে নিন" ${idx===0?'disabled':''} onclick="moveSegOrder('${seg.id}',-1)">⬅️</button><button class="btn btn-glass btn-sm" title="পরে নিন" ${idx===vis.length-1?'disabled':''} onclick="moveSegOrder('${seg.id}',1)">➡️</button><button class="btn btn-share btn-sm" onclick="changeSegPw('${seg.id}')">🔑 ${seg.pw?'পাসওয়ার্ড: '+seg.pw:'পাসওয়ার্ড দিন'}</button><button class="btn btn-glass btn-sm" onclick="toggleMainShare('${seg.id}')">${seg.shared!==false?'👁️ উন্মুক্ত':'🔒 লক'}</button><button class="btn btn-glass btn-sm" onclick="renameNode('${seg.id}')">✏️</button><button class="btn btn-danger btn-sm" onclick="deleteMainSegment('${seg.id}')">মুছুন</button></div>`:''}</div>`).join("");
+app.innerHTML=`${top}<div class="home-row">${cards}</div>`;return}
+if(path[0]==="_empty"){app.innerHTML=`<div class="topbar"><div class="breadcrumb"><span onclick="goHome()">হোম</span> / <span>${window.emptyName}</span></div><button class="btn btn-glass btn-sm" onclick="goHome()">← পেছনে যান</button></div><div class="empty-state rainbow-subtext">এখানে এখনো কিছু নেই।</div>`;return}const cur=findNode(path);if(!cur){if(lockedScope){app.innerHTML=`<div class="empty-state rainbow-subtext">লোড হচ্ছে… কিছুক্ষণ পর আবার চেষ্টা করুন।</div>`;return}goHome();return}
+const minD=nodeLocked?lockedScope.path.length-1:0;let bc=nodeLocked?``:`<span onclick="goHome()">🏠 হোম</span>`,tp=[];
+for(let i=0;i<path.length;i++){tp.push(path[i]);if(i<minD)continue;bc+=`${bc?` › `:``}<span onclick="jumpToPath(${i})">${findNode(tp).name}</span>`}
+const fullTrail=pathNames(path).join(" > ");
+const canBack=isAdmin||!nodeLocked||path.length>lockedScope.path.length;let panel="";
+if(isAdmin)panel=`<div class="admin-box"><h3><span class="rainbow-text">🛠️ ফোল্ডার ও কনটেন্ট কন্ট্রোল — ${cur.name}</span><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-rainbow btn-sm" onclick="openResultsModal()">📊 স্টুডেন্ট রেজাল্ট</button><button class="btn btn-share btn-sm" onclick="openShareByPath('node','${encodeURIComponent(JSON.stringify(path))}',null,'${encodeURIComponent(cur.name)}')">🔗 শুধু এই ফোল্ডারের লিংক নিন</button></div></h3><div class="path-pill">📍 বর্তমান পাথ: ${fullTrail} (ফোল্ডার বা আইটেমের ⬆️ / ⬇️ বাটন অথবা টেনে ধরে উপরে-নিচে সাজাতে পারবেন)</div><div class="form-row"><input type="text" id="subNameInput" class="input" placeholder="এই ফোল্ডারের ভেতরে নতুন ফোল্ডারের নাম (যেমন: পদার্থবিজ্ঞান, ১ম পত্র, অধ্যায় ১)" onkeydown="if(event.key==='Enter')addSubsegment()"><button class="btn btn-orange" onclick="addSubsegment()">📁+ এখানে নতুন ফোল্ডার তৈরি করুন</button></div><div class="form-row" style="padding-top:10px;border-top:1px solid rgba(255,255,255,.1)"><input type="text" id="examTitleInput" class="input" placeholder="এক্সামের নাম (যেমন: MCQ Test)"><input type="text" id="examUrlInput" class="input" placeholder="এক্সাম ওয়েবসাইটের লিংক দিন..." onkeydown="if(event.key==='Enter')addExamItem()"><button class="btn btn-cyber" onclick="addExamItem()">+ "${cur.name}"-এ এক্সাম লিংক যোগ করুন</button></div><div class="form-row" style="padding-top:10px;border-top:1px solid rgba(255,255,255,.1);margin-bottom:0"><input type="text" id="pdfTitleInput" class="input" placeholder="PDF শিরোনাম"><input type="text" id="pdfUrlInput" class="input" placeholder="PDF লিংক অথবা নিচে ফাইল সিলেক্ট করুন"><input type="file" id="pdfFilePicker" accept="application/pdf" style="color:#cbd5e1;font-size:12px;align-self:center" onchange="readPdfFile(event)"><button class="btn btn-emerald" onclick="addPdfItem()">+ PDF যোগ করুন</button></div></div>`;
+const subs=isAdmin?(cur.subsegments||[]):(cur.subsegments||[]).filter(s=>s.shared!==false),items=isAdmin?(cur.items||[]):(cur.items||[]).filter(i=>i.shared!==false);let html="";
+html+=subs.map((sub,idx)=>{const sp=[...path,sub.id];return`<div class="col-card" ${isAdmin?`draggable="true" ondragstart="onCardDragStart(event,'sub','${sub.id}')" ondragover="onCardDragOver(event,'sub','${sub.id}')" ondragleave="onCardDragLeave(event)" ondragend="onCardDragEnd(event)" ondrop="onCardDrop(event,'sub','${sub.id}')"`:''} onclick="enterSub('${sub.id}')"><div style="display:flex;align-items:center;gap:14px">${isAdmin?`<span class="drag-grip" title="টেনে ধরে উপরে-নিচে সাজান" onclick="event.stopPropagation()">⠿</span>`:''}<div><div class="glow-item-title">${sub.name}</div>${isAdmin?`<div class="folder-meta"><span class="badge ${sub.shared!==false?'badge-open':'badge-lock'}">${sub.shared!==false?'উন্মুক্ত':'লক করা'}</span></div>`:''}</div></div><div style="display:flex;gap:8px;flex-wrap:wrap" onclick="event.stopPropagation()">${isAdmin?`<button class="btn btn-glass btn-sm" title="উপরে তুলুন" ${idx===0?'disabled':''} onclick="moveSubOrder('${sub.id}',-1)">⬆️</button><button class="btn btn-glass btn-sm" title="নিচে নামান" ${idx===subs.length-1?'disabled':''} onclick="moveSubOrder('${sub.id}',1)">⬇️</button><button class="btn btn-cyber btn-sm" onclick="openAndFocusAdd('${sub.id}')">➕ ভেতরে এক্সাম/PDF যোগ</button><button class="btn btn-orange btn-sm" onclick="addInside('${sub.id}')">📁+ ভেতরে ফোল্ডার</button><button class="btn btn-share btn-sm" onclick="openShareByPath('node','${encodeURIComponent(JSON.stringify(sp))}',null,'${encodeURIComponent(sub.name)}')">🔗 লিংক</button><button class="btn btn-glass btn-sm" onclick="toggleSubShare('${sub.id}')">${sub.shared!==false?'🔒 Lock':'👁️ উন্মুক্ত'}</button><button class="btn btn-glass btn-sm" onclick="renameNode('${sub.id}')">✏️</button><button class="btn btn-glass btn-sm" onclick="moveNode('${sub.id}')">📦</button><button class="btn btn-danger btn-sm" onclick="deleteSub('${sub.id}')">মুছুন</button>`:''}</div></div>`}).join("");
+html+=items.map((it,idx)=>{const j=JSON.stringify(it).replace(/'/g,"&#39;"),ex=it.type==="exam",arg=ex?`&quot;${it.id}&quot;`:j,fn=ex?"openExamId":"openPdf";const ended=ex&&isExamEndedForStudent(it);const examBtnLabel=ended?'📋 উত্তরপত্র দেখুন →':'📝 পরীক্ষা দিন →';const examBtnCls=ended?'btn-share':'btn-rainbow';return`<div class="col-card" ${isAdmin?`draggable="true" ondragstart="onCardDragStart(event,'item','${it.id}')" ondragover="onCardDragOver(event,'item','${it.id}')" ondragleave="onCardDragLeave(event)" ondragend="onCardDragEnd(event)" ondrop="onCardDrop(event,'item','${it.id}')"`:''} onclick='${fn}(${arg})'><div style="display:flex;align-items:center;gap:12px">${isAdmin?`<span class="drag-grip" title="টেনে ধরে উপরে-নিচে সাজান" onclick="event.stopPropagation()">⠿</span>`:''}<span class="badge ${it.type==='exam'?'badge-exam':'badge-pdf'}">${it.type==='exam'?'EXAM':'PDF'}</span><div class="glow-item-title">${it.title}</div>${isAdmin?`<span class="badge ${it.shared!==false?'badge-open':'badge-lock'}">${it.shared!==false?'উন্মুক্ত':'লক করা'}</span>`:''}</div><div style="display:flex;gap:8px;flex-wrap:wrap" onclick="event.stopPropagation()">${it.type==='exam'?`<button class="btn ${examBtnCls} btn-sm" onclick='openExamId(${arg})'>${examBtnLabel}</button>`:`<button class="btn btn-cyber btn-sm" onclick='openPdf(${j})'>PDF পড়ুন</button>`}${isAdmin?`<button class="btn btn-glass btn-sm" title="উপরে তুলুন" ${idx===0?'disabled':''} onclick="moveItemOrder('${it.id}',-1)">⬆️</button><button class="btn btn-glass btn-sm" title="নিচে নামান" ${idx===items.length-1?'disabled':''} onclick="moveItemOrder('${it.id}',1)">⬇️</button><button class="btn btn-share btn-sm" onclick="openShareByPath('item','${encodeURIComponent(JSON.stringify(path))}','${it.id}','${encodeURIComponent(it.title)}')">🔗 শুধু এটির লিংক</button>${it.type==='exam'?`<button class="btn btn-orange btn-sm" onclick="openSched('${it.id}')">${schedLabel(it)}</button><button class="btn btn-emerald btn-sm" onclick="openResultsModal('${it.id}')">📊 রেজাল্ট</button>`:''}<button class="btn btn-glass btn-sm" onclick="toggleItemShare('${it.id}')">${it.shared!==false?'🔒 Lock':'👁️ উন্মুক্ত'}</button><button class="btn btn-glass btn-sm" onclick="renameNode('${it.id}')">✏️</button><button class="btn btn-glass btn-sm" onclick="moveNode('${it.id}')">📦</button><button class="btn btn-danger btn-sm" onclick="deleteItem('${it.id}')">মুছুন</button>`:''}</div></div>`}).join("");
+if(!html)html=`<div class="empty-state rainbow-subtext">এই ফোল্ডারে এখনো কোনো সাব-ফোল্ডার, এক্সাম বা PDF যুক্ত করা হয়নি।</div>`;
+app.innerHTML=`<div class="topbar"><div class="breadcrumb">${bc}</div>${canBack?`<button class="btn btn-glass btn-sm" onclick="goBack()">← পেছনে যান</button>`:''}</div>${panel}<div class="single-col">${html}</div>`}
+async function enterSegment(id){if(isAdmin||unlocked.has(id)){path=[id];render();return}const ps=publicList().find(x=>x.id===id);if(ps&&ps.priv){path=["_empty"];window.emptyName=ps.name;render();return}askModal("🔒 পাসওয়ার্ড দিন","এই সেগমেন্টে ঢুকতে পাসওয়ার্ড লাগবে।","password",async v=>{if(await tryUnlock(id,v.trim())){path=[id];render()}})}function enterSub(id){path.push(id);render()}
+function jumpToPath(i){if(!isAdmin&&lockedScope&&lockedScope.type==="node"&&i<lockedScope.path.length-1)return;path=path.slice(0,i+1);render()}
+function goBack(){if(!isAdmin&&lockedScope&&lockedScope.type==="node"&&path.length<=lockedScope.path.length)return;path.pop();render()}
+let examOpen=false;function openExam(it){if(it){delete it._verifiedScriptUrl;delete it._verifiedRecord;}activeExam=it;examOpen=true;render()}function openExamId(id){const r=locate(id);if(r&&r.n)openExam(r.n)}function openPdf(it){if(!it.url){showToast("এই PDF শুধু আপলোডকারীর ডিভাইসে আছে — Drive লিংক ব্যবহার করুন");return}activePdf=it;render()}
+async function addMainSegment(){const n=document.getElementById("newMainSeg").value.trim();if(!n)return;const pw=(document.getElementById("newMainPw").value||"").trim();data.segments.push({id:"seg_"+Date.now(),name:n,shared:true,pw,adminOnly:!pw,subsegments:[],items:[]});await saveToDB();render();showToast("নতুন সেগমেন্ট স্থায়ীভাবে সেভ হয়েছে!")}
+async function toggleMainShare(id){const s=data.segments.find(x=>x.id===id);if(s){s.shared=s.shared===false;await saveToDB();render()}}
+function deleteMainSegment(id){const seg=data.segments.find(x=>String(x.id)===String(id));if(!seg)return;askDelete("🗑️ সেগমেন্ট স্থায়ীভাবে মুছুন",`"${seg.name}" সেগমেন্ট এবং এর ভেতরের সব ফোল্ডার ও লিংক স্থায়ীভাবে মুছে ফেলা হবে।`,async()=>{markDeletedIds(collectNodeIds(seg));data.segments=data.segments.filter(x=>String(x.id)!==String(id));await saveToDB();render();showToast(`"${seg.name}" স্থায়ীভাবে মুছে ফেলা হয়েছে!`)})}
+async function addSubsegment(){const n=document.getElementById("subNameInput").value.trim();if(!n){showToast("ফোল্ডারের নাম লিখুন!");return}const node=findNode(path);if(!node){showToast("সক্রিয় ফোল্ডার পাওয়া যায়নি!");return}node.subsegments=node.subsegments||[];const subId="sub_"+Date.now()+"_"+Math.floor(Math.random()*1000);node.subsegments.push({id:subId,name:n,shared:true,subsegments:[],items:[]});await saveToDB();render();showToast(`"${n}" ফোল্ডার তৈরি হয়েছে! উপরে-নিচে সাজাতে ⬆️ / ⬇️ চাপুন।`)}
+async function toggleSubShare(id){const s=findNode(path).subsegments.find(x=>x.id===id);if(s){s.shared=s.shared===false;await saveToDB();render()}}
+function deleteSub(id){const n=findNode(path);const sub=n&&(n.subsegments||[]).find(s=>String(s.id)===String(id));if(!sub)return;askDelete("🗑️ ফোল্ডার স্থায়ীভাবে মুছুন",`"${sub.name}" ফোল্ডার এবং এর ভেতরের সব ফাইল/সাব-ফোল্ডার স্থায়ীভাবে মুছে ফেলা হবে।`,async()=>{markDeletedIds(collectNodeIds(sub));n.subsegments=n.subsegments.filter(s=>String(s.id)!==String(id));await saveToDB();render();showToast(`"${sub.name}" ফোল্ডার স্থায়ীভাবে মুছে ফেলা হয়েছে!`)})}
+async function addExamItem(){const title=document.getElementById("examTitleInput").value.trim(),url=document.getElementById("examUrlInput").value.trim();if(!title||!url){showToast("এক্সামের নাম ও লিংক দিন!");return}const n=findNode(path);if(!n){showToast("সক্রিয় ফোল্ডার পাওয়া যায়নি!");return}n.items=n.items||[];n.items.push({id:"item_"+Date.now()+"_"+Math.floor(Math.random()*1000),type:"exam",title,url,shared:true});await saveToDB();render();showToast(`"${n.name}" ফোল্ডারে এক্সাম লিংক সেভ হয়েছে!`)}
+function readPdfFile(e){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=ev=>{pendingPdfData=ev.target.result;if(!document.getElementById("pdfTitleInput").value)document.getElementById("pdfTitleInput").value=f.name.replace(/\.pdf$/i,"");showToast("PDF ফাইল প্রস্তুত! এখন '+ PDF যোগ করুন' বাটনে চাপুন।")};r.readAsDataURL(f)}
+async function addPdfItem(){const title=document.getElementById("pdfTitleInput").value.trim();let url=document.getElementById("pdfUrlInput").value.trim();if(pendingPdfData)url=pendingPdfData;if(url.startsWith("data:")&&getCloudCfg()&&url.length>1e12){showToast("ক্লাউডে বড় ফাইল রাখা যায় না — Google Drive লিংক দিন");return}if(!title||!url){showToast("PDF শিরোনাম এবং লিংক বা ফাইল দিন!");return}if(url.includes("drive.google.com/file/d/"))url=url.replace(/\/view.*$/,"/preview");const n=findNode(path);if(!n){showToast("সক্রিয় ফোল্ডার পাওয়া যায়নি!");return}n.items=n.items||[];n.items.push({id:"item_"+Date.now()+"_"+Math.floor(Math.random()*1000),type:"pdf",title,url,shared:true});pendingPdfData="";await saveToDB();render();showToast(`"${n.name}" ফোল্ডারে PDF ফাইল সেভ হয়েছে!`)}
+async function toggleItemShare(id){const it=findNode(path).items.find(i=>i.id===id);if(it){it.shared=it.shared===false;await saveToDB();render()}}
+function deleteItem(id){const loc=locate(id);const label=loc&&loc.n?(loc.n.title||loc.n.name):"এই আইটেমটি";askDelete("🗑️ আইটেম স্থায়ীভাবে মুছুন",`"${label}" লিংক/ফাইলটি স্থায়ীভাবে মুছে ফেলা হবে।`,async()=>{markDeletedIds([id]);const n=findNode(path);if(n&&Array.isArray(n.items)){n.items=n.items.filter(i=>String(i.id)!==String(id))}const still=locate(id);if(still&&still.kind==='i'){still.list.splice(still.list.indexOf(still.n),1)}if(cloudDoc&&cloudDoc.sch)delete cloudDoc.sch[id];await saveToDB();render();showToast(`"${label}" স্থায়ীভাবে মুছে ফেলা হয়েছে!`)})}
+function exportBackup(){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:"application/json"}));a.download="RUDRAJIT_PODDER_OMI_Backup.json";a.click();showToast("ব্যাকআপ ফাইল ডাউনলোড হয়েছে!")}
+function importBackup(e){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=async ev=>{try{const p=JSON.parse(ev.target.result);if(p&&p.segments){data=p;await saveToDB();render();showToast("ব্যাকআপ সফলভাবে রিস্টোর হয়েছে!")}}catch(err){showToast("সঠিক ব্যাকআপ ফাইল নির্বাচন করুন!")}};r.readAsText(f)}
+render();loadInitialData();
+
+/* =========================================================================
+   ADMIN INTEGRATED STUDENT RESULTS (FIRESTORE: exam-d26dc)
+   ========================================================================= */
+const FB_PROJECT = "exam-d26dc";
+let fetchedResults = [];
+
+function fsVal(v){
+  if(!v)return null;
+  if("stringValue" in v)return v.stringValue;
+  if("integerValue" in v)return Number(v.integerValue);
+  if("doubleValue" in v)return Number(v.doubleValue);
+  if("booleanValue" in v)return v.booleanValue;
+  if("nullValue" in v)return null;
+  if("arrayValue" in v)return (v.arrayValue.values||[]).map(fsVal);
+  if("mapValue" in v){const o={};const f=v.mapValue.fields||{};for(const k in f)o[k]=fsVal(f[k]);return o;}
+  return null;
+}
+
+function findMatchingExamUrlForSubject(appId){
+  const isMath = appId.includes("math");
+  const allExams = [];
+  const wk = (n, trail) => {
+    const nextTrail = trail ? trail + " " + (n.name || "") : (n.name || "");
+    (n.items || []).forEach(i => {
+      if (i.type === "exam" && i.url) {
+        allExams.push({ item: i, fullText: (nextTrail + " " + (i.title || "") + " " + (i.url || "")).toLowerCase() });
+      }
+    });
+    (n.subsegments || []).forEach(sub => wk(sub, nextTrail));
+  };
+  data.segments.forEach(s => wk(s, ""));
+  const rx = isMath
+    ? /(math|গণিত|ত্রিকোণমিতি|ch\s*7|অধ্যায়\s*৭|অধ্যায়\s*৭)/i
+    : /(phys|পদার্থ|গ্যাস|ch\s*10|অধ্যায়\s*১০|অধ্যায়\s*১০)/i;
+  const found = allExams.find(x => rx.test(x.fullText));
+  return found ? found.item.url : "";
+}
+
+
+async function verifyEndedEmailInPortal(){
+  if(!activeExam) return;
+  const inp = document.getElementById("portalEndedEmailInput");
+  const msg = document.getElementById("portalEndedEmailMsg");
+  const btn = document.getElementById("btnPortalVerifyEmail");
+  const email = (inp ? inp.value : "").trim().toLowerCase();
+  if(!email){
+    if(msg){ msg.textContent = "অনুগ্রহ করে আপনার ইমেইল আইডি লিখুন।"; msg.style.display = "block"; }
+    return;
+  }
+  if(btn){ btn.disabled = true; btn.textContent = "যাচাই হচ্ছে..."; }
+  try{
+    const fullText = ((activeExam.title || "") + " " + pathNames(path).join(" ") + " " + (activeExam.url || "")).toLowerCase();
+    const isMath = /(math|গণিত|ত্রিকোণমিতি|ch\s*7|অধ্যায়\s*৭|অধ্যায়\s*৭)/i.test(fullText);
+    const primaryAppId = isMath ? "hsc-math1-ch7-rpo" : "hsc-physics1-ch10-rpo";
+    const secondaryAppId = isMath ? "hsc-physics1-ch10-rpo" : "hsc-math1-ch7-rpo";
+
+    const queryByEmail = async (appId) => {
+      const qUrl = `https://firestore.googleapis.com/v1/projects/${FB_PROJECT}/databases/(default)/documents/artifacts/${appId}/public/data:runQuery`;
+      const res = await fetch(qUrl, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          structuredQuery: {
+            from: [{ collectionId: "exam_submissions" }],
+            where: {
+              fieldFilter: {
+                field: { fieldPath: "studentEmail" },
+                op: "EQUAL",
+                value: { stringValue: email }
+              }
+            },
+            limit: 1
+          }
+        })
+      });
+      if(!res.ok) return null;
+      const rows = await res.json();
+      if(Array.isArray(rows)){
+        for(const r of rows){
+          if(r && r.document && r.document.fields){
+            return fsVal({mapValue:{fields:r.document.fields}}) || null;
+          }
+        }
+      }
+      return null;
+    };
+
+    const [m1, m2] = await Promise.all([queryByEmail(primaryAppId), queryByEmail(secondaryAppId)]);
+    const match = m1 || m2;
+    if(match){
+      const base = normalizeUrl(activeExam.url);
+      const sep = base.includes("?") ? "&" : "?";
+      activeExam._verifiedScriptUrl = `${base}${sep}script=${encodeURIComponent(match.deviceKey || "")}&email=${encodeURIComponent(match.studentEmail || email)}`;
+      activeExam._verifiedRecord = match;
+      render();
+    } else {
+      if(msg){ msg.textContent = "দু:খিত, এই ইমেইল আইডি দিয়ে নির্ধারিত সময়ের মধ্যে কোন পরীক্ষা দেওয়া হয় নি।"; msg.style.display = "block"; }
+    }
+  } finally {
+    if(btn){ btn.disabled = false; btn.textContent = "📋 উত্তরপত্র দেখুন"; }
+  }
+}
+
+function openResultsModal(examItemId){
+  const modal = document.getElementById("resultsModal");
+  const sel = document.getElementById("resSubjectSelect");
+  const urlInp = document.getElementById("resExamUrlInput");
+  if(examItemId){
+    const loc = locate(examItemId);
+    if(loc && loc.n){
+      const t = (loc.n.title || "") + " " + pathNames(path).join(" ");
+      if(/math|গণিত|ত্রিকোণমিতি|7|৭/i.test(t)) sel.value = "hsc-math1-ch7-rpo";
+      else if(/phys|পদার্থ|গ্যাস|10|১০/i.test(t)) sel.value = "hsc-physics1-ch10-rpo";
+      if(urlInp) urlInp.value = loc.n.url || "";
+    }
+  } else if(urlInp) {
+    urlInp.value = findMatchingExamUrlForSubject(sel.value) || "";
+  }
+  modal.classList.add("active");
+  loadCloudResults(true);
+}
+
+function closeResultsModal(){
+  document.getElementById("resultsModal").classList.remove("active");
+}
+
+async function loadCloudResults(keepUrl){
+  const appId = document.getElementById("resSubjectSelect").value;
+  const urlInp = document.getElementById("resExamUrlInput");
+  if(!keepUrl && urlInp){
+    urlInp.value = findMatchingExamUrlForSubject(appId) || "";
+  }
+  const statusEl = document.getElementById("resCloudStatus");
+  const tbody = document.getElementById("resTableBody");
+  statusEl.style.color = "#ffd166";
+  statusEl.textContent = "ক্লাউড থেকে রেজাল্ট আনা হচ্ছে...";
+  tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;padding:24px;color:#94a3b8">লোড হচ্ছে...</td></tr>';
+
+  try{
+    const url = `https://firestore.googleapis.com/v1/projects/${FB_PROJECT}/databases/(default)/documents/artifacts/${appId}/public/data/exam_submissions?pageSize=300`;
+    const res = await fetch(url);
+    const json = await res.json();
+    if(!res.ok){
+      const errMsg = (json && json.error && json.error.message) ? json.error.message : ("HTTP " + res.status);
+      statusEl.style.color = "#fca5a5";
+      statusEl.textContent = "❌ ক্লাউড এরর: " + errMsg + " (Firestore Rules-এ allow read, write: if true; দিন)";
+      tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;padding:24px;color:#fca5a5">ক্লাউড থেকে ডেটা আনা যায়নি।</td></tr>';
+      return;
+    }
+    const docs = Array.isArray(json.documents) ? json.documents : [];
+    fetchedResults = docs.map(d => {
+      const obj = fsVal({mapValue:{fields:d.fields||{}}}) || {};
+      obj._docName = d.name;
+      return obj;
+    }).sort((a,b)=>(b.timestampMs||0)-(a.timestampMs||0));
+
+    statusEl.style.color = "#6ee7b7";
+    statusEl.textContent = `☁️ সংযুক্ত ✓ — মোট ${fetchedResults.length} জন শিক্ষার্থীর রেজাল্ট পাওয়া গেছে`;
+    renderResultsTable();
+  }catch(e){
+    statusEl.style.color = "#fca5a5";
+    statusEl.textContent = "❌ নেটওয়ার্ক এরর: ক্লাউডে সংযোগ করা যায়নি।";
+    tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;padding:24px;color:#fca5a5">লোড ব্যর্থ হয়েছে।</td></tr>';
+  }
+}
+
+function renderResultsTable(){
+  const tbody = document.getElementById("resTableBody");
+  const q = (document.getElementById("resSearchInput").value || "").trim().toLowerCase();
+  const list = q ? fetchedResults.filter(s => (s.studentName||"").toLowerCase().includes(q) || (s.studentEmail||"").toLowerCase().includes(q)) : fetchedResults;
+
+  if(list.length === 0){
+    tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;padding:24px;color:#94a3b8">কোনো রেজাল্ট পাওয়া যায়নি।</td></tr>';
+    return;
+  }
+
+  tbody.innerHTML = list.map((s, idx) => {
+    const safeName = String(s.studentName || "অজানা").replace(/</g,"&lt;");
+    const safeEmail = String(s.studentEmail || "-").replace(/</g,"&lt;");
+    const docNameEnc = encodeURIComponent(s._docName || "");
+    const devEnc = encodeURIComponent(s.deviceKey || "");
+    const emailEnc = encodeURIComponent(s.studentEmail || "");
+    return `<tr>
+      <td>${idx+1}</td>
+      <td><div style="font-weight:800;color:#fff">${safeName}</div><div style="font-size:11.5px;color:#7dd3fc">${safeEmail}</div></td>
+      <td style="font-weight:900;color:#ffae00">${Number(s.score||0).toFixed(2)}</td>
+      <td><span style="color:#6ee7b7;font-weight:800">${s.correctCount||0}</span> / <span style="color:#fca5a5;font-weight:800">${s.wrongCount||0}</span> / <span style="color:#94a3b8">${s.skippedCount||0}</span></td>
+      <td style="font-size:11.5px;color:#cbd5e1">${s.submittedAt || "-"}</td>
+      <td style="text-align:right;white-space:nowrap">
+        <button class="btn btn-share btn-sm" onclick="openStudentScriptFromPortal('${devEnc}','${emailEnc}')">উত্তরপত্র</button>
+        <button class="btn btn-danger btn-sm" onclick="deleteCloudResult('${docNameEnc}','${safeName.replace(/'/g,"")}')">রিসেট</button>
+      </td>
+    </tr>`;
+  }).join("");
+}
+
+function openStudentScriptFromPortal(devEnc, emailEnc){
+  const appId = document.getElementById("resSubjectSelect").value;
+  let baseUrl = (document.getElementById("resExamUrlInput").value || "").trim();
+  if(!baseUrl){
+    baseUrl = findMatchingExamUrlForSubject(appId);
+  }
+  if(!baseUrl){
+    // Built-in summary fallback if exam URL for this subject isn't added yet
+    const dev = decodeURIComponent(devEnc);
+    const em = decodeURIComponent(emailEnc).toLowerCase();
+    const rec = fetchedResults.find(s => (dev && s.deviceKey === dev) || (em && String(s.studentEmail||"").toLowerCase() === em));
+    if(rec && Array.isArray(rec.responses)){
+      const opts = ["ক","খ","গ","ঘ"];
+      const rows = rec.responses.map((r,i)=>{
+        const u = r.selected===null ? "ফাঁকা" : opts[r.selected];
+        const c = opts[r.correct];
+        const col = r.status==="correct" ? "#6ee7b7" : (r.status==="wrong" ? "#fca5a5" : "#ffd166");
+        return `<div style="padding:6px 10px;border-radius:8px;background:rgba(255,255,255,.05);font-size:12.5px;color:${col}">প্রশ্ন ${i+1}: উত্তর <b>${u}</b> | সঠিক <b>${c}</b></div>`;
+      }).join("");
+      document.getElementById("shareModalTitle").textContent = `📋 ${rec.studentName} (${Number(rec.score||0).toFixed(2)} / 50)`;
+      document.getElementById("shareModalDesc").textContent = "এই বিষয়ের এক্সাম লিংক পোর্টালে যোগ না থাকায় সংক্ষিপ্ত উত্তরপত্র দেখানো হচ্ছে:";
+      document.getElementById("shareLinkDisplay").innerHTML = `<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:6px;max-height:280px;overflow-y:auto">${rows}</div>`;
+      document.getElementById("shareModal").classList.add("active");
+      return;
+    }
+    showToast("উপরে এক্সাম লিংকের ঘরে এই বিষয়ের পরীক্ষার লিংকটি বসান");
+    return;
+  }
+  baseUrl = normalizeUrl(baseUrl);
+  const sep = baseUrl.includes("?") ? "&" : "?";
+  const targetUrl = `${baseUrl}${sep}script=${devEnc}&email=${emailEnc}`;
+  closeResultsModal();
+  activeExam = { id: "preview_script", type: "exam", title: "শিক্ষার্থীর উত্তরপত্র", url: targetUrl, ov: "open" };
+  examOpen = true;
+  render();
+}
+
+async function deleteCloudResult(docNameEnc, studentName){
+  const docName = decodeURIComponent(docNameEnc);
+  if(!docName) return;
+  askDelete("🗑️ শিক্ষার্থীর রেকর্ড মুছুন", `"${studentName}"-এর রেজাল্ট ক্লাউড থেকে মুছে ফেলতে চান?`, async () => {
+    // Optimistically remove immediately (0ms UI feedback)
+    const prev = fetchedResults.slice();
+    fetchedResults = fetchedResults.filter(s => s._docName !== docName);
+    renderResultsTable();
+    const statusEl = document.getElementById("resCloudStatus");
+    if(statusEl) statusEl.textContent = `☁️ সংযুক্ত ✓ — মোট ${fetchedResults.length} জন শিক্ষার্থীর রেজাল্ট পাওয়া গেছে`;
+    try{
+      const res = await fetch(`https://firestore.googleapis.com/v1/${docName}`, { method: "DELETE" });
+      if(res.ok){
+        showToast(`"${studentName}"-এর রেকর্ড মুছে ফেলা হয়েছে! শিক্ষার্থী এখন আবার পরীক্ষা দিতে পারবে।`);
+      } else {
+        fetchedResults = prev;
+        renderResultsTable();
+        showToast("মুছতে ব্যর্থ হয়েছে (" + res.status + ")");
+      }
+    }catch(e){
+      fetchedResults = prev;
+      renderResultsTable();
+      showToast("নেটওয়ার্ক এরর!");
+    }
+  });
+}
+
+function exportResultsCsv(){
+  if(!fetchedResults.length){ showToast("ডাউনলোড করার মতো কোনো রেজাল্ট নেই"); return; }
+  const headers = ["Rank","Student Name","Email","Score","Correct","Wrong","Skipped","Percentage","Submitted At"];
+  const rows = fetchedResults.map((s,i)=>[
+    i+1,
+    `"${String(s.studentName||"").replace(/"/g,'""')}"`,
+    `"${String(s.studentEmail||"").replace(/"/g,'""')}"`,
+    Number(s.score||0).toFixed(2),
+    s.correctCount||0,
+    s.wrongCount||0,
+    s.skippedCount||0,
+    `${Number(s.percentage||0).toFixed(1)}%`,
+    `"${String(s.submittedAt||"").replace(/"/g,'""')}"`
+  ]);
+  const csv = "\uFEFF" + [headers.join(","), ...rows.map(r=>r.join(","))].join("\n");
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([csv], {type:"text/csv;charset=utf-8;"}));
+  a.download = document.getElementById("resSubjectSelect").value + "_Results.csv";
+  a.click();
+}
+</script></body></html>
