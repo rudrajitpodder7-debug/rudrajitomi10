@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="bn"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"><meta name="robots" content="noindex, nofollow, noarchive"><title>RUDRAJIT PODDER OMI</title>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Hind+Siliguri:wght@500;600;700&family=Orbitron:wght@700;800;900&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Hind+Siliguri:wght@500;600;700&family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@700;800;900&family=Syne:wght@700;800&display=swap" rel="stylesheet">
 <style>
 :root{--bg-dark:#040308;--bg-card:rgba(14,12,26,.85);--text-main:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box;margin:0;padding:0;font-family:'Syne','Hind Siliguri',sans-serif}
@@ -13,7 +13,7 @@ body{background-color:var(--bg-dark);background-image:radial-gradient(circle at 
 .header,.seg-card,.col-card,.exam-interface{position:relative;background:var(--bg-card);overflow:hidden}
 .header::before,.seg-card::before,.col-card::before,.exam-interface::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:2.5px;background:linear-gradient(120deg,#ff2a85,#ffae00,#00ff9d,#00e5ff,#a855f7,#ff2a85);background-size:300% 300%;animation:flowRainbow 4s linear infinite;-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
 .col-card::before{padding:1.5px}
-.header{backdrop-filter:blur(22px);border-radius:26px;padding:26px 30px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:18px;box-shadow:0 20px 55px rgba(0,0,0,.85),0 0 40px rgba(255,42,133,.25)}
+.header{border-radius:26px;padding:26px 30px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:18px;box-shadow:0 20px 55px rgba(0,0,0,.85),0 0 40px rgba(255,42,133,.25)}
 .brand{display:flex;align-items:center;gap:20px;cursor:pointer}
 .logo-wrap{position:relative;padding:3px;border-radius:20px;background:linear-gradient(135deg,#ff2a85,#ffae00,#00e5ff,#a855f7);background-size:300% 300%;animation:flowRainbow 3.5s linear infinite;box-shadow:0 0 28px rgba(255,107,0,.7),0 0 45px rgba(0,229,255,.45);transition:transform .3s}
 .brand:hover .logo-wrap{transform:scale(1.07) rotate(-2deg)}
@@ -39,7 +39,7 @@ body{background-color:var(--bg-dark);background-image:radial-gradient(circle at 
 .btn-sm{padding:6px 12px;font-size:12px;border-radius:9px}
 .home-row{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 @media(max-width:680px){.home-row{gap:10px}.seg-card{padding:20px 10px!important}.seg-title{font-size:15px!important}}
-.seg-card{backdrop-filter:blur(18px);border-radius:24px;padding:32px 22px;cursor:pointer;transition:all .3s;box-shadow:0 14px 38px rgba(0,0,0,.75);display:flex;flex-direction:column;align-items:flex-start}
+.seg-card{border-radius:24px;padding:32px 22px;cursor:pointer;transition:all .3s;box-shadow:0 14px 38px rgba(0,0,0,.75);display:flex;flex-direction:column;align-items:flex-start}
 .seg-card:hover{transform:translateY(-7px) scale(1.02);box-shadow:0 20px 48px rgba(255,42,133,.35),0 0 30px rgba(0,229,255,.3)}
 .seg-icon{width:54px;height:54px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:26px;margin-bottom:16px;background:linear-gradient(135deg,rgba(255,42,133,.25),rgba(0,229,255,.2));border:1px solid rgba(255,174,0,.6);box-shadow:0 0 22px rgba(255,42,133,.45)}
 .seg-title,.glow-item-title,.breadcrumb span{background:linear-gradient(90deg,#ffbe0b,#ff006e,#00f5d4,#8338ec,#ffbe0b);background-size:300% 300%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:flowRainbow 4s linear infinite}
@@ -71,7 +71,7 @@ body{background-color:var(--bg-dark);background-image:radial-gradient(circle at 
 .badge-pdf{background:rgba(236,72,153,.25);color:#f9a8d4;border:1px solid rgba(236,72,153,.55)}
 .badge-open{background:rgba(16,185,129,.25);color:#6ee7b7}.badge-lock{background:rgba(148,163,184,.25);color:#e2e8f0}
 .empty-state{background:var(--bg-card);border:1px dashed rgba(0,229,255,.45);border-radius:20px;padding:38px 20px;text-align:center;font-size:16px;font-weight:700}
-.modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.8);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:16px;z-index:100}
+.modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.8);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:16px;z-index:100}
 .modal-backdrop.active{display:flex}
 .modal{background:#100e1c;border:1.5px solid #ff2a85;border-radius:24px;padding:28px;width:100%;max-width:470px;box-shadow:0 24px 60px rgba(0,0,0,.9),0 0 35px rgba(255,42,133,.4)}
 .modal h3{font-size:20px;margin-bottom:10px}.modal p{font-size:13.5px;color:#cbd5e1;margin-bottom:14px;line-height:1.6}
@@ -89,10 +89,22 @@ body{background-color:var(--bg-dark);background-image:radial-gradient(circle at 
 .res-table th{background:rgba(255,42,133,.16);color:#ffd166;padding:10px 12px;font-weight:800;border-bottom:1px solid rgba(255,255,255,.12);white-space:nowrap}
 .res-table td{padding:10px 12px;border-bottom:1px solid rgba(255,255,255,.07);color:#f1f5f9;vertical-align:middle}
 .res-table tr:hover td{background:rgba(255,255,255,.04)}
+.rev-card,.rev-card *,.rev-opt,.rev-opt *,.vfrac,.vfrac *,.vsqrt,.vsqrt *{font-family:'Inter','Hind Siliguri',sans-serif!important}
+.vfrac{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;vertical-align:middle;margin:0 4px;line-height:1.08}
+.vfrac>.num{display:block;padding:0 4px 2px 4px;border-bottom:1.6px solid currentColor;text-align:center;font-size:.88em}
+.vfrac>.den{display:block;padding:2px 4px 0 4px;text-align:center;font-size:.88em}
+.vsqrt{display:inline-flex;align-items:stretch;vertical-align:middle;margin:1px 2px;line-height:1.15}
+.vsqrt-sign{width:.68em;min-width:11px;flex-shrink:0;display:block}
+.vsqrt-body{display:inline-flex;align-items:center;border-top:1.55px solid currentColor;padding:2px 3px 0 2px}
+.vsqrt .vsqrt{margin-top:2px}
+.rev-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0}
+@media(max-width:600px){.rev-tabs{grid-template-columns:repeat(2,1fr)}}
+.rev-card{border-radius:18px;background:rgba(13,13,19,.95);border:1px solid rgba(255,255,255,.12);padding:18px;margin-bottom:14px;text-align:left}
+.rev-opt{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.03);font-size:14px;margin-top:8px}
 </style></head>
 <body>
 <div class="wrapper">
-<header class="header"><div class="brand" onclick="handleBrandClick()"><div class="logo-wrap"><img class="logo" src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBQYFBAYGBQYHBwYIChAKCgkJChQODwwQFxQYGBcUFhYaHSUfGhsjHBYWICwgIyYnKSopGR8tMC0oMCUoKSj/2wBDAQcHBwoIChMKChMoGhYaKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCj/wAARCAB4AHgDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDHA5qRfekApwFeK2ewoiNHnkUzZVhPenNFkZWlzFcpWC0u2pQtOCcUuYfKQheavWoyKg2GrdovNZykUoj5o+OKoyLya2JY/krOkTk1MZDlEpFaTbxU5XmmkVqpkOJARSFamIppFUpEuJAy0U9hRV8xLiSgUuKDwaUHBrHmN+UVVqxEKiDKFyTgDqagnvobZWlkkTZjghs1DbZSjY0DGpOB96mhVzjIz6ZrhfEni5Fcw2LlmyMsjEDj3rAv/Eeq3d1FdxypDPGMKY0xx6HPWtI0ZPfQl1Io9cEeelTwJhhXlun/ABD1O3kVb+1guF6ErlG/qP0r0zw9qdrrVgl3ZMSucMh+8jehrGrTnTV2aU5Rnsa8keYgazZo+tbyJuhxWbcw4auaEzRxuZTJg1Ey1ekTmoHXFbqRm4lVl5pjDFTkUxhVqRPKV2oqRwBRV8xPKNJpAcmlam5qGzblJo/asDx2sMHh64upUj84AJGQuDkn1/Wt6M81z/xLQv4Smb+5LGf1x/WnS/iJCmrQbPK7d1Y89a1LcDjBrDiq/byMuPSvSnE4oM1pbRJo8j7wrQ8G6nNoWtxuSfs0pCTL2K+v1HWs+1nzjNa1vZpdYxjNclSVotS2OmELu6PVL67/ALcddK0mXKlszToeAB6GuV13VNf8MalBHesLqyUEKzD/AFq+7ddw/wC5rrfhnpt3p8LyyWpa2mwu/GD+HtUPjjw/rur28kqhTApO21HBwO+D1P615NGvBVOR7HdOi3G63ItH1ez1u2M9izHacOjDDIfQ1ZkjrzHw9fSeHNTaZ1ZoXGyaPoSP8RXp9rdQX9pHc2jiSGQZBH8j6GuirHkemxjDVa7lZ0A61Xc4NXJVNU5BSjIHEgkaimy0VsmZtHO+HfEkWo6cs148EEoX5gWxk88gHtVrRNetNYmuUtN+IccsMbs55HtxXlFpfQxaVPbtExuGYFJAcYA7Gl07UZrIu8E0sMhAA8s43HP8XrXoSwqd7HJHFNWTPaLm+t7KIyXUyRJ/tHGfp615p4/uZX12QxXMj2s8SMqhjtx6Y+ozWbf39xq7xzXtwGdRtAI2hfoBUp08XEUbtI6RINrO68KcZx19qVKiqTu3qXUquqrJGREKuRLUO1VYgHIzwaswHnpW0mZwRct15rrfDCj7XEGIwWH3un41y9upOM8V23hHSXvCs5kEdsGKswPzZA7D8a83F6wPQw2jPq7wDBYy6QrxCKUjC8AYAA4wKzPiG1hp2J5HSPcpLD1+grgPDNxLpmDY30yMB/F0P5UmvyHUJml1OZp2P8IJA/xryFiFKgqEoLmT3NI4KUMQ63Pp2PCfFM32nUrqcjHmyM+PTJrL0fXr7RLgvZyZjb78T8q34evvXrd/4b0a6yTbHPtI3+NcD488O2mmJBPp6yIsjFGQksBxnOT/ACr18PWhNKm0YV6co++jrdA8RW2vWzNEDHOmPMibqPcHuKuynrXhhaWCQPE7o4OQynBFes6Fqq6ppMNwGHmY2yj0Ydf8aVbD+z96OwUa3tPde5flNFQSPRUJFs8IWpV60wKfxFIz7Tgdf5V7rPDRaDKn3uvpQ9xJLhWY7R0GaqKSxyc5qzEMdahm0SeIdKuxOqDmqHmgdKQSZNZSjc2jKxq/aSTweK63wDqM6X0ltuYwMhcjspHeuCR+a1tHu5LeVvLkZCwxlTisatJSi0b0qnLJM9vtb7YQSwA9zUl/qcLgKsql/QGvK7a/lmZfOmZgOBuOa09Rw1luVscda8p4aKlZnf7d2vY64X+1uTxUdzJaapBNaSEOCMMvp7j3Fec2mu3NrOPOZp4MYxnp+NbOiXqfbWkiZ2E4LdSdpznBHat3hnHVGftlLQ5nV7AW15PATu8tiufWs22mutNuBNZysjA5K54b2I712Pim3BnW6GNsvyt7MB/WuWuYcZIrspzurM4qkLPQ9CguRc2kU68LIgYD0zRXL+ENQKyNYTNlWy0Wex7j+tFZOHK7HRGfMrmb4j02DT9LkmW08uTIVWyeM964wDJr0XxpLH/wjreapSVpECjPU9f5ZrzkvjpXpwbaPIlZMlBC0vmZqvnmnA1VgUiwrVIpxVYGpFapaLTLaNzVqOTHfpWeh9amRuazkjaMjcs52aRSxrqnlEmnke1cRZyfOvNdLFMfs/tiuCvC7TOujPRpnMXxKTNgkc8U+31e4t8eU5TH909+9Jq4xKWFZLNXdBKSOKcnFnRt4kkmsnt7kyyZOdxI/Dj60yG5WdOvzVzhbmnRztG2QaUqKewKs/tG2WeCdJYiQ6HcD6Giq0F2sq4Y/NRUcvcvm7FfxDJiWOFJXeMDfhmzgmsc1qeKNi6w6xxrGFVcqBjnGen41lEgD3rtitDhb1CnA1FmnA81QXJQeaerVCDT1NQ0WmWA3FORsGq+6nK1RY0UjTtX+cV0FrLmEjNctbPhhW1ay4OPWuStDU6aciDVOVzWIzc1tX7AqRWZaWM99ceVbhM/3ncIo/E1vS+Ewq7lUtxTQSTgck9AK7S08DSYVr28iIPQQnIP41uW/h62tIsQxRRyYHzgkk/iT/Kr54kckjhNMsCJFlvSYolOdpBy3scdKK9Cls7dVIlhhcnk7QRiip5kws0eWa5d/a9ZvJx0eQ4+nQVSzRRXUkc17hmloopMdxQaeDgUUUikANPU0UUmikyeF8EGtOF8EUUVz1EdFN6EjsrTIHzsJ5xRJHbgkxXMQyfusMUUUU9iamo5GugoWG5UqhyFSQjFOj1TUbeX95MwA7HDZ/SiiuiyZg20WpfFl4qbVghDeuOKKKKXJHsJzbP/2Q==" alt="Logo"></div><div><div class="brand-title rainbow-text">RUDRAJIT PODDER OMI</div><div class="brand-sub rainbow-subtext">studying in<br>Department of Electrical and Electronic Engineering,<br>University of Dhaka</div></div></div><div class="header-actions" id="authArea"></div></header>
+<header class="header"><div class="brand" onclick="handleBrandClick()"><div class="logo-wrap"><img class="logo" src="data:image/jpeg;base64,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" alt="Logo"></div><div><div class="brand-title rainbow-text">RUDRAJIT PODDER OMI</div><div class="brand-sub rainbow-subtext">studying in<br>Department of Electrical and Electronic Engineering,<br>University of Dhaka</div></div></div><div class="header-actions" id="authArea"></div></header>
 <main id="app"></main></div>
 <div class="modal-backdrop" id="pinModal"><div class="modal"><h3 class="rainbow-text">🔐 Admin Security PIN</h3><p>অ্যাডমিন কন্ট্রোল আনলক করতে পিন দিন।</p><div class="form-row"><input type="password" id="pinInput" class="input" placeholder="PIN লিখুন..." onkeydown="if(event.key==='Enter')verifyPin()"><button class="btn btn-rainbow" onclick="verifyPin()">Unlock</button></div><div style="text-align:right;margin-top:8px"><button class="btn btn-glass btn-sm" onclick="closePinModal()">বাতিল</button></div></div></div>
 <div class="modal-backdrop" id="cloudModal"><div class="modal"><h3 class="rainbow-text">☁️ Live Cloud Sync Setup</h3><p>jsonbin.io-এর ফ্রি Bin ID ও API Key দিন, তাহলে সব শিক্ষার্থীর লিংকে পরিবর্তন তাৎক্ষণিক আপডেট হবে।</p><div class="form-row"><input type="text" id="cloudBinInput" class="input" placeholder="JSONBin Bin ID দিন..."></div><div class="form-row"><input type="password" id="cloudKeyInput" class="input" placeholder="X-Master-Key দিন..."></div><div style="display:flex;justify-content:flex-end;gap:8px;margin-top:10px"><button class="btn btn-glass btn-sm" onclick="closeCloudModal()">বাতিল</button><button class="btn btn-emerald btn-sm" onclick="saveCloudConfig()">কানেক্ট ও সিঙ্ক</button></div></div></div>
@@ -303,7 +315,9 @@ function folderStats(node){return""}
 function pathNames(p){const names=[];let list=data.segments;for(const id of p){const f=list.find(x=>String(x.id)===String(id));if(!f)break;names.push(f.name);list=f.subsegments||[]}return names}
 function render(){renderAuth();const app=document.getElementById("app"),single=!isAdmin&&lockedScope&&lockedScope.type==="item",nodeLocked=!isAdmin&&lockedScope&&lockedScope.type==="node";
 setTimeout(addEndNote,0);if(activeExam&&!isAdmin&&examGate(activeExam)){app.innerHTML=lockedHtml(activeExam);return}
-if(activeExam){const s=schedOf(activeExam),now=Date.now(),ended=isExamEndedForStudent(activeExam);if(!isAdmin&&ended&&!activeExam._verifiedScriptUrl){app.innerHTML=`<div class="exam-interface"><h2 class="rainbow-text">⏳ ${activeExam.title}</h2><p style="margin-bottom:16px">আগে পরীক্ষা দিয়ে থাকলে আপনার ইমেইল আইডি দিয়ে উত্তরপত্র দেখুন</p><div class="form-row"><input type="email" id="portalEndedEmailInput" class="input" placeholder="আপনার ইমেইল আইডি লিখুন..." onkeydown="if(event.key==='Enter')verifyEndedEmailInPortal()"></div><div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><button type="button" id="btnPortalVerifyEmail" class="btn btn-rainbow" onclick="verifyEndedEmailInPortal()">📋 উত্তরপত্র দেখুন</button>${single?'':`<button type="button" class="btn btn-glass" onclick="closeExamWindow()">← ফিরে যান</button>`}</div><p id="portalEndedEmailMsg" style="display:none;color:#fca5a5;font-weight:800;margin-top:16px;margin-bottom:0"></p></div>`;return}if(!isAdmin&&!ended){markExamAttempted(activeExam.id)}const frameUrl=activeExam._verifiedScriptUrl||getExamDisplayUrl(activeExam);let noteText="📝 এখানেই পরীক্ষা দিন";if(isAdmin)noteText="👁️ অ্যাডমিন প্রিভিউ (এক্সাম উইন্ডো)";else if(activeExam._verifiedScriptUrl)noteText="📋 আপনার উত্তরপত্র";else if(s.ov==='open')noteText="🔓 পরীক্ষা উন্মুক্ত আছে — এখানেই অংশগ্রহণ করুন";else if(s.end)noteText=`⏳ পরীক্ষাটি ${fmtD(s.end)} তারিখে ${fmtT(s.end)} সময়ে শেষ হবে`;const remText=(!isAdmin&&!activeExam._verifiedScriptUrl&&s.end&&s.ov!=='open'&&s.end>now)?("বাকি: "+fmtRem(s.end-now)):"";app.innerHTML=`<div id="examWindowWrap" class="exam-window"><div class="topbar"><div class="glow-item-title">📝 ${activeExam.title}</div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-glass btn-sm" onclick="reloadExamFrame()">🔄 রিলোড</button><button class="btn btn-cyber btn-sm" onclick="toggleExamFullscreen()">⛶ ফুলস্ক্রিন</button>${single?'':`<button class="btn btn-glass btn-sm" onclick="closeExamWindow()">← ফিরে যান</button>`}</div></div><div class="exam-status-bar"><span id="examStatusNote" ${ended?'data-ended="1"':''}>${noteText}</span><span id="examCountdown" class="exam-countdown">${remText}</span></div>${activeExam._verifiedRecord ? `<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:12px 16px;border-radius:12px;background:rgba(16,185,129,.12);border:1px solid rgba(16,185,129,.4);font-size:13px"><div><strong style="color:#fff;font-size:15px">${activeExam._verifiedRecord.studentName || ''}</strong> <span style="color:#7dd3fc">(${activeExam._verifiedRecord.studentEmail || ''})</span><div style="margin-top:4px;color:#e2e8f0">প্রাপ্ত নম্বর: <strong style="color:#ffae00;font-size:15px">${Number(activeExam._verifiedRecord.score || 0).toFixed(2)} / 50</strong> | সঠিক: <span style="color:#6ee7b7">${activeExam._verifiedRecord.correctCount || 0}</span> | ভুল: <span style="color:#fca5a5">${activeExam._verifiedRecord.wrongCount || 0}</span> | ফাঁকা: ${activeExam._verifiedRecord.skippedCount || 0}</div></div><a class="btn btn-share btn-sm" href="${frameUrl}" target="_blank" rel="noopener">🔗 পূর্ণাঙ্গ উত্তরপত্র খুলুন</a></div>` : ''}<iframe id="examFrame" class="pdf-frame" style="height:78vh" allow="fullscreen; clipboard-write; camera; microphone" referrerpolicy="no-referrer-when-downgrade"></iframe></div>`;document.getElementById("examFrame").src=frameUrl;return}
+if(activeExam){const s=schedOf(activeExam),now=Date.now(),ended=isExamEndedForStudent(activeExam);if(!isAdmin&&ended&&!activeExam._verifiedScriptUrl){app.innerHTML=`<div class="exam-interface"><h2 class="rainbow-text">⏳ ${activeExam.title}</h2><p style="margin-bottom:16px">আগে পরীক্ষা দিয়ে থাকলে আপনার ইমেইল আইডি দিয়ে উত্তরপত্র দেখুন</p><div class="form-row"><input type="email" id="portalEndedEmailInput" class="input" placeholder="আপনার ইমেইল আইডি লিখুন..." onkeydown="if(event.key==='Enter')verifyEndedEmailInPortal()"></div><div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><button type="button" id="btnPortalVerifyEmail" class="btn btn-rainbow" onclick="verifyEndedEmailInPortal()">📋 উত্তরপত্র দেখুন</button>${single?'':`<button type="button" class="btn btn-glass" onclick="closeExamWindow()">← ফিরে যান</button>`}</div><p id="portalEndedEmailMsg" style="display:none;color:#fca5a5;font-weight:800;margin-top:16px;margin-bottom:0"></p></div>`;return}
+if(activeExam._verifiedRecord&&activeExam._openScriptIframe){app.innerHTML=renderNativeAnswerScriptHtml(activeExam._verifiedRecord,activeExam._verifiedAppId||'hsc-physics1-ch10-rpo',"activeExam._openScriptIframe=false;render()");return}
+if(!isAdmin&&activeExam._verifiedRecord&&!activeExam._openScriptIframe){const r=activeExam._verifiedRecord;app.innerHTML=`<div class="exam-interface" style="max-width:620px;text-align:left"><div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;border-bottom:1px solid rgba(255,255,255,.12);padding-bottom:16px;margin-bottom:18px"><div><span style="font-size:12px;font-weight:800;color:#6ee7b7">ক্লাউডে সংরক্ষিত</span><h2 class="rainbow-text" style="margin:4px 0 2px;font-size:24px">${String(r.studentName||'').replace(/</g,'&lt;')}</h2><div style="font-size:12px;color:#7dd3fc">${String(r.studentEmail||'').replace(/</g,'&lt;')} • ${r.submittedAt||''}</div></div><div style="display:flex;gap:10px"><div style="padding:10px 16px;border-radius:14px;background:rgba(0,0,0,.55);border:1px solid rgba(255,174,0,.5);text-align:center"><span style="font-size:11px;color:#cbd5e1;display:block">মোট প্রাপ্ত নম্বর</span><strong style="font-size:24px;color:#ffae00">${Number(r.score||0).toFixed(2)}</strong></div><div style="padding:10px 14px;border-radius:14px;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.15);text-align:center"><span style="font-size:11px;color:#cbd5e1;display:block">শতকরা</span><strong style="font-size:20px;color:#fff">${Number(r.percentage||0).toFixed(1)}%</strong></div></div></div><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:22px;text-align:center"><div style="padding:12px 6px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1)"><span style="font-size:11px;color:#94a3b8;display:block">মোট প্রশ্ন</span><strong style="font-size:18px;color:#fff">50</strong></div><div style="padding:12px 6px;border-radius:14px;background:rgba(16,185,129,.12);border:1px solid rgba(16,185,129,.35)"><span style="font-size:11px;color:#6ee7b7;display:block">সঠিক (+1.00)</span><strong style="font-size:18px;color:#6ee7b7">${r.correctCount||0}</strong></div><div style="padding:12px 6px;border-radius:14px;background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.35)"><span style="font-size:11px;color:#fca5a5;display:block">ভুল (-0.25)</span><strong style="font-size:18px;color:#fca5a5">${r.wrongCount||0}</strong></div><div style="padding:12px 6px;border-radius:14px;background:rgba(148,163,184,.12);border:1px solid rgba(148,163,184,.3)"><span style="font-size:11px;color:#cbd5e1;display:block">উত্তর করেনি</span><strong style="font-size:18px;color:#e2e8f0">${r.skippedCount||0}</strong></div></div><div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><button type="button" class="btn btn-orange" onclick="activeExam._openScriptIframe=true;render()">📋 উত্তরপত্র দেখুন</button>${single?'':`<button type="button" class="btn btn-glass" onclick="closeExamWindow()">← ফিরে যান</button>`}</div></div>`;return}if(!isAdmin&&!ended){markExamAttempted(activeExam.id)}const frameUrl=activeExam._verifiedScriptUrl||getExamDisplayUrl(activeExam);let noteText="📝 এখানেই পরীক্ষা দিন";if(isAdmin)noteText="👁️ অ্যাডমিন প্রিভিউ (এক্সাম উইন্ডো)";else if(activeExam._verifiedScriptUrl)noteText="📋 আপনার উত্তরপত্র";else if(s.ov==='open')noteText="🔓 পরীক্ষা উন্মুক্ত আছে — এখানেই অংশগ্রহণ করুন";else if(s.end)noteText=`⏳ পরীক্ষাটি ${fmtD(s.end)} তারিখে ${fmtT(s.end)} সময়ে শেষ হবে`;const remText=(!isAdmin&&!activeExam._verifiedScriptUrl&&s.end&&s.ov!=='open'&&s.end>now)?("বাকি: "+fmtRem(s.end-now)):"";app.innerHTML=`<div id="examWindowWrap" class="exam-window"><div class="topbar"><div class="glow-item-title">📝 ${activeExam.title}</div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-glass btn-sm" onclick="reloadExamFrame()">🔄 রিলোড</button><button class="btn btn-cyber btn-sm" onclick="toggleExamFullscreen()">⛶ ফুলস্ক্রিন</button>${activeExam._openScriptIframe ? `<button class="btn btn-glass btn-sm" onclick="activeExam._openScriptIframe=false;render()">← ফিরে যান</button>` : (single?'':`<button class="btn btn-glass btn-sm" onclick="closeExamWindow()">← ফিরে যান</button>`)}</div></div><div class="exam-status-bar"><span id="examStatusNote" ${ended?'data-ended="1"':''}>${noteText}</span><span id="examCountdown" class="exam-countdown">${remText}</span></div>${activeExam._verifiedRecord ? `<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:12px 16px;border-radius:12px;background:rgba(16,185,129,.12);border:1px solid rgba(16,185,129,.4);font-size:13px"><div><strong style="color:#fff;font-size:15px">${activeExam._verifiedRecord.studentName || ''}</strong> <span style="color:#7dd3fc">(${activeExam._verifiedRecord.studentEmail || ''})</span><div style="margin-top:4px;color:#e2e8f0">প্রাপ্ত নম্বর: <strong style="color:#ffae00;font-size:15px">${Number(activeExam._verifiedRecord.score || 0).toFixed(2)} / 50</strong> | সঠিক: <span style="color:#6ee7b7">${activeExam._verifiedRecord.correctCount || 0}</span> | ভুল: <span style="color:#fca5a5">${activeExam._verifiedRecord.wrongCount || 0}</span> | ফাঁকা: ${activeExam._verifiedRecord.skippedCount || 0}</div></div></div>` : ''}<iframe id="examFrame" class="pdf-frame" style="height:78vh" allow="fullscreen; clipboard-write; camera; microphone" referrerpolicy="no-referrer-when-downgrade"></iframe></div>`;document.getElementById("examFrame").src=frameUrl;return}
 if(activePdf){app.innerHTML=`<div class="topbar"><div class="glow-item-title">📄 ${activePdf.title}</div>${single?'':`<button class="btn btn-glass btn-sm" onclick="activePdf=null;render();">← ফিরে যান</button>`}</div><iframe class="pdf-frame" src="${activePdf.url}"></iframe>`;return}
 if(single){app.innerHTML=`<div class="empty-state rainbow-subtext">নির্ধারিত কনটেন্টটি লোড হচ্ছে অথবা অ্যাডমিন কর্তৃক সরানো হয়েছে।</div>`;return}
 if(path.length===0){let top="";
@@ -325,7 +339,7 @@ app.innerHTML=`<div class="topbar"><div class="breadcrumb">${bc}</div>${canBack?
 async function enterSegment(id){if(isAdmin||unlocked.has(id)){path=[id];render();return}const ps=publicList().find(x=>x.id===id);if(ps&&ps.priv){path=["_empty"];window.emptyName=ps.name;render();return}askModal("🔒 পাসওয়ার্ড দিন","এই সেগমেন্টে ঢুকতে পাসওয়ার্ড লাগবে।","password",async v=>{if(await tryUnlock(id,v.trim())){path=[id];render()}})}function enterSub(id){path.push(id);render()}
 function jumpToPath(i){if(!isAdmin&&lockedScope&&lockedScope.type==="node"&&i<lockedScope.path.length-1)return;path=path.slice(0,i+1);render()}
 function goBack(){if(!isAdmin&&lockedScope&&lockedScope.type==="node"&&path.length<=lockedScope.path.length)return;path.pop();render()}
-let examOpen=false;function openExam(it){if(it){delete it._verifiedScriptUrl;delete it._verifiedRecord;}activeExam=it;examOpen=true;render()}function openExamId(id){const r=locate(id);if(r&&r.n)openExam(r.n)}function openPdf(it){if(!it.url){showToast("এই PDF শুধু আপলোডকারীর ডিভাইসে আছে — Drive লিংক ব্যবহার করুন");return}activePdf=it;render()}
+let examOpen=false;function openExam(it){if(it){delete it._verifiedScriptUrl;delete it._verifiedRecord;delete it._openScriptIframe;delete it._verifiedAppId;}activeExam=it;examOpen=true;render()}function openExamId(id){const r=locate(id);if(r&&r.n)openExam(r.n)}function openPdf(it){if(!it.url){showToast("এই PDF শুধু আপলোডকারীর ডিভাইসে আছে — Drive লিংক ব্যবহার করুন");return}activePdf=it;render()}
 async function addMainSegment(){const n=document.getElementById("newMainSeg").value.trim();if(!n)return;const pw=(document.getElementById("newMainPw").value||"").trim();data.segments.push({id:"seg_"+Date.now(),name:n,shared:true,pw,adminOnly:!pw,subsegments:[],items:[]});await saveToDB();render();showToast("নতুন সেগমেন্ট স্থায়ীভাবে সেভ হয়েছে!")}
 async function toggleMainShare(id){const s=data.segments.find(x=>x.id===id);if(s){s.shared=s.shared===false;await saveToDB();render()}}
 function deleteMainSegment(id){const seg=data.segments.find(x=>String(x.id)===String(id));if(!seg)return;askDelete("🗑️ সেগমেন্ট স্থায়ীভাবে মুছুন",`"${seg.name}" সেগমেন্ট এবং এর ভেতরের সব ফোল্ডার ও লিংক স্থায়ীভাবে মুছে ফেলা হবে।`,async()=>{markDeletedIds(collectNodeIds(seg));data.segments=data.segments.filter(x=>String(x.id)!==String(id));await saveToDB();render();showToast(`"${seg.name}" স্থায়ীভাবে মুছে ফেলা হয়েছে!`)})}
@@ -380,6 +394,1155 @@ function findMatchingExamUrlForSubject(appId){
 }
 
 
+
+function frac(num,den){return `<span class="vfrac"><span class="num">${num}</span><span class="den">${den}</span></span>`;}
+function sqrt(expr){return `<span class="vsqrt"><svg class="vsqrt-sign" viewBox="0 0 12 24" preserveAspectRatio="none" aria-hidden="true"><path d="M 1 13.5 L 4.5 22.5 L 11.2 1.2 L 12 1.2" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg><span class="vsqrt-body">${expr}</span></span>`;}
+
+const EMBEDDED_BANKS = {
+  "hsc-physics1-ch10-rpo": [
+        {
+          id: 1,
+          question: `আদর্শ গ্যাসের ক্ষেত্রে স্থির তাপমাত্রায় অভ্যন্তরীণ শক্তি (U) এবং আয়তনের (V) সম্পর্ক কোনটি?`,
+          options: [
+            `(${frac('dU', 'dV')})<sub>T</sub> > 0`,
+            `(${frac('dU', 'dV')})<sub>T</sub> < 0`,
+            `(${frac('dU', 'dV')})<sub>T</sub> = 0`,
+            `(${frac('dU', 'dV')})<sub>T</sub> = ∞`
+          ],
+          answer: 2,
+          explanation: `আদর্শ গ্যাসের অণুগুলোর মধ্যে কোনো আন্তঃআণবিক আকর্ষণ বা বিকর্ষণ বল ক্রিয়া করে না। ফলে স্থির তাপমাত্রায় গ্যাসের আয়তন পরিবর্তন করলেও অভ্যন্তরীণ শক্তি (U) কেবল তাপমাত্রার ওপর নির্ভরশীল হওয়ায় অপরিবর্তিত থাকে, অর্থাৎ (${frac('dU', 'dV')})<sub>T</sub> = 0।`
+        },
+        {
+          id: 2,
+          question: `গ্যাসের গতিতত্ত্ব অনুসারে নিচের কোন স্বীকার্যটি সঠিক নয়?`,
+          options: [
+            `অণুগুলোর গতিবেগ শূন্য হতে অসীম পর্যন্ত বিস্তৃত হতে পারে`,
+            `একটি ধাক্কা সংঘটিত হতে যে সময় লাগে তা মুক্ত পথ অতিক্রমের সময়ের তুলনায় অতি নগণ্য`,
+            `পাত্রের সর্বত্র আণবিক ঘনত্ব সমান থাকে`,
+            `দুটি ধাক্কার মধ্যবর্তী সময়ে অণুগুলো ত্বরণসহ চলে`
+          ],
+          answer: 3,
+          explanation: `গ্যাসের গতিতত্ত্বের মৌলিক স্বীকার্য অনুযায়ী, দুটি সংঘর্ষের মধ্যবর্তী সময়ে অণুগুলোর ওপর কোনো বাহ্যিক বা আন্তঃআণবিক বল ক্রিয়া করে না বলে এরা সরলরেখায় সমবেগে (শূন্য ত্বরণে) চলে।`
+        },
+        {
+          id: 3,
+          question: `আদর্শ গ্যাসের মূল গড় বর্গবেগ (c<sub>rms</sub>) বনাম পরম তাপমাত্রা (T) লেখচিত্রের আকৃতি কেমন?`,
+          options: [
+            `মূলবিন্দুগামী সরলরেখা`,
+            `আয়তাকার অধিবৃত্ত`,
+            `বর্গমূল ফাংশন গ্রাফ`,
+            `পরাবৃত্ত`
+          ],
+          answer: 2,
+          explanation: `আদর্শ গ্যাসের মূল গড় বর্গবেগ c<sub>rms</sub> = ${sqrt(frac('3RT', 'M'))}। নির্দিষ্ট গ্যাসের জন্য 3, R এবং M ধ্রুবক হওয়ায় c<sub>rms</sub> ∝ ${sqrt('T')}, যা একটি বর্গমূল ফাংশন গ্রাফ (square root function graph) নির্দেশ করে।`
+        },
+        {
+          id: 4,
+          question: `ক্লসিয়াসের গড় মুক্ত পথের সমীকরণ λ = ${frac('1', 'πa<sup>2</sup>n')} এবং ম্যাক্সওয়েলের সমীকরণ λ = ${frac('1', sqrt('2') + 'πa<sup>2</sup>n')} এর মধ্যে মূল পার্থক্যের কারণ কী?`,
+          options: [
+            `ক্লসিয়াস একটি মাত্র অণুকে গতিশীল এবং বাকি সব অণুকে স্থির ধরেছিলেন`,
+            `ক্লসিয়াস অণুগুলোকে বিন্দুভর ধরেছিলেন`,
+            `ম্যাক্সওয়েল আন্তঃআণবিক আকর্ষণ বল বিবেচনা করেছিলেন`,
+            `ক্লসিয়াস স্থিতিস্থাপক সংঘর্ষ বিবেচনা করেননি`
+          ],
+          answer: 0,
+          explanation: `ক্লসিয়াস গড় মুক্ত পথ নির্ণয়ের সময় ধরে নিয়েছিলেন যে কেবল একটি অণু গতিশীল এবং অন্য সব অণু স্থির। পরবর্তীতে ম্যাক্সওয়েল সব অণুকেই গতিশীল ধরে আপেক্ষিক বেগ গণনা করায় হরে ${sqrt('2')} গুণকটি যুক্ত হয়।`
+        },
+        {
+          id: 5,
+          question: `সম্পৃক্ত ও অসম্পৃক্ত বাষ্পচাপ বনাম আয়তন (P-V) লেখচিত্রে সংনমনের সময় সম্পৃক্ত অংশে কী ঘটে?`,
+          options: [
+            `বাষ্প বয়েলের সূত্র মেনে চলে`,
+            `আয়তন কমালে চাপ দ্রুত বৃদ্ধি পায়`,
+            `বাষ্প সম্পূর্ণরূপে অসম্পৃক্ত হয়ে যায়`,
+            `কিছু বাষ্প ঘনীভূত হয়ে তরলে পরিণত হয় এবং বাষ্পের ভর হ্রাস পায়`
+          ],
+          answer: 3,
+          explanation: `স্থির তাপমাত্রায় বাষ্প সম্পৃক্ত অবস্থায় পৌঁছালে আয়তন আরও কমালেও চাপ বৃদ্ধি পায় না; বরং অতিরিক্ত বাষ্প ঘনীভূত হয়ে তরলে পরিণত হয় এবং বাষ্পের ভর হ্রাস পায়।`
+        },
+        {
+          id: 6,
+          question: `কত ডিগ্রি সেলসিয়াস তাপমাত্রায় অক্সিজেন অণুর মূল গড় বর্গবেগ -73°C তাপমাত্রায় হাইড্রোজেন অণুর মূল গড় বর্গবেগের সমান হবে?`,
+          options: [
+            `3200°C`,
+            `1600°C`,
+            `2927°C`,
+            `2495°C`
+          ],
+          answer: 2,
+          explanation: `T<sub>H2</sub> = -73 + 273 = 200 K। c<sub>rms(O2)</sub> = c<sub>rms(H2)</sub> হলে ${frac('T<sub>O2</sub>', 'M<sub>O2</sub>')} = ${frac('T<sub>H2</sub>', 'M<sub>H2</sub>')} ⇒ ${frac('T<sub>O2</sub>', '32')} = ${frac('200', '2')} ⇒ T<sub>O2</sub> = 3200 K = 3200 - 273 = 2927°C।`
+        },
+        {
+          id: 7,
+          question: `ভ্যান ডার ওয়ালস সমীকরণ (P + ${frac('a', 'V<sup>2</sup>')})(V - b) = RT-এ 'b' ধ্রুবকটি কী নির্দেশ করে?`,
+          options: [
+            `গ্যাস অণুগুলোর সীমিত আকার বা কার্যকর আয়তন সংশোধন`,
+            `আন্তঃআণবিক আকর্ষণ বলজনিত চাপ সংশোধন`,
+            `অণুগুলোর গড় মুক্ত পথ`,
+            `গ্যাসের মোলার আপেক্ষিক তাপ`
+          ],
+          answer: 0,
+          explanation: `বাস্তব গ্যাসের অণুগুলোর নিজস্ব ক্ষুদ্র আয়তন থাকার কারণে অণুগুলোর অবাধ বিচরণের কার্যকর আয়তন পাত্রের আয়তন V অপেক্ষা কিছুটা কম (V - b) হয়। তাই 'b' হলো কার্যকর আয়তন সংশোধন ধ্রুবক।`
+        },
+        {
+          id: 8,
+          question: `একটি বেলুনে ফুঁ দিলে এর আয়তন বাড়ে এবং সাথে সাথে ভেতরের বায়ুর চাপও বাড়ে। এখানে বয়েলের সূত্র লঙ্ঘিত হয় না কেন?`,
+          options: [
+            `তাপমাত্রা পরিবর্তিত হয় বলে`,
+            `বেলুনের স্থিতিস্থাপকতার কারণে`,
+            `বায়ু একটি বাস্তব গ্যাস বলে`,
+            `বেলুনে বায়ুর ভর নির্দিষ্ট থাকে না, ফুঁ দেওয়ায় ভর বেড়ে যায়`
+          ],
+          answer: 3,
+          explanation: `বয়েলের সূত্র কেবল স্থির তাপমাত্রায় 'নির্দিষ্ট ভরের' গ্যাসের জন্য প্রযোজ্য। বেলুনে ফুঁ দিলে ভেতরে বায়ুর ভর ক্রমাগত বৃদ্ধি পায় বলে বয়েলের সূত্র এখানে লঙ্ঘিত হয় না।`
+        },
+        {
+          id: 9,
+          question: `কোনো গ্রহের তাপমাত্রা 427°C এবং ঘনত্ব 5.5 × 10<sup>3</sup> kg m<sup>-3</sup>। গ্রহটি তার বায়ুমণ্ডলে অক্সিজেন গ্যাস ধরে রাখতে সক্ষম হলে এর ন্যূনতম ব্যাসার্ধ কত হবে? (G = 6.67 × 10<sup>-11</sup> Nm<sup>2</sup>kg<sup>-2</sup>, R = 8.31 Jmol<sup>-1</sup>K<sup>-1</sup>)`,
+          options: [
+            `385 km`,
+            `422 km`,
+            `451 km`,
+            `510 km`
+          ],
+          answer: 2,
+          explanation: `T = 427 + 273 = 700 K, M = 0.032 kg mol<sup>-1</sup>। বায়ুমণ্ডল ধরে রাখার শর্ত v<sub>e</sub> = c<sub>rms</sub> ⇒ ${sqrt(frac('8', '3') + 'πGρR<sub>p</sub><sup>2</sup>')} = ${sqrt(frac('3RT', 'M'))} ⇒ R<sub>p</sub> = ${sqrt(frac('9RT', '8πGρM'))} = ${sqrt(frac('9 × 8.31 × 700', '8 × 3.1416 × 6.67 × 10<sup>-11</sup> × 5500 × 0.032'))} ≈ 451 km।`
+        },
+        {
+          id: 10,
+          question: `কোন তাপমাত্রায় একটি গ্যাস অণুর গড় রৈখিক গতিশক্তি, একটি ইলেকট্রন 6 V বিভব পার্থক্যের মধ্য দিয়ে গেলে যে গতিশক্তি অর্জন করে তার সমান হবে?`,
+          options: [
+            `46.38 × 10<sup>3</sup> K`,
+            `30.91 × 10<sup>3</sup> K`,
+            `61.83 × 10<sup>3</sup> K`,
+            `77.28 × 10<sup>3</sup> K`
+          ],
+          answer: 0,
+          explanation: `${frac('3', '2')}kT = eV ⇒ T = ${frac('2eV', '3k')} = ${frac('2 × 1.6 × 10<sup>-19</sup> × 6', '3 × 1.38 × 10<sup>-23</sup>')} = ${frac('1.92 × 10<sup>-18</sup>', '4.14 × 10<sup>-23</sup>')} ≈ 46.38 × 10<sup>3</sup> K।`
+        },
+        {
+          id: 11,
+          question: `একটি আবদ্ধ কক্ষের ভেতরে পানি ছিটিয়ে দিলে কক্ষের তাপমাত্রা অপরিবর্তিত থাকলে নিচের কোন পরিবর্তনটি ঘটবে?`,
+          options: [
+            `আপেক্ষিক আর্দ্রতা বাড়বে কিন্তু শিশিরাঙ্ক অপরিবর্তিত থাকবে`,
+            `আপেক্ষিক আর্দ্রতা কমবে কিন্তু শিশিরাঙ্ক বাড়বে`,
+            `আপেক্ষিক আর্দ্রতা ও শিশিরাঙ্ক উভয়ই বাড়বে`,
+            `উভয়ই অপরিবর্তিত থাকবে`
+          ],
+          answer: 2,
+          explanation: `আবদ্ধ কক্ষে পানি ছিটালে বাষ্পায়নের ফলে বাতাসে জলীয় বাষ্পের পরিমাণ ও প্রকৃত বাষ্পচাপ (f) বৃদ্ধি পায়। তাপমাত্রা স্থির থাকায় F অপরিবর্তিত থাকে, তাই আপেক্ষিক আর্দ্রতা (R = ${frac('f', 'F')} × 100%) এবং শিশিরাঙ্ক উভয়ই বাড়বে।`
+        },
+        {
+          id: 12,
+          question: `বয়েলের সূত্র যাচাইয়ের পরীক্ষায় খোলা নল CD-কে নিচে নামালে যদি AB নলের পারদস্তম্ভ CD নলের পারদস্তম্ভ হতে h উচ্চতায় থাকে, তবে AB নলে আবদ্ধ বায়ুর মোট চাপ কত? (বায়ুমণ্ডলীয় চাপ B)`,
+          options: [
+            `B + h`,
+            `h - B`,
+            `B`,
+            `B - h`
+          ],
+          answer: 3,
+          explanation: `বদ্ধ নল AB-তে পারদস্তম্ভ খোলা নল CD অপেক্ষা h উচ্চতা ওপরে থাকলে বদ্ধ বায়ুর চাপ P ও h উচ্চতার পারদস্তম্ভের চাপ মিলে বায়ুমণ্ডলীয় চাপ B-এর সমান হয় (P + h = B)। সুতরাং P = B - h।`
+        },
+        {
+          id: 13,
+          question: `গ্যাসের গতিতত্ত্ব অনুসারে l বাহুবিশিষ্ট একটি ঘনকাকৃতি পাত্রে c<sub>1</sub> বেগে গতিশীল একটি অণুর একই দেওয়ালে ধাক্কা খেলে প্রতি সেকেন্ডে ভরবেগের পরিবর্তনের হার কত?`,
+          options: [
+            `${frac('2mc<sub>1</sub><sup>2</sup>', 'l')}`,
+            `${frac('mc<sub>1</sub><sup>2</sup>', 'l')}`,
+            `${frac('2mc<sub>1</sub><sup>2</sup>', '3l')}`,
+            `${frac('mc<sub>1</sub><sup>2</sup>', '6l')}`
+          ],
+          answer: 1,
+          explanation: `ঘনকাকৃতি পাত্রের একটি নির্দিষ্ট দেওয়ালে লম্বভাবে c<sub>1</sub> বেগে ধাক্কা খেয়ে অণুটি স্থিতিস্থাপক সংঘর্ষে -c<sub>1</sub> বেগে ফিরে আসে, ফলে প্রতিটি ধাক্কায় ভরবেগের পরিবর্তন Δp = 2mc<sub>1</sub>। একই দেওয়ালে পুনরায় ধাক্কা খেতে অণুটিকে বিপরীত দেওয়ালে গিয়ে ফিরে আসতে 2l দূরত্ব অতিক্রম করতে হয়, অর্থাৎ সময় লাগে Δt = ${frac('2l', 'c<sub>1</sub>')}। অতএব প্রতি সেকেন্ডে ভরবেগের পরিবর্তনের হার = ${frac('Δp', 'Δt')} = ${frac('2mc<sub>1</sub>', frac('2l', 'c<sub>1</sub>'))} = ${frac('mc<sub>1</sub><sup>2</sup>', 'l')}।`
+        },
+        {
+          id: 14,
+          question: `15 m × 10 m × 4 m পরিমাপের একটি ঘরের আপেক্ষিক আর্দ্রতা 20°C তাপমাত্রায় 20% থেকে বাড়িয়ে 70% করতে কতটুকু পানি বাষ্পীভূত করতে হবে? (20°C তাপমাত্রায় সম্পৃক্ত জলীয় বাষ্পের ঘনত্ব 17.3 × 10<sup>-6</sup> gm/cc)`,
+          options: [
+            `5.19 kg`,
+            `6.23 kg`,
+            `8.30 kg`,
+            `4.15 kg`
+          ],
+          answer: 0,
+          explanation: `ঘরের আয়তন V = 15 × 10 × 4 = 600 m<sup>3</sup> এবং সম্পৃক্ত বাষ্পের ঘনত্ব ρ = 17.3 × 10<sup>-3</sup> kg m<sup>-3</sup>। প্রয়োজনীয় পানির ভর m = V × ρ × (R<sub>2</sub> - R<sub>1</sub>) = 600 × 17.3 × 10<sup>-3</sup> × (0.70 - 0.20) = 5.19 kg।`
+        },
+        {
+          id: 15,
+          question: `শুষ্ক ও আর্দ্র বাল্ব হাইগ্রোমিটারের দুটি থার্মোমিটারের পাঠের পার্থক্য হঠাৎ হ্রাস পেলে আবহাওয়ার পূর্বাভাস কী হবে?`,
+          options: [
+            `আবহাওয়া অত্যন্ত শুষ্ক হবে`,
+            `আবহাওয়া অপরিবর্তিত থাকবে`,
+            `প্রচণ্ড খরা দেখা দেবে`,
+            `ঝড় বা বৃষ্টির সম্ভাবনা রয়েছে`
+          ],
+          answer: 3,
+          explanation: `দুটি থার্মোমিটারের পাঠের পার্থক্য হঠাৎ কমে যাওয়ার অর্থ বাতাসে জলীয় বাষ্পের পরিমাণ তথা আপেক্ষিক আর্দ্রতা হঠাৎ অনেক বেড়ে গেছে, যা ঝড় বা বৃষ্টির পূর্বাভাস দেয়।`
+        },
+        {
+          id: 16,
+          question: `স্বাভাবিক তাপমাত্রা ও চাপে নাইট্রোজেন গ্যাসের গড় মুক্ত পথ 9.86 × 10<sup>-8</sup> m হলে একটি অণুর পরপর দুটি সংঘর্ষের মধ্যবর্তী সময়ের অবকাশ কত? (M = 28 kg/kmol)`,
+          options: [
+            `4.61 × 10<sup>-9</sup> s`,
+            `2.00 × 10<sup>-10</sup> s`,
+            `1.05 × 10<sup>-10</sup> s`,
+            `3.12 × 10<sup>-8</sup> s`
+          ],
+          answer: 1,
+          explanation: `STP-তে নাইট্রোজেনের c<sub>rms</sub> = ${sqrt(frac('3RT', 'M'))} = ${sqrt(frac('3 × 8.314 × 273', '0.028'))} ≈ 493 m s<sup>-1</sup>। দুটি সংঘর্ষের মধ্যবর্তী সময়ের অবকাশ τ = ${frac('λ', 'c<sub>rms</sub>')} = ${frac('9.86 × 10<sup>-8</sup>', '493')} = 2.00 × 10<sup>-10</sup> s।`
+        },
+        {
+          id: 17,
+          question: `নিউটনের শীতলীকরণ সূত্রের সাহায্যে তরলের আপেক্ষিক তাপ নির্ণয়ের পরীক্ষণে নির্ণীত তরলের আপেক্ষিক তাপ S-এর সঠিক সমীকরণ কোনটি? (M = তরলের ভর, m<sub>1</sub> = পানির ভর, S<sub>1</sub> = পানির আপেক্ষিক তাপ, W = ক্যালরিমিটারের পানি-সমতুল্য, t<sub>1</sub> = পানির ও t<sub>2</sub> = তরলের শীতল হওয়ার সময়)`,
+          options: [
+            `S = ${frac('1', 'M')}{(${frac('t<sub>1</sub>', 't<sub>2</sub>')})(m<sub>1</sub>S<sub>1</sub> + W) - W}`,
+            `S = M{(${frac('t<sub>2</sub>', 't<sub>1</sub>')})(m<sub>1</sub>S<sub>1</sub> + W) - W}`,
+            `S = ${frac('1', 'M')}{(${frac('t<sub>2</sub>', 't<sub>1</sub>')})(m<sub>1</sub>S<sub>1</sub> + W) - W}`,
+            `S = ${frac('1', 'M')}{(${frac('t<sub>1</sub>', 't<sub>2</sub>')})(m<sub>1</sub>S<sub>1</sub> - W) + W}`
+          ],
+          answer: 2,
+          explanation: `সমান তাপমাত্রা ব্যবধানে শীতল হওয়ার হার সমান হলে ${frac('MS + W', 't<sub>2</sub>')} = ${frac('m<sub>1</sub>S<sub>1</sub> + W', 't<sub>1</sub>')} ⇒ S = ${frac('1', 'M')}{(${frac('t<sub>2</sub>', 't<sub>1</sub>')})(m<sub>1</sub>S<sub>1</sub> + W) - W}।`
+        },
+        {
+          id: 18,
+          question: `কোনো আবদ্ধ পাত্রে রক্ষিত গ্যাস অণুগুলোর বেগ যথাক্রমে 2, 4, 6 এবং 8 একক হলে তাদের মূল গড় বর্গবেগ (c<sub>rms</sub>) ও গড় বেগের (c̄) পার্থক্য কত?`,
+          options: [
+            `0.48 একক`,
+            `0.14 একক`,
+            `0.65 একক`,
+            `1.12 একক`
+          ],
+          answer: 0,
+          explanation: `গড় বেগ c̄ = ${frac('2 + 4 + 6 + 8', '4')} = 5.00 একক এবং মূল গড় বর্গবেগ c<sub>rms</sub> = ${sqrt(frac('2<sup>2</sup> + 4<sup>2</sup> + 6<sup>2</sup> + 8<sup>2</sup>', '4'))} = ${sqrt(frac('120', '4'))} = ${sqrt('30')} ≈ 5.48 একক। সুতরাং পার্থক্য = 5.48 - 5.00 = 0.48 একক।`
+        },
+        {
+          id: 19,
+          question: `সর্বজনীন গ্যাস ধ্রুবক R-এর ভৌত তাৎপর্য কী?`,
+          options: [
+            `এক মোল গ্যাসের চাপ এক একক বাড়ালে কৃতকাজ`,
+            `একক আয়তনের গ্যাসের মোট গতিশক্তি`,
+            `একটি গ্যাস অণুর গড় গতিশক্তি`,
+            `এক মোল আদর্শ গ্যাসের তাপমাত্রা 1 K বাড়ালে (স্থির চাপে) সম্পন্ন কৃতকাজ`
+          ],
+          answer: 3,
+          explanation: `স্থির চাপে 1 mol আদর্শ গ্যাসের তাপমাত্রা 1 K বৃদ্ধি করলে গ্যাসটির প্রসারণে যে বাহ্যিক কাজ সম্পন্ন হয় (W = PΔV = RΔT = R), তার পরিমাণই সর্বজনীন গ্যাস ধ্রুবক R।`
+        },
+        {
+          id: 20,
+          question: `স্থির তাপমাত্রায় নির্দিষ্ট ভরের আদর্শ গ্যাসের ln P বনাম ln V লেখচিত্রটি ধনাত্মক ln V-অক্ষের সাথে কত কোণ উৎপন্ন করে?`,
+          options: [
+            `45°`,
+            `90°`,
+            `135°`,
+            `150°`
+          ],
+          answer: 2,
+          explanation: `বয়েলের সূত্রানুসারে PV = K ⇒ ln P = -1 · ln V + ln K। এখানে রেখাটির ঢাল m = tan θ = -1। সুতরাং ধনাত্মক ln V-অক্ষের সাথে উৎপন্ন কোণ θ = 135°।`
+        },
+        {
+          id: 21,
+          question: `একটি হ্রদের তলদেশ থেকে পানির উপরিতলে আসায় একটি বায়ু বুদবুদের আয়তন 4 গুণ হয়। বায়ুমণ্ডলের চাপ 10<sup>5</sup> Pa এবং পানির ঘনত্ব 1000 kg m<sup>-3</sup> হলে হ্রদের গভীরতা কত? (g = 9.8 m s<sup>-2</sup>)`,
+          options: [
+            `20.41 m`,
+            `30.61 m`,
+            `40.82 m`,
+            `10.20 m`
+          ],
+          answer: 1,
+          explanation: `স্থির তাপমাত্রায় P<sub>1</sub>V<sub>1</sub> = P<sub>2</sub>V<sub>2</sub> ⇒ (P<sub>0</sub> + hρg)V<sub>1</sub> = P<sub>0</sub>(4V<sub>1</sub>) ⇒ hρg = 3P<sub>0</sub>। সুতরাং হ্রদের গভীরতা h = ${frac('3P<sub>0</sub>', 'ρg')} = ${frac('3 × 10<sup>5</sup>', '1000 × 9.8')} ≈ 30.61 m।`
+        },
+        {
+          id: 22,
+          question: `স্থির চাপে 0°C তাপমাত্রার কোনো গ্যাসকে উত্তপ্ত করে এর আয়তন দ্বিগুণ করা হলে তাপমাত্রা 273°C হয়। গ্যাসটির আয়তন প্রসারণ গুণাঙ্ক (γ<sub>p</sub>) কত?`,
+          options: [
+            `${frac('1', '273')} °C<sup>-1</sup>`,
+            `${frac('2', '273')} °C<sup>-1</sup>`,
+            `${frac('1', '546')} °C<sup>-1</sup>`,
+            `273 °C<sup>-1</sup>`
+          ],
+          answer: 0,
+          explanation: `স্থির চাপে গ্যাসের আয়তন প্রসারণ গুণাঙ্ক γ<sub>p</sub> = ${frac('V - V<sub>0</sub>', 'V<sub>0</sub>Δθ')} = ${frac('2V<sub>0</sub> - V<sub>0</sub>', 'V<sub>0</sub> × (273 - 0)')} = ${frac('1', '273')} °C<sup>-1</sup>।`
+        },
+        {
+          id: 23,
+          question: `1 mol আদর্শ গ্যাসের ln P বনাম ln V লেখচিত্রে (P পাসকালে, V m<sup>3</sup>-এ) ln P-অক্ষের ছেদক 7.82 পাওয়া গেল। গ্যাসের তাপমাত্রা কত? (R = 8.314 J mol<sup>-1</sup>K<sup>-1</sup>, e<sup>7.82</sup> ≈ 2494)`,
+          options: [
+            `250 K`,
+            `350 K`,
+            `400 K`,
+            `300 K`
+          ],
+          answer: 3,
+          explanation: `ln P = -ln V + ln(RT) সমীকরণে ছেদক ln(RT) = 7.82 ⇒ RT = e<sup>7.82</sup> ≈ 2494 ⇒ T = ${frac('2494', '8.314')} ≈ 300 K।`
+        },
+        {
+          id: 24,
+          question: `300 K স্থির তাপমাত্রায় আদর্শ গ্যাসের আয়তন দ্বিগুণ করলে ln P-এর পরিবর্তন কত হবে?`,
+          options: [
+            `+0.693`,
+            `-0.693`,
+            `-1.386`,
+            `+1.386`
+          ],
+          answer: 1,
+          explanation: `আয়তন দ্বিগুণ করলে চাপ অর্ধেক (P<sub>2</sub> = ${frac('P<sub>1</sub>', '2')}) হয়। সুতরাং Δ(ln P) = ln(${frac('P<sub>2</sub>', 'P<sub>1</sub>')}) = ln(${frac('1', '2')}) = -ln 2 ≈ -0.693।`
+        },
+        {
+          id: 25,
+          question: `স্থির তাপমাত্রায় নির্দিষ্ট ভরের আদর্শ গ্যাসের জন্য নিচের কোন লেখচিত্রটি সরলরেখা হবে না?`,
+          options: [
+            `ln P বনাম ln V`,
+            `P বনাম ${frac('1', 'V')}`,
+            `PV বনাম P`,
+            `P বনাম V`
+          ],
+          answer: 3,
+          explanation: `স্থির তাপমাত্রায় বয়েলের সূত্রানুসারে PV = ধ্রুবক। ফলে ln P বনাম ln V, P বনাম ${frac('1', 'V')} এবং PV বনাম P লেখচিত্রগুলো সরলরেখা হয়; কিন্তু P বনাম V লেখচিত্রটি একটি আয়তাকার অধিবৃত্ত (বক্ররেখা) হয়।`
+        },
+        {
+          id: 26,
+          question: `সম্পৃক্ত বাষ্পচাপ নির্ভর করে—`,
+          options: [
+            `কেবল তাপমাত্রার উপর`,
+            `আয়তনের উপর`,
+            `বাষ্পের ভরের উপর`,
+            `পাত্রের আকারের উপর`
+          ],
+          answer: 0,
+          explanation: `নির্দিষ্ট তরলের সম্পৃক্ত বাষ্পচাপ আয়তন, পাত্রের আকার বা বাষ্পের ভরের ওপর নির্ভর করে না; এটি কেবল তাপমাত্রার ওপর নির্ভর করে।`
+        },
+        {
+          id: 27,
+          question: `পাহাড়ের চূড়ায় পানি কম তাপমাত্রায় ফোটে কেন?`,
+          options: [
+            `পাহাড়ে সম্পৃক্ত বাষ্পচাপ বেশি হয়`,
+            `পাহাড়ে পানির আপেক্ষিক তাপ কমে যায়`,
+            `বায়ুমণ্ডলীয় চাপ কম, তাই কম তাপমাত্রাতেই সম্পৃক্ত বাষ্পচাপ বায়ুমণ্ডলীয় চাপের সমান হয়`,
+            `পাহাড়ে তাপমাত্রা বেশি থাকে`
+          ],
+          answer: 2,
+          explanation: `উচ্চতা বাড়ার সাথে সাথে বায়ুমণ্ডলীয় চাপ কমে যায়। ফলে 100°C-এর আগেই পানির সম্পৃক্ত বাষ্পচাপ বাহ্যিক বায়ুচাপের সমান হয়ে যায় এবং পানি ফুটতে শুরু করে।`
+        },
+        {
+          id: 28,
+          question: `30°C তাপমাত্রায় সম্পৃক্ত জলীয় বাষ্পচাপ 31.8 mmHg। বাতাসে প্রকৃত জলীয় বাষ্পচাপ 19.08 mmHg হলে আপেক্ষিক আর্দ্রতা কত?`,
+          options: [
+            `40%`,
+            `50%`,
+            `60%`,
+            `70%`
+          ],
+          answer: 2,
+          explanation: `আপেক্ষিক আর্দ্রতা R = ${frac('f', 'F')} × 100% = ${frac('19.08', '31.8')} × 100% = 0.60 × 100% = 60%।`
+        },
+        {
+          id: 29,
+          question: `একটি অরৈখিক ত্রিপরমাণুক (non-linear triatomic) আদর্শ গ্যাসের স্বাধীনতার মাত্রা এবং শক্তির সমবিভাজন নীতি অনুসারে প্রতিটি স্বাধীনতার মাত্রায় গড় গতিশক্তি যথাক্রমে কত?`,
+          options: [
+            `5 এবং ${frac('1', '2')}k<sub>B</sub>T`,
+            `6 এবং ${frac('1', '2')}k<sub>B</sub>T`,
+            `6 এবং ${frac('3', '2')}k<sub>B</sub>T`,
+            `3 এবং ${frac('1', '2')}k<sub>B</sub>T`
+          ],
+          answer: 1,
+          explanation: `সাধারণ তাপমাত্রায় একটি অরৈখিক ত্রিপরমাণুক অণুর রৈখিক গতিজনিত স্বাধীনতার মাত্রা 3টি এবং ঘূর্ণন গতিজনিত স্বাধীনতার মাত্রা 3টি—সুতরাং মোট স্বাধীনতার মাত্রা f = 3 + 3 = 6। শক্তির সমবিভাজন নীতি অনুযায়ী প্রতিটি স্বাধীনতার মাত্রায় গড় গতিশক্তি ${frac('1', '2')}k<sub>B</sub>T।`
+        },
+        {
+          id: 30,
+          question: `25°C তাপমাত্রায় বাতাসের আপেক্ষিক আর্দ্রতা 50%। 25°C-এ সম্পৃক্ত জলীয় বাষ্পচাপ 23.76 mmHg হলে শিশিরাঙ্ক প্রায় কত? (12°C ও 14°C-এ সম্পৃক্ত বাষ্পচাপ যথাক্রমে 10.52 ও 11.99 mmHg)`,
+          options: [
+            `10°C`,
+            `12°C`,
+            `16°C`,
+            `14°C`
+          ],
+          answer: 3,
+          explanation: `শিশিরাঙ্কে সম্পৃক্ত বাষ্পচাপ f = 0.50 × 23.76 = 11.88 mmHg, যা 14°C-এর সম্পৃক্ত বাষ্পচাপ (11.99 mmHg)-এর প্রায় সমান। তাই শিশিরাঙ্ক প্রায় 14°C।`
+        },
+        {
+          id: 31,
+          question: `স্থির চাপে নির্দিষ্ট ভরের একটি আদর্শ গ্যাসের ঘনত্ব (ρ) পরম তাপমাত্রার (T) ব্যস্তানুপাতিক (ρ ∝ ${frac('1', 'T')}) হয় কেন?`,
+          options: [
+            `তাপমাত্রা বাড়লে গ্যাস অণুগুলোর ভর কমে যায়`,
+            `স্থির চাপে তাপমাত্রা বাড়লে গ্যাসের আয়তন সমানুপাতে বৃদ্ধি পায় (V ∝ T), ফলে একক আয়তনে ভর হ্রাস পায়`,
+            `তাপমাত্রা বাড়লে গ্যাস অণুগুলোর ব্যাস বৃদ্ধি পায়`,
+            `স্থির চাপে তাপমাত্রা বাড়লে গ্যাসের চাপ কমে যায়`
+          ],
+          answer: 1,
+          explanation: `আদর্শ গ্যাসের সমীকরণ থেকে পাই, PM = ρRT ⇒ ρ = ${frac('PM', 'RT')}। স্থির চাপে তাপমাত্রা বাড়লে চার্লসের সূত্রানুসারে গ্যাসের আয়তন সমানুপাতে বৃদ্ধি পায় (V ∝ T), ফলে নির্দিষ্ট ভরের গ্যাসের একক আয়তনে ভর অর্থাৎ ঘনত্ব (ρ = ${frac('m', 'V')}) ব্যস্তানুপাতে হ্রাস পায় (ρ ∝ ${frac('1', 'T')})।`
+        },
+        {
+          id: 32,
+          question: `27°C তাপমাত্রায় বায়ুর মোট চাপ 760 mmHg এবং আপেক্ষিক আর্দ্রতা 50%। 27°C-এ সম্পৃক্ত বাষ্পচাপ 26.7 mmHg হলে শুষ্ক বায়ুর আংশিক চাপ কত?`,
+          options: [
+            `733.3 mmHg`,
+            `746.65 mmHg`,
+            `760 mmHg`,
+            `773.35 mmHg`
+          ],
+          answer: 1,
+          explanation: `জলীয় বাষ্পের আংশিক চাপ f = 0.50 × 26.7 = 13.35 mmHg। ডাল্টনের আংশিক চাপ সূত্রানুসারে শুষ্ক বায়ুর আংশিক চাপ P<sub>dry</sub> = 760 - 13.35 = 746.65 mmHg।`
+        },
+        {
+          id: 33,
+          question: `2 লিটার আয়তনের একটি পাত্রে 27°C তাপমাত্রায় কেবল সম্পৃক্ত জলীয় বাষ্প (চাপ 26.7 mmHg) আছে। তাপমাত্রা স্থির রেখে আয়তন 1 লিটারে কমালে (কিছু বাষ্প ঘনীভূত হবে) পাত্রের চাপ কত হবে?`,
+          options: [
+            `13.35 mmHg`,
+            `53.4 mmHg`,
+            `80.1 mmHg`,
+            `26.7 mmHg`
+          ],
+          answer: 3,
+          explanation: `সম্পৃক্ত বাষ্প বয়েলের সূত্র মেনে চলে না; স্থির তাপমাত্রায় আয়তন কমালে অতিরিক্ত বাষ্প ঘনীভূত হয়ে তরল হয়ে যায় এবং পাত্রের ভেতরের বাষ্পচাপ 26.7 mmHg-ই অপরিবর্তিত থাকে।`
+        },
+        {
+          id: 34,
+          question: `আদর্শ গ্যাসের c<sub>rms</sub><sup>2</sup> বনাম পরম তাপমাত্রা T লেখচিত্রটি কেমন হবে?`,
+          options: [
+            `মূলবিন্দুগামী সরলরেখা`,
+            `অধিবৃত্ত`,
+            `আয়তাকার অধিবৃত্ত`,
+            `T-অক্ষের সমান্তরাল রেখা`
+          ],
+          answer: 0,
+          explanation: `c<sub>rms</sub><sup>2</sup> = (${frac('3R', 'M')})T সমীকরণটি y = mx আকারের হওয়ায় c<sub>rms</sub><sup>2</sup> বনাম T লেখচিত্রটি একটি মূলবিন্দুগামী সরলরেখা।`
+        },
+        {
+          id: 35,
+          question: `একই তাপমাত্রায় হিলিয়াম (He, M = 4 g/mol) এবং মিথেন (CH<sub>4</sub>, M = 16 g/mol) গ্যাসের অণুগুলোর মূল গড় বর্গবেগের (c<sub>rms</sub>) অনুপাত কত?`,
+          options: [
+            `1 : 2`,
+            `4 : 1`,
+            `2 : 1`,
+            `1 : 4`
+          ],
+          answer: 2,
+          explanation: `স্থির তাপমাত্রায় c<sub>rms</sub> ∝ ${frac('1', sqrt('M'))}। সুতরাং ${frac('c<sub>He</sub>', 'c<sub>CH4</sub>')} = ${sqrt(frac('M<sub>CH4</sub>', 'M<sub>He</sub>'))} = ${sqrt(frac('16', '4'))} = ${sqrt('4')} = ${frac('2', '1')} ⇒ 2 : 1।`
+        },
+        {
+          id: 36,
+          question: `নাইট্রোজেন (M = 28 g/mol) গ্যাসের জন্য c<sub>rms</sub><sup>2</sup> বনাম T লেখচিত্রের ঢাল প্রায় কত? (R = 8.314 J mol<sup>-1</sup>K<sup>-1</sup>)`,
+          options: [
+            `297 m<sup>2</sup>s<sup>-2</sup>K<sup>-1</sup>`,
+            `891 m<sup>2</sup>s<sup>-2</sup>K<sup>-1</sup>`,
+            `1782 m<sup>2</sup>s<sup>-2</sup>K<sup>-1</sup>`,
+            `445 m<sup>2</sup>s<sup>-2</sup>K<sup>-1</sup>`
+          ],
+          answer: 1,
+          explanation: `c<sub>rms</sub><sup>2</sup> = (${frac('3R', 'M')})T সমীকরণ অনুযায়ী ঢাল m = ${frac('3R', 'M')} = ${frac('3 × 8.314', '0.028')} ≈ 891 m<sup>2</sup>s<sup>-2</sup>K<sup>-1</sup>।`
+        },
+        {
+          id: 37,
+          question: `আদর্শ গ্যাসের ln c<sub>rms</sub> বনাম ln T লেখচিত্রের ঢাল কত?`,
+          options: [
+            `2`,
+            `1`,
+            `-${frac('1', '2')}`,
+            `${frac('1', '2')}`
+          ],
+          answer: 3,
+          explanation: `c<sub>rms</sub> = ${sqrt(frac('3RT', 'M'))} ⇒ ln c<sub>rms</sub> = ${frac('1', '2')} ln T + ${frac('1', '2')} ln(${frac('3R', 'M')})। সুতরাং লেখচিত্রটির ঢাল ${frac('1', '2')}।`
+        },
+        {
+          id: 38,
+          question: `300 K তাপমাত্রায় 2 mol দ্বিপরমাণুক আদর্শ গ্যাসের মোট গতিশক্তি প্রায় কত? (R = 8.314 J mol<sup>-1</sup>K<sup>-1</sup>)`,
+          options: [
+            `7483 J`,
+            `12471 J`,
+            `4988 J`,
+            `14965 J`
+          ],
+          answer: 1,
+          explanation: `দ্বিপরমাণুক গ্যাসের স্বাধীনতার মাত্রা f = 5। মোট গতিশক্তি E = ${frac('f', '2')}nRT = ${frac('5', '2')} × 2 × 8.314 × 300 = 5 × 8.314 × 300 = 12471 J।`
+        },
+        {
+          id: 39,
+          question: `ম্যাক্সওয়েলের বেগ-বণ্টন লেখচিত্রে অধিক সম্ভাব্য বেগ (c<sub>mp</sub>), গড় বেগ (c̄) ও মূল গড় বর্গবেগ (c<sub>rms</sub>)-এর অনুপাত কোনটি?`,
+          options: [
+            `1 : ${sqrt('2')} : ${sqrt('3')}`,
+            `${sqrt('2')} : ${sqrt(frac('8', 'π'))} : ${sqrt('3')}`,
+            `${sqrt('3')} : ${sqrt(frac('8', 'π'))} : ${sqrt('2')}`,
+            `${sqrt('2')} : ${sqrt('3')} : ${sqrt(frac('8', 'π'))}`
+          ],
+          answer: 1,
+          explanation: `c<sub>mp</sub> = ${sqrt(frac('2RT', 'M'))}, c̄ = ${sqrt(frac('8RT', 'πM'))} এবং c<sub>rms</sub> = ${sqrt(frac('3RT', 'M'))}। এদের অনুপাত ${sqrt('2')} : ${sqrt(frac('8', 'π'))} : ${sqrt('3')}।`
+        },
+        {
+          id: 40,
+          question: `তাপমাত্রা বাড়ালে ম্যাক্সওয়েলের বেগ-বণ্টন লেখচিত্রে কী পরিবর্তন হয়?`,
+          options: [
+            `শীর্ষ বামে সরে যায় ও উঁচু হয়`,
+            `শীর্ষ ডানে সরে যায় ও উঁচু হয়`,
+            `শীর্ষ ডানে সরে যায়, নিচু ও প্রশস্ত হয়; রেখার নিচের ক্ষেত্রফল অপরিবর্তিত থাকে`,
+            `কোনো পরিবর্তন হয় না`
+          ],
+          answer: 2,
+          explanation: `তাপমাত্রা বাড়ালে অণুগুলোর গড় বেগ বাড়ে বলে চূড়া ডানদিকে সরে যায় এবং বক্ররেখাটি নিচু ও প্রশস্ত হয়; তবে মোট অণুর সংখ্যা স্থির থাকায় রেখার নিচের ক্ষেত্রফল অপরিবর্তিত থাকে।`
+        },
+        {
+          id: 41,
+          question: `27°C তাপমাত্রা ও 1 atm চাপে 1 লিটার আদর্শ গ্যাসে অণুর সংখ্যা প্রায় কত? (k = 1.381 × 10<sup>-23</sup> J/K, 1 atm = 1.013 × 10<sup>5</sup> Pa)`,
+          options: [
+            `2.45 × 10<sup>22</sup>`,
+            `6.02 × 10<sup>23</sup>`,
+            `2.69 × 10<sup>25</sup>`,
+            `2.45 × 10<sup>20</sup>`
+          ],
+          answer: 0,
+          explanation: `V = 1 L = 10<sup>-3</sup> m<sup>3</sup>, T = 300 K। N = ${frac('PV', 'kT')} = ${frac('1.013 × 10<sup>5</sup> × 10<sup>-3</sup>', '1.381 × 10<sup>-23</sup> × 300')} ≈ 2.45 × 10<sup>22</sup>।`
+        },
+        {
+          id: 42,
+          question: `27°C তাপমাত্রা ও 2 atm চাপে অক্সিজেন গ্যাসের ঘনত্ব কত? (M = 32 g/mol)`,
+          options: [
+            `1.30 kg m<sup>-3</sup>`,
+            `2.60 kg m<sup>-3</sup>`,
+            `3.90 kg m<sup>-3</sup>`,
+            `5.20 kg m<sup>-3</sup>`
+          ],
+          answer: 1,
+          explanation: `ρ = ${frac('PM', 'RT')} = ${frac('2 × 1.013 × 10<sup>5</sup> × 0.032', '8.314 × 300')} ≈ 2.60 kg m<sup>-3</sup>।`
+        },
+        {
+          id: 43,
+          question: `8 g হিলিয়াম ও 28 g নাইট্রোজেনের মিশ্রণের মোট চাপ 3 atm হলে হিলিয়ামের আংশিক চাপ কত? (He = 4, N<sub>2</sub> = 28 g/mol)`,
+          options: [
+            `1 atm`,
+            `1.5 atm`,
+            `2 atm`,
+            `2.5 atm`
+          ],
+          answer: 2,
+          explanation: `n<sub>He</sub> = ${frac('8', '4')} = 2 mol এবং n<sub>N2</sub> = ${frac('28', '28')} = 1 mol। হিলিয়ামের মোল ভগ্নাংশ X<sub>He</sub> = ${frac('2', '2 + 1')} = ${frac('2', '3')}। আংশিক চাপ P<sub>He</sub> = ${frac('2', '3')} × 3 = 2 atm।`
+        },
+        {
+          id: 44,
+          question: `স্থির চাপে 27°C তাপমাত্রার 3 লিটার গ্যাসকে 127°C-এ উত্তপ্ত করলে আয়তন কত হবে?`,
+          options: [
+            `3.5 L`,
+            `4.5 L`,
+            `12.7 L`,
+            `4.0 L`
+          ],
+          answer: 3,
+          explanation: `T<sub>1</sub> = 300 K, T<sub>2</sub> = 400 K। চার্লসের সূত্রানুসারে V<sub>2</sub> = V<sub>1</sub> × ${frac('T<sub>2</sub>', 'T<sub>1</sub>')} = 3 × ${frac('400', '300')} = 4.0 L।`
+        },
+        {
+          id: 45,
+          question: `স্থির আয়তনে 27°C তাপমাত্রায় কোনো গ্যাসের চাপ 2 atm। চাপ 3 atm করতে কত তাপমাত্রায় উত্তপ্ত করতে হবে?`,
+          options: [
+            `177°C`,
+            `127°C`,
+            `77°C`,
+            `450°C`
+          ],
+          answer: 0,
+          explanation: `T<sub>1</sub> = 300 K। T<sub>2</sub> = T<sub>1</sub> × ${frac('P<sub>2</sub>', 'P<sub>1</sub>')} = 300 × ${frac('3', '2')} = 450 K = 450 - 273 = 177°C।`
+        },
+        {
+          id: 46,
+          question: `300 K তাপমাত্রায় 1 mol হিলিয়াম গ্যাসের মোট স্থানান্তর গতিশক্তি কত? (R = 8.314 J mol<sup>-1</sup>K<sup>-1</sup>)`,
+          options: [
+            `2494 J`,
+            `3741 J`,
+            `4988 J`,
+            `6235 J`
+          ],
+          answer: 1,
+          explanation: `E<sub>k</sub> = ${frac('3', '2')}nRT = ${frac('3', '2')} × 1 × 8.314 × 300 ≈ 3741 J।`
+        },
+        {
+          id: 47,
+          question: `300 K তাপমাত্রায় একটি একপরমাণুক গ্যাস অণুর গড় স্থানান্তর গতিশক্তি কত? (k = 1.381 × 10<sup>-23</sup> J/K)`,
+          options: [
+            `4.14 × 10<sup>-21</sup> J`,
+            `8.28 × 10<sup>-21</sup> J`,
+            `6.21 × 10<sup>-21</sup> J`,
+            `1.24 × 10<sup>-20</sup> J`
+          ],
+          answer: 2,
+          explanation: `একটি অণুর গড় গতিশক্তি E = ${frac('3', '2')}kT = ${frac('3', '2')} × 1.381 × 10<sup>-23</sup> × 300 ≈ 6.21 × 10<sup>-21</sup> J।`
+        },
+        {
+          id: 48,
+          question: `একই তাপমাত্রায় 2 L আয়তনের পাত্রে গ্যাসের চাপ 3 atm এবং 4 L আয়তনের অন্য পাত্রে একই গ্যাসের চাপ 6 atm। পাত্র দুটি সংযুক্ত করলে সাম্যাবস্থায় চাপ কত হবে?`,
+          options: [
+            `4 atm`,
+            `4.5 atm`,
+            `9 atm`,
+            `5 atm`
+          ],
+          answer: 3,
+          explanation: `P = ${frac('P<sub>1</sub>V<sub>1</sub> + P<sub>2</sub>V<sub>2</sub>', 'V<sub>1</sub> + V<sub>2</sub>')} = ${frac('(3 × 2) + (6 × 4)', '2 + 4')} = ${frac('30', '6')} = 5 atm।`
+        },
+        {
+          id: 49,
+          question: `27°C তাপমাত্রায় কোনো গ্যাসের c<sub>rms</sub> দ্বিগুণ করতে হলে তাপমাত্রা কত করতে হবে?`,
+          options: [
+            `927°C`,
+            `600°C`,
+            `1200°C`,
+            `54°C`
+          ],
+          answer: 0,
+          explanation: `c<sub>rms</sub> ∝ ${sqrt('T')} হওয়ায় বেগ দ্বিগুণ করতে পরম তাপমাত্রা 4 গুণ করতে হবে। T<sub>2</sub> = 4 × 300 = 1200 K = 1200 - 273 = 927°C।`
+        },
+        {
+          id: 50,
+          question: `আয়তন স্থির রেখে গ্যাসের তাপমাত্রা চার গুণ করলে অণুর গড় মুক্ত পথ কী হবে?`,
+          options: [
+            `দ্বিগুণ হবে`,
+            `অর্ধেক হবে`,
+            `অপরিবর্তিত থাকবে`,
+            `চার গুণ হবে`
+          ],
+          answer: 2,
+          explanation: `গড় মুক্ত পথ λ = ${frac('1', sqrt('2') + 'πd<sup>2</sup>n')}। আয়তন ও গ্যাসের ভর স্থির থাকলে একক আয়তনে অণুর সংখ্যা (n) অপরিবর্তিত থাকে, তাই তাপমাত্রা বাড়ালেও গড় মুক্ত পথ অপরিবর্তিত থাকবে।`
+        }
+      ],
+  "hsc-math1-ch7-rpo": [
+        // --- Exercise 7.4: Multiple Angles (15 MCQs) ---
+        {
+          id: 1,
+          question: `tan θ = ${frac('a', 'b')} হলে, sin 4θ এর মান নিচের কোনটি?`,
+          options: [
+            `${frac('4ab(b<sup>2</sup> - a<sup>2</sup>)', '(b<sup>2</sup> + a<sup>2</sup>)<sup>2</sup>')}`,
+            `${frac('4ab(a<sup>2</sup> - b<sup>2</sup>)', '(b<sup>2</sup> + a<sup>2</sup>)<sup>2</sup>')}`,
+            `${frac('2ab(b<sup>2</sup> - a<sup>2</sup>)', '(b<sup>2</sup> + a<sup>2</sup>)<sup>2</sup>')}`,
+            `${frac('4ab(b<sup>2</sup> + a<sup>2</sup>)', '(b<sup>2</sup> - a<sup>2</sup>)<sup>2</sup>')}`
+          ],
+          answer: 0,
+          explanation: `sin 4θ = 2 sin 2θ cos 2θ = 2 · ${frac('2 tan θ', '1 + tan<sup>2</sup>θ')} · ${frac('1 - tan<sup>2</sup>θ', '1 + tan<sup>2</sup>θ')}। tan θ = ${frac('a', 'b')} বসিয়ে সরল করলে পাই sin 4θ = ${frac('4ab(b<sup>2</sup> - a<sup>2</sup>)', '(b<sup>2</sup> + a<sup>2</sup>)<sup>2</sup>')}।`
+        },
+        {
+          id: 2,
+          question: `sin<sup>2</sup>(60° + A) + sin<sup>2</sup>A + sin<sup>2</sup>(60° - A) এর মান কত?`,
+          options: [`1`, `${frac('3', '2')}`, `2`, `${frac('1', '2')}`],
+          answer: 1,
+          explanation: `sin<sup>2</sup>A + ${frac('1', '2')}[2 - {cos(120° + 2A) + cos(120° - 2A)}] = sin<sup>2</sup>A + 1 - cos 120° cos 2A = sin<sup>2</sup>A + 1 + ${frac('1', '2')}(1 - 2 sin<sup>2</sup>A) = ${frac('3', '2')}।`
+        },
+        {
+          id: 3,
+          question: `tan A · tan(60° + A) · tan(120° + A) এর সরলকৃত মান নিচের কোনটি?`,
+          options: [`tan 3A`, `-tan 3A`, `3 tan 3A`, `cot 3A`],
+          answer: 1,
+          explanation: `tan(120° + A) = -tan(60° - A)। সুতরাং রাশিটি = -tan A · tan(60° + A) · tan(60° - A) = -tan A · ${frac('3 - tan<sup>2</sup>A', '1 - 3 tan<sup>2</sup>A')} = -tan 3A।`
+        },
+        {
+          id: 4,
+          question: `tan θ + tan(${frac('π', '3')} + θ) + tan(${frac('2π', '3')} + θ) এর মান নিচের কোনটি?`,
+          options: [`tan 3θ`, `3 tan 3θ`, `-3 tan 3θ`, `3 cot 3θ`],
+          answer: 1,
+          explanation: `tan θ + ${frac('√3 + tan θ', '1 - √3 tan θ')} + ${frac('-√3 + tan θ', '1 + √3 tan θ')} = tan θ + ${frac('8 tan θ', '1 - 3 tan<sup>2</sup>θ')} = ${frac('9 tan θ - 3 tan<sup>3</sup>θ', '1 - 3 tan<sup>2</sup>θ')} = 3 tan 3θ।`
+        },
+        {
+          id: 5,
+          question: `cos 4θ কে cos θ এর বহুপদী আকারে প্রকাশ করলে নিচের কোনটি পাওয়া যায়?`,
+          options: [
+            `8 cos<sup>4</sup>θ - 8 cos<sup>2</sup>θ + 1`,
+            `8 cos<sup>4</sup>θ - 4 cos<sup>2</sup>θ + 1`,
+            `4 cos<sup>4</sup>θ - 8 cos<sup>2</sup>θ + 1`,
+            `8 cos<sup>4</sup>θ + 8 cos<sup>2</sup>θ - 1`
+          ],
+          answer: 0,
+          explanation: `cos 4θ = 2 cos<sup>2</sup>2θ - 1 = 2(2 cos<sup>2</sup>θ - 1)<sup>2</sup> - 1 = 2(4 cos<sup>4</sup>θ - 4 cos<sup>2</sup>θ + 1) - 1 = 8 cos<sup>4</sup>θ - 8 cos<sup>2</sup>θ + 1।`
+        },
+        {
+          id: 6,
+          question: `sin 5θ কে sin θ এর মাধ্যমে প্রকাশ করলে নিচের কোনটি সঠিক?`,
+          options: [
+            `16 sin<sup>5</sup>θ - 20 sin<sup>3</sup>θ + 5 sin θ`,
+            `16 sin<sup>5</sup>θ + 20 sin<sup>3</sup>θ - 5 sin θ`,
+            `8 sin<sup>5</sup>θ - 10 sin<sup>3</sup>θ + 5 sin θ`,
+            `16 sin<sup>5</sup>θ - 15 sin<sup>3</sup>θ + 5 sin θ`
+          ],
+          answer: 0,
+          explanation: `sin 5θ = sin(3θ + 2θ) = sin 3θ cos 2θ + cos 3θ sin 2θ কে sin θ-এ রূপান্তর করলে 16 sin<sup>5</sup>θ - 20 sin<sup>3</sup>θ + 5 sin θ পাওয়া যায়।`
+        },
+        {
+          id: 7,
+          question: `${frac('2', sqrt('2 + ' + sqrt('2 + 2 cos 4x')))} (যেখানে 0 < x < ${frac('π', '4')}) এর সরলকৃত মান কত?`,
+          options: [`cos x`, `sec x`, `cosec x`, `2 cos x`],
+          answer: 1,
+          explanation: `হর = ${sqrt('2 + ' + sqrt('2(1 + cos 4x)'))} = ${sqrt('2 + ' + sqrt('4 cos<sup>2</sup>2x'))} = ${sqrt('2(1 + cos 2x)')} = ${sqrt('4 cos<sup>2</sup>x')} = 2 cos x। সুতরাং রাশিটি = ${frac('2', '2 cos x')} = sec x।`
+        },
+        {
+          id: 8,
+          question: `sin<sup>3</sup>x + sin<sup>3</sup>(120° + x) + sin<sup>3</sup>(240° + x) এর মান কত?`,
+          options: [
+            `${frac('3', '4')} sin 3x`,
+            `-${frac('3', '4')} sin 3x`,
+            `${frac('3', '4')} cos 3x`,
+            `-${frac('3', '4')} cos 3x`
+          ],
+          answer: 1,
+          explanation: `4 sin<sup>3</sup>A = 3 sin A - sin 3A ব্যবহার করে: ${frac('1', '4')}[3{sin x + sin(120° + x) + sin(240° + x)} - {sin 3x + sin(360° + 3x) + sin(720° + 3x)}] = ${frac('1', '4')}[0 - 3 sin 3x] = -${frac('3', '4')} sin 3x।`
+        },
+        {
+          id: 9,
+          question: `sin α + sin β = a এবং cos α + cos β = b হলে, cos(α + β) এর মান নিচের কোনটি?`,
+          options: [
+            `${frac('a<sup>2</sup> - b<sup>2</sup>', 'a<sup>2</sup> + b<sup>2</sup>')}`,
+            `${frac('b<sup>2</sup> - a<sup>2</sup>', 'b<sup>2</sup> + a<sup>2</sup>')}`,
+            `${frac('2ab', 'a<sup>2</sup> + b<sup>2</sup>')}`,
+            `${frac('b<sup>2</sup> - a<sup>2</sup>', '2ab')}`
+          ],
+          answer: 1,
+          explanation: `2 sin(${frac('α + β', '2')}) cos(${frac('α - β', '2')}) = a এবং 2 cos(${frac('α + β', '2')}) cos(${frac('α - β', '2')}) = b। ভাগ করে tan(${frac('α + β', '2')}) = ${frac('a', 'b')} ⇒ cos(α + β) = ${frac('1 - tan<sup>2</sup>(' + frac('α + β', '2') + ')', '1 + tan<sup>2</sup>(' + frac('α + β', '2') + ')')} = ${frac('b<sup>2</sup> - a<sup>2</sup>', 'b<sup>2</sup> + a<sup>2</sup>')}।`
+        },
+        {
+          id: 10,
+          question: `sin θ + sin φ = a এবং cos θ + cos φ = b হলে, tan(${frac('θ - φ', '2')}) এর মান নিচের কোনটি?`,
+          options: [
+            `±${sqrt(frac('a<sup>2</sup> + b<sup>2</sup>', '4 - a<sup>2</sup> - b<sup>2</sup>'))}`,
+            `±${sqrt(frac('4 - a<sup>2</sup> - b<sup>2</sup>', 'a<sup>2</sup> + b<sup>2</sup>'))}`,
+            `±${sqrt(frac('4 - a<sup>2</sup> + b<sup>2</sup>', 'a<sup>2</sup> + b<sup>2</sup>'))}`,
+            `±${frac('2', sqrt('4 - a<sup>2</sup> - b<sup>2</sup>'))}`
+          ],
+          answer: 1,
+          explanation: `বর্গ ও যোগ করে 4 cos<sup>2</sup>(${frac('θ - φ', '2')}) = a<sup>2</sup> + b<sup>2</sup> এবং 4 sin<sup>2</sup>(${frac('θ - φ', '2')}) = 4 - a<sup>2</sup> - b<sup>2</sup>। ভাগ করে বর্গমূল নিলে tan(${frac('θ - φ', '2')}) = ±${sqrt(frac('4 - a<sup>2</sup> - b<sup>2</sup>', 'a<sup>2</sup> + b<sup>2</sup>'))}।`
+        },
+        {
+          id: 11,
+          question: `tan<sup>2</sup>θ = 1 + 2 tan<sup>2</sup>φ হলে, cos 2φ এর মান নিচের কোনটি?`,
+          options: [`1 - 2 cos 2θ`, `1 + 2 cos 2θ`, `2 cos 2θ - 1`, `1 + cos 2θ`],
+          answer: 1,
+          explanation: `tan<sup>2</sup>θ = 1 + 2 tan<sup>2</sup>φ ⇒ sec<sup>2</sup>θ = 2 sec<sup>2</sup>φ ⇒ cos<sup>2</sup>φ = 2 cos<sup>2</sup>θ ⇒ 1 + cos 2φ = 2(1 + cos 2θ) ⇒ cos 2φ = 1 + 2 cos 2θ।`
+        },
+        {
+          id: 12,
+          question: `2 tan α = 3 tan β হলে, tan(α - β) এর মান নিচের কোনটি?`,
+          options: [
+            `${frac('sin 2β', '5 + cos 2β')}`,
+            `${frac('sin 2β', '5 - cos 2β')}`,
+            `${frac('sin 2α', '5 - cos 2α')}`,
+            `${frac('2 sin 2β', '5 - cos 2β')}`
+          ],
+          answer: 1,
+          explanation: `tan α = ${frac('3', '2')} tan β বসিয়ে পাই tan(α - β) = ${frac(frac('3', '2') + ' tan β - tan β', '1 + ' + frac('3', '2') + ' tan<sup>2</sup>β')} = ${frac('sin β cos β', '2 cos<sup>2</sup>β + 3 sin<sup>2</sup>β')} = ${frac('sin 2β', '5 - cos 2β')}।`
+        },
+        {
+          id: 13,
+          question: `α ও β ধনাত্মক সূক্ষ্মকোণ এবং cos 2α = ${frac('3 cos 2β - 1', '3 - cos 2β')} হলে, tan α এর মান কত?`,
+          options: [`${frac('1', '√2')} tan β`, `√2 tan β`, `√3 tan β`, `2 tan β`],
+          answer: 1,
+          explanation: `বিয়োজন-যোজন করে পাই ${frac('1 - cos 2α', '1 + cos 2α')} = ${frac('(3 - cos 2β) - (3 cos 2β - 1)', '(3 - cos 2β) + (3 cos 2β - 1)')} ⇒ tan<sup>2</sup>α = 2 tan<sup>2</sup>β ⇒ tan α = √2 tan β।`
+        },
+        {
+          id: 14,
+          question: `tan θ + 2 tan 2θ + 4 tan 4θ + 8 cot 8θ এর সরলকৃত মান নিচের কোনটি?`,
+          options: [`tan θ`, `cot θ`, `2 cot 2θ`, `cot 8θ`],
+          answer: 1,
+          explanation: `tan x + 2 cot 2x = cot x অভেদ প্রয়োগ করে: 4 tan 4θ + 8 cot 8θ = 4 cot 4θ ⇒ 2 tan 2θ + 4 cot 4θ = 2 cot 2θ ⇒ tan θ + 2 cot 2θ = cot θ।`
+        },
+        {
+          id: 15,
+          question: `tan θ · tan φ = ${sqrt(frac('a - b', 'a + b'))} হলে, (a - b cos 2θ)(a - b cos 2φ) এর মান কত?`,
+          options: [`a<sup>2</sup> + b<sup>2</sup>`, `a<sup>2</sup> - b<sup>2</sup>`, `2(a<sup>2</sup> - b<sup>2</sup>)`, `a<sup>2</sup> - 2b<sup>2</sup>`],
+          answer: 1,
+          explanation: `tan<sup>2</sup>θ = ${frac('a - b', 'a + b')} cot<sup>2</sup>φ এবং cos 2θ = ${frac('1 - tan<sup>2</sup>θ', '1 + tan<sup>2</sup>θ')} ব্যবহার করে সরল করলে (a - b cos 2θ)(a - b cos 2φ) = a<sup>2</sup> - b<sup>2</sup> পাওয়া যায়।`
+        },
+
+        // --- Exercise 7.5: Sub-multiple Angles (12 MCQs) ---
+        {
+          id: 16,
+          question: `cos θ = ${frac('1', '2')}(x + ${frac('1', 'x')}) হলে, cos 3θ এর মান নিচের কোনটি?`,
+          options: [
+            `${frac('1', '2')}(x<sup>3</sup> - ${frac('1', 'x<sup>3</sup>')})`,
+            `${frac('1', '2')}(x<sup>3</sup> + ${frac('1', 'x<sup>3</sup>')})`,
+            `${frac('1', '4')}(x<sup>3</sup> + ${frac('1', 'x<sup>3</sup>')})`,
+            `x<sup>3</sup> + ${frac('1', 'x<sup>3</sup>')}`
+          ],
+          answer: 1,
+          explanation: `cos 3θ = 4 cos<sup>3</sup>θ - 3 cos θ = 4 · ${frac('1', '8')}(x + ${frac('1', 'x')})<sup>3</sup> - ${frac('3', '2')}(x + ${frac('1', 'x')}) = ${frac('1', '2')}(x<sup>3</sup> + ${frac('1', 'x<sup>3</sup>')})।`
+        },
+        {
+          id: 17,
+          question: `${frac('1 + sin α + cos α', '1 + sin α - cos α')} এর সরলকৃত মান নিচের কোনটি?`,
+          options: [`tan ${frac('α', '2')}`, `cot ${frac('α', '2')}`, `sec ${frac('α', '2')}`, `cosec ${frac('α', '2')}`],
+          answer: 1,
+          explanation: `${frac('(1 + cos α) + sin α', '(1 - cos α) + sin α')} = ${frac('2 cos<sup>2</sup>(' + frac('α', '2') + ') + 2 sin(' + frac('α', '2') + ') cos(' + frac('α', '2') + ')', '2 sin<sup>2</sup>(' + frac('α', '2') + ') + 2 sin(' + frac('α', '2') + ') cos(' + frac('α', '2') + ')')} = cot ${frac('α', '2')}।`
+        },
+        {
+          id: 18,
+          question: `sec x + tan x এর উপগুণিতক কোণে প্রকাশিত মান নিচের কোনটি?`,
+          options: [
+            `tan(${frac('π', '4')} - ${frac('x', '2')})`,
+            `tan(${frac('π', '4')} + ${frac('x', '2')})`,
+            `cot(${frac('π', '4')} + ${frac('x', '2')})`,
+            `tan<sup>2</sup>(${frac('π', '4')} + ${frac('x', '2')})`
+          ],
+          answer: 1,
+          explanation: `sec x + tan x = ${frac('1 + sin x', 'cos x')} = ${frac('(cos(' + frac('x', '2') + ') + sin(' + frac('x', '2') + '))<sup>2</sup>', 'cos<sup>2</sup>(' + frac('x', '2') + ') - sin<sup>2</sup>(' + frac('x', '2') + ')')} = ${frac('1 + tan(' + frac('x', '2') + ')', '1 - tan(' + frac('x', '2') + ')')} = tan(${frac('π', '4')} + ${frac('x', '2')})।`
+        },
+        {
+          id: 19,
+          question: `cos<sup>2</sup>${frac('θ', '2')} + cos<sup>2</sup>(${frac('θ', '2')} + 60°) + cos<sup>2</sup>(${frac('θ', '2')} - 60°) এর মান কত?`,
+          options: [`1`, `${frac('3', '2')}`, `2`, `${frac('3', '4')}`],
+          answer: 1,
+          explanation: `${frac('1', '2')}[3 + cos θ + cos(θ + 120°) + cos(θ - 120°)] = ${frac('1', '2')}[3 + cos θ + 2 cos θ cos 120°] = ${frac('1', '2')}[3 + cos θ - cos θ] = ${frac('3', '2')}।`
+        },
+        {
+          id: 20,
+          question: `cos<sup>4</sup>${frac('π', '8')} + cos<sup>4</sup>${frac('3π', '8')} + cos<sup>4</sup>${frac('5π', '8')} + cos<sup>4</sup>${frac('7π', '8')} এর মান কত?`,
+          options: [`1`, `${frac('3', '2')}`, `2`, `${frac('5', '2')}`],
+          answer: 1,
+          explanation: `cos ${frac('7π', '8')} = -cos ${frac('π', '8')} এবং cos ${frac('5π', '8')} = -sin ${frac('π', '8')}। ফলে রাশিটি = 2(cos<sup>4</sup>${frac('π', '8')} + sin<sup>4</sup>${frac('π', '8')}) = 2(1 - ${frac('1', '2')} sin<sup>2</sup>${frac('π', '4')}) = 2(1 - ${frac('1', '4')}) = ${frac('3', '2')}।`
+        },
+        {
+          id: 21,
+          question: `2 sin ${frac('π', '64')} এর বর্গমূলের ধারার মান নিচের কোনটি?`,
+          options: [
+            `${sqrt('2 - ' + sqrt('2 + ' + sqrt('2 + ' + sqrt('2 + ' + sqrt('2')))))}`,
+            `${sqrt('2 + ' + sqrt('2 + ' + sqrt('2 + ' + sqrt('2 + ' + sqrt('2')))))}`,
+            `${sqrt('2 - ' + sqrt('2 + ' + sqrt('2 + ' + sqrt('2'))))}`,
+            `${sqrt('2 - ' + sqrt('2 - ' + sqrt('2 + ' + sqrt('2 + ' + sqrt('2')))))}`
+          ],
+          answer: 0,
+          explanation: `64 = 2<sup>6</sup> হলে n = 6। 2 sin(${frac('π', '2<sup>n</sup>')}) সূত্রে (n - 1) = 5টি 2 থাকে এবং প্রথম চিহ্নটি ঋণাত্মক হয়: ${sqrt('2 - ' + sqrt('2 + ' + sqrt('2 + ' + sqrt('2 + ' + sqrt('2')))))}।`
+        },
+        {
+          id: 22,
+          question: `A + B ≠ 0 এবং sin A + sin B = 2 sin(A + B) হলে, tan ${frac('A', '2')} · tan ${frac('B', '2')} এর মান কত?`,
+          options: [`${frac('1', '2')}`, `${frac('1', '3')}`, `3`, `${frac('2', '3')}`],
+          answer: 1,
+          explanation: `2 sin(${frac('A + B', '2')}) cos(${frac('A - B', '2')}) = 4 sin(${frac('A + B', '2')}) cos(${frac('A + B', '2')}) ⇒ cos(${frac('A - B', '2')}) = 2 cos(${frac('A + B', '2')})। বিয়োজন-যোজন করে tan ${frac('A', '2')} tan ${frac('B', '2')} = ${frac('2 - 1', '2 + 1')} = ${frac('1', '3')}।`
+        },
+        {
+          id: 23,
+          question: `tan ${frac('θ', '2')} = ${sqrt(frac('1 - e', '1 + e'))} tan ${frac('φ', '2')} হলে, cos φ এর মান নিচের কোনটি?`,
+          options: [
+            `${frac('cos θ + e', '1 + e cos θ')}`,
+            `${frac('cos θ - e', '1 - e cos θ')}`,
+            `${frac('1 - e cos θ', 'cos θ - e')}`,
+            `${frac('e cos θ - 1', 'e - cos θ')}`
+          ],
+          answer: 1,
+          explanation: `tan<sup>2</sup>${frac('φ', '2')} = ${frac('1 + e', '1 - e')} tan<sup>2</sup>${frac('θ', '2')}। cos φ = ${frac('1 - tan<sup>2</sup>(' + frac('φ', '2') + ')', '1 + tan<sup>2</sup>(' + frac('φ', '2') + ')')} সূত্রে বসিয়ে সরল করলে cos φ = ${frac('cos θ - e', '1 - e cos θ')} হয়।`
+        },
+        {
+          id: 24,
+          question: `cos θ = ${frac('a cos φ - b', 'a - b cos φ')} হলে, ${frac('tan(' + frac('θ', '2') + ')', 'tan(' + frac('φ', '2') + ')')} এর মান নিচের কোনটি?`,
+          options: [
+            `${sqrt(frac('a - b', 'a + b'))}`,
+            `${sqrt(frac('a + b', 'a - b'))}`,
+            `${frac('a + b', 'a - b')}`,
+            `${sqrt(frac('a', 'b'))}`
+          ],
+          answer: 1,
+          explanation: `tan<sup>2</sup>${frac('θ', '2')} = ${frac('1 - cos θ', '1 + cos θ')} = ${frac('(a + b)(1 - cos φ)', '(a - b)(1 + cos φ)')} = ${frac('a + b', 'a - b')} tan<sup>2</sup>${frac('φ', '2')}। বর্গমূল নিলে ${sqrt(frac('a + b', 'a - b'))} পাওয়া যায়।`
+        },
+        {
+          id: 25,
+          question: `sec(θ + α) + sec(θ - α) = 2 sec θ হলে, cos θ এর মান নিচের কোনটি?`,
+          options: [
+            `±√2 sin ${frac('α', '2')}`,
+            `±√2 cos ${frac('α', '2')}`,
+            `±${frac('1', '√2')} cos ${frac('α', '2')}`,
+            `±2 cos ${frac('α', '2')}`
+          ],
+          answer: 1,
+          explanation: `${frac('2 cos θ cos α', 'cos<sup>2</sup>θ - sin<sup>2</sup>α')} = ${frac('2', 'cos θ')} ⇒ cos<sup>2</sup>θ(1 - cos α) = sin<sup>2</sup>α ⇒ cos<sup>2</sup>θ · 2 sin<sup>2</sup>${frac('α', '2')} = 4 sin<sup>2</sup>${frac('α', '2')} cos<sup>2</sup>${frac('α', '2')} ⇒ cos θ = ±√2 cos ${frac('α', '2')}।`
+        },
+        {
+          id: 26,
+          question: `x = sin ${frac('π', '18')} হলে, 8x<sup>4</sup> + 4x<sup>3</sup> - 6x<sup>2</sup> - 2x + ${frac('1', '2')} এর মান কত?`,
+          options: [`1`, `-1`, `0`, `${frac('1', '2')}`],
+          answer: 2,
+          explanation: `x = sin 10° ⇒ sin 30° = 3x - 4x<sup>3</sup> = ${frac('1', '2')} ⇒ 8x<sup>3</sup> - 6x + 1 = 0। প্রদত্ত রাশিটি = (x + ${frac('1', '2')})(8x<sup>3</sup> - 6x + 1) = 0।`
+        },
+        {
+          id: 27,
+          question: `(2 cos θ - 1)(2 cos 2θ - 1)(2 cos 2<sup>2</sup>θ - 1)···(2 cos 2<sup>n-1</sup>θ - 1) এর গুণফল কত?`,
+          options: [
+            `${frac('2 cos 2<sup>n</sup>θ - 1', '2 cos θ - 1')}`,
+            `${frac('2 cos 2<sup>n</sup>θ + 1', '2 cos θ + 1')}`,
+            `${frac('2 sin 2<sup>n</sup>θ + 1', '2 sin θ + 1')}`,
+            `${frac('2 cos 2<sup>n-1</sup>θ + 1', '2 cos θ + 1')}`
+          ],
+          answer: 1,
+          explanation: `(2 cos θ + 1)(2 cos θ - 1) = 4 cos<sup>2</sup>θ - 1 = 2 cos 2θ + 1 অভেদটি n তম পদ পর্যন্ত প্রয়োগ করলে ${frac('2 cos 2<sup>n</sup>θ + 1', '2 cos θ + 1')} পাওয়া যায়।`
+        },
+
+        // --- Exercise 7.6: Conditional Identities (10 MCQs) ---
+        {
+          id: 28,
+          question: `A + B + C = π হলে, cos A + cos B + cos C এর মান নিচের কোনটি?`,
+          options: [
+            `1 - 4 sin ${frac('A', '2')} sin ${frac('B', '2')} sin ${frac('C', '2')}`,
+            `1 + 4 sin ${frac('A', '2')} sin ${frac('B', '2')} sin ${frac('C', '2')}`,
+            `1 + 4 cos ${frac('A', '2')} cos ${frac('B', '2')} cos ${frac('C', '2')}`,
+            `4 sin ${frac('A', '2')} sin ${frac('B', '2')} sin ${frac('C', '2')}`
+          ],
+          answer: 1,
+          explanation: `2 cos(${frac('A + B', '2')}) cos(${frac('A - B', '2')}) + cos C = 2 sin(${frac('C', '2')})[cos(${frac('A - B', '2')}) - cos(${frac('A + B', '2')})] + 1 = 1 + 4 sin ${frac('A', '2')} sin ${frac('B', '2')} sin ${frac('C', '2')}।`
+        },
+        {
+          id: 29,
+          question: `A + B + C = π হলে, cos<sup>2</sup>A + cos<sup>2</sup>B + cos<sup>2</sup>C + 2 cos A cos B cos C এর মান কত?`,
+          options: [`0`, `1`, `2`, `3`],
+          answer: 1,
+          explanation: `A + B + C = π হলে cos<sup>2</sup>A + cos<sup>2</sup>B + cos<sup>2</sup>C = 1 - 2 cos A cos B cos C ⇒ নির্ণেয় মান = 1।`
+        },
+        {
+          id: 30,
+          question: `A + B + C = π হলে, cos<sup>2</sup>${frac('A', '2')} + cos<sup>2</sup>${frac('B', '2')} + cos<sup>2</sup>${frac('C', '2')} এর মান নিচের কোনটি?`,
+          options: [
+            `1 + 2 sin ${frac('A', '2')} sin ${frac('B', '2')} sin ${frac('C', '2')}`,
+            `2 + 2 sin ${frac('A', '2')} sin ${frac('B', '2')} sin ${frac('C', '2')}`,
+            `2 - 2 sin ${frac('A', '2')} sin ${frac('B', '2')} sin ${frac('C', '2')}`,
+            `1 - 2 sin ${frac('A', '2')} sin ${frac('B', '2')} sin ${frac('C', '2')}`
+          ],
+          answer: 1,
+          explanation: `${frac('1', '2')}(3 + cos A + cos B + cos C) = ${frac('3', '2')} + ${frac('1', '2')}(1 + 4 sin ${frac('A', '2')} sin ${frac('B', '2')} sin ${frac('C', '2')}) = 2 + 2 sin ${frac('A', '2')} sin ${frac('B', '2')} sin ${frac('C', '2')}।`
+        },
+        {
+          id: 31,
+          question: `A + B + C = π হলে, sin<sup>2</sup>${frac('A', '2')} + sin<sup>2</sup>${frac('B', '2')} + sin<sup>2</sup>${frac('C', '2')} এর মান নিচের কোনটি?`,
+          options: [
+            `1 + 2 sin ${frac('A', '2')} sin ${frac('B', '2')} sin ${frac('C', '2')}`,
+            `1 - 2 sin ${frac('A', '2')} sin ${frac('B', '2')} sin ${frac('C', '2')}`,
+            `2 - 2 sin ${frac('A', '2')} sin ${frac('B', '2')} sin ${frac('C', '2')}`,
+            `1 - 2 cos ${frac('A', '2')} cos ${frac('B', '2')} cos ${frac('C', '2')}`
+          ],
+          answer: 1,
+          explanation: `3 - (cos<sup>2</sup>${frac('A', '2')} + cos<sup>2</sup>${frac('B', '2')} + cos<sup>2</sup>${frac('C', '2')}) = 3 - (2 + 2 sin ${frac('A', '2')} sin ${frac('B', '2')} sin ${frac('C', '2')}) = 1 - 2 sin ${frac('A', '2')} sin ${frac('B', '2')} sin ${frac('C', '2')}।`
+        },
+        {
+          id: 32,
+          question: `A + B + C = ${frac('π', '2')} হলে, sin<sup>2</sup>A + sin<sup>2</sup>B + sin<sup>2</sup>C + 2 sin A sin B sin C এর মান কত?`,
+          options: [`0`, `1`, `2`, `-1`],
+          answer: 1,
+          explanation: `A + B + C = ${frac('π', '2')} হলে cos(A + B) = sin C। সরল করলে sin<sup>2</sup>A + sin<sup>2</sup>B + sin<sup>2</sup>C + 2 sin A sin B sin C = 1 পাওয়া যায়।`
+        },
+        {
+          id: 33,
+          question: `A + B + C = ${frac('π', '2')} হলে, tan A tan B + tan B tan C + tan C tan A এর মান কত?`,
+          options: [`0`, `-1`, `1`, `2`],
+          answer: 2,
+          explanation: `tan(A + B) = tan(${frac('π', '2')} - C) = cot C ⇒ ${frac('tan A + tan B', '1 - tan A tan B')} = ${frac('1', 'tan C')} ⇒ tan A tan B + tan B tan C + tan C tan A = 1।`
+        },
+        {
+          id: 34,
+          question: `A + B + C = π হলে, ${frac('cos A', 'sin B sin C')} + ${frac('cos B', 'sin C sin A')} + ${frac('cos C', 'sin A sin B')} এর মান কত?`,
+          options: [`1`, `2`, `3`, `4`],
+          answer: 1,
+          explanation: `লসাগু করলে পাই ${frac('sin 2A + sin 2B + sin 2C', '2 sin A sin B sin C')} = ${frac('4 sin A sin B sin C', '2 sin A sin B sin C')} = 2।`
+        },
+        {
+          id: 35,
+          question: `A + B + C = π এবং cot A + cot B + cot C = √3 হলে, ΔABC কোন ধরনের ত্রিভুজ?`,
+          options: [`সমকোণী`, `সমবাহু`, `স্থূলকোণী`, `বিষমবাহু`],
+          answer: 1,
+          explanation: `A + B + C = π হলে Σ cot A cot B = 1। Σ(cot A - cot B)<sup>2</sup> = 2(Σ cot A)<sup>2</sup> - 6(Σ cot A cot B) = 6 - 6 = 0 ⇒ cot A = cot B = cot C ⇒ A = B = C (সমবাহু)।`
+        },
+        {
+          id: 36,
+          question: `x + y + z = xyz হলে, ${frac('2x', '1 - x<sup>2</sup>')} + ${frac('2y', '1 - y<sup>2</sup>')} + ${frac('2z', '1 - z<sup>2</sup>')} এর মান নিচের কোনটি?`,
+          options: [
+            `${frac('2xyz', '(1 - x<sup>2</sup>)(1 - y<sup>2</sup>)(1 - z<sup>2</sup>)')}`,
+            `${frac('8xyz', '(1 - x<sup>2</sup>)(1 - y<sup>2</sup>)(1 - z<sup>2</sup>)')}`,
+            `${frac('4xyz', '(1 - x<sup>2</sup>)(1 - y<sup>2</sup>)(1 - z<sup>2</sup>)')}`,
+            `0`
+          ],
+          answer: 1,
+          explanation: `x = tan A, y = tan B, z = tan C ধরলে 2(A + B + C) = 2nπ ⇒ tan 2A + tan 2B + tan 2C = tan 2A tan 2B tan 2C = ${frac('8xyz', '(1 - x<sup>2</sup>)(1 - y<sup>2</sup>)(1 - z<sup>2</sup>)')}।`
+        },
+        {
+          id: 37,
+          question: `xy + yz + zx = 1 হলে, ${frac('(x<sup>2</sup> - 1)(y<sup>2</sup> - 1)', 'xy')} + ${frac('(y<sup>2</sup> - 1)(z<sup>2</sup> - 1)', 'yz')} + ${frac('(z<sup>2</sup> - 1)(x<sup>2</sup> - 1)', 'zx')} এর মান কত?`,
+          options: [`1`, `2`, `4`, `-4`],
+          answer: 2,
+          explanation: `x = cot A, y = cot B, z = cot C ধরলে A + B + C = π ⇒ 2A + 2B + 2C = 2π। তখন রাশিটির মান হয় 4(cot 2A cot 2B + cot 2B cot 2C + cot 2C cot 2A) = 4 × 1 = 4।`
+        },
+
+        // --- Exercise 7.7: Triangle Geometry, Sine/Cosine Rules, R, r, s, Δ (13 MCQs) ---
+        {
+          id: 38,
+          question: `ΔABC-এ (a + b + c)(b + c - a) = 3bc হলে, A কোণের মান কত?`,
+          options: [`30°`, `60°`, `90°`, `120°`],
+          answer: 1,
+          explanation: `(b + c)<sup>2</sup> - a<sup>2</sup> = 3bc ⇒ b<sup>2</sup> + c<sup>2</sup> - a<sup>2</sup> = bc ⇒ cos A = ${frac('b<sup>2</sup> + c<sup>2</sup> - a<sup>2</sup>', '2bc')} = ${frac('1', '2')} ⇒ A = 60°।`
+        },
+        {
+          id: 39,
+          question: `ΔABC-এ a<sup>4</sup> + b<sup>4</sup> + c<sup>4</sup> = 2c<sup>2</sup>(a<sup>2</sup> + b<sup>2</sup>) হলে, C কোণের মান নিচের কোনটি?`,
+          options: [`30° অথবা 150°`, `45° অথবা 135°`, `60° অথবা 120°`, `90°`],
+          answer: 1,
+          explanation: `(a<sup>2</sup> + b<sup>2</sup> - c<sup>2</sup>)<sup>2</sup> = 2a<sup>2</sup>b<sup>2</sup> ⇒ a<sup>2</sup> + b<sup>2</sup> - c<sup>2</sup> = ±√2ab ⇒ cos C = ±${frac('1', '√2')} ⇒ C = 45° অথবা 135°।`
+        },
+        {
+          id: 40,
+          question: `কোনো ত্রিভুজের বাহুগুলো x<sup>2</sup> + x + 1, 2x + 1 এবং x<sup>2</sup> - 1 (x > 1) হলে, সর্বোচ্চ কোণটির মান কত?`,
+          options: [`90°`, `120°`, `135°`, `150°`],
+          answer: 1,
+          explanation: `x > 1 হলে বৃহত্তম বাহু a = x<sup>2</sup> + x + 1। কোসাইন সূত্র হতে cos A = ${frac('(2x + 1)<sup>2</sup> + (x<sup>2</sup> - 1)<sup>2</sup> - (x<sup>2</sup> + x + 1)<sup>2</sup>', '2(2x + 1)(x<sup>2</sup> - 1)')} = -${frac('1', '2')} ⇒ A = 120°।`
+        },
+        {
+          id: 41,
+          question: `ΔABC-এ a<sup>2</sup>(cos<sup>2</sup>B - cos<sup>2</sup>C) + b<sup>2</sup>(cos<sup>2</sup>C - cos<sup>2</sup>A) + c<sup>2</sup>(cos<sup>2</sup>A - cos<sup>2</sup>B) এর মান কত?`,
+          options: [`0`, `1`, `abc`, `2Δ`],
+          answer: 0,
+          explanation: `cos<sup>2</sup>B = 1 - sin<sup>2</sup>B বসালে রাশিটি = -4R<sup>2</sup>[sin<sup>2</sup>A(sin<sup>2</sup>B - sin<sup>2</sup>C) + sin<sup>2</sup>B(sin<sup>2</sup>C - sin<sup>2</sup>A) + sin<sup>2</sup>C(sin<sup>2</sup>A - sin<sup>2</sup>B)] = 0।`
+        },
+        {
+          id: 42,
+          question: `ত্রিভুজের বাহু তিনটি a = ${frac('y', 'z')} + ${frac('z', 'x')}, b = ${frac('z', 'x')} + ${frac('x', 'y')}, c = ${frac('x', 'y')} + ${frac('y', 'z')} হলে, ক্ষেত্রফল Δ কত?`,
+          options: [
+            `${sqrt(frac('x', 'y') + ' · ' + frac('y', 'z') + ' · ' + frac('z', 'x'))}`,
+            `${sqrt(frac('x', 'y') + ' + ' + frac('y', 'z') + ' + ' + frac('z', 'x'))}`,
+            `${frac('x', 'y')} + ${frac('y', 'z')} + ${frac('z', 'x')}`,
+            `2 ${sqrt(frac('x', 'y') + ' + ' + frac('y', 'z') + ' + ' + frac('z', 'x'))}`
+          ],
+          answer: 1,
+          explanation: `অর্ধপরিসীমা s = ${frac('x', 'y')} + ${frac('y', 'z')} + ${frac('z', 'x')}। ফলে s - a = ${frac('x', 'y')}, s - b = ${frac('y', 'z')}, s - c = ${frac('z', 'x')}। অতএব Δ = ${sqrt('s(s - a)(s - b)(s - c)')} = ${sqrt(frac('x', 'y') + ' + ' + frac('y', 'z') + ' + ' + frac('z', 'x'))}।`
+        },
+        {
+          id: 43,
+          question: `ΔABC-এ ${frac('1', 'a + c')} + ${frac('1', 'b + c')} = ${frac('3', 'a + b + c')} হলে, C কোণের মান কত?`,
+          options: [`30°`, `60°`, `90°`, `120°`],
+          answer: 1,
+          explanation: `যোগ করে বজ্রগুণন করলে a<sup>2</sup> + b<sup>2</sup> - c<sup>2</sup> = ab ⇒ cos C = ${frac('a<sup>2</sup> + b<sup>2</sup> - c<sup>2</sup>', '2ab')} = ${frac('1', '2')} ⇒ C = 60°।`
+        },
+        {
+          id: 44,
+          question: `ΔABC-এ পরিব্যাসার্ধ R এবং অর্ধপরিসীমা s হলে, sin A + sin B + sin C এর মান নিচের কোনটি?`,
+          options: [`${frac('s', '2R')}`, `${frac('s', 'R')}`, `${frac('2s', 'R')}`, `${frac('R', 's')}`],
+          answer: 1,
+          explanation: `সাইন সূত্র হতে sin A + sin B + sin C = ${frac('a', '2R')} + ${frac('b', '2R')} + ${frac('c', '2R')} = ${frac('a + b + c', '2R')} = ${frac('2s', '2R')} = ${frac('s', 'R')}।`
+        },
+        {
+          id: 45,
+          question: `ΔABC-এ b<sup>2</sup> sin 2C + c<sup>2</sup> sin 2B এর মান নিচের কোনটি?`,
+          options: [`2Δ`, `4Δ`, `8Δ`, `abc`],
+          answer: 1,
+          explanation: `b<sup>2</sup>(2 sin C cos C) + c<sup>2</sup>(2 sin B cos B) = 2bc sin A · ${frac('b cos C + c cos B', 'a')} = 2bc sin A = 4(${frac('1', '2')}bc sin A) = 4Δ।`
+        },
+        {
+          id: 46,
+          question: `ΔABC-এ bc cos<sup>2</sup>${frac('A', '2')} + ca cos<sup>2</sup>${frac('B', '2')} + ab cos<sup>2</sup>${frac('C', '2')} এর মান নিচের কোনটি?`,
+          options: [`Δ<sup>2</sup>`, `s<sup>2</sup>`, `2s<sup>2</sup>`, `4R<sup>2</sup>`],
+          answer: 1,
+          explanation: `cos<sup>2</sup>${frac('A', '2')} = ${frac('s(s - a)', 'bc')} বসিয়ে পাই s(s - a) + s(s - b) + s(s - c) = s(3s - 2s) = s<sup>2</sup>।`
+        },
+        {
+          id: 47,
+          question: `ΔABC-এ 4Δ(cot A + cot B + cot C) এর মান নিচের কোনটি?`,
+          options: [`ab + bc + ca`, `a<sup>2</sup> + b<sup>2</sup> + c<sup>2</sup>`, `2(a<sup>2</sup> + b<sup>2</sup> + c<sup>2</sup>)`, `4abc`],
+          answer: 1,
+          explanation: `cot A = ${frac('b<sup>2</sup> + c<sup>2</sup> - a<sup>2</sup>', '4Δ')} ইত্যাদি বসিয়ে যোগ ও 4Δ দিয়ে গুণ করলে (b<sup>2</sup> + c<sup>2</sup> - a<sup>2</sup>) + (c<sup>2</sup> + a<sup>2</sup> - b<sup>2</sup>) + (a<sup>2</sup> + b<sup>2</sup> - c<sup>2</sup>) = a<sup>2</sup> + b<sup>2</sup> + c<sup>2</sup> হয়।`
+        },
+        {
+          id: 48,
+          question: `ΔABC-এ a<sup>3</sup> cos(B - C) + b<sup>3</sup> cos(C - A) + c<sup>3</sup> cos(A - B) এর মান কত?`,
+          options: [`abc`, `3abc`, `6abc`, `a<sup>3</sup> + b<sup>3</sup> + c<sup>3</sup>`],
+          answer: 1,
+          explanation: `a<sup>3</sup> cos(B - C) = Ra<sup>2</sup>(sin 2B + sin 2C) = abc(${frac('b', 'c')} + ${frac('c', 'b')}) = ab<sup>2</sup> + ac<sup>2</sup>। তিনটি পদ যোগ করলে 3abc পাওয়া যায়।`
+        },
+        {
+          id: 49,
+          question: `ΔABC-এ a<sup>2</sup>, b<sup>2</sup>, c<sup>2</sup> সমান্তর প্রগমনভুক্ত হলে, নিচের কোনটি সমান্তর প্রগমনভুক্ত হবে?`,
+          options: [`sin A, sin B, sin C`, `cot A, cot B, cot C`, `cos A, cos B, cos C`, `tan A, tan B, tan C`],
+          answer: 1,
+          explanation: `b<sup>2</sup> - a<sup>2</sup> = c<sup>2</sup> - b<sup>2</sup>। যেহেতু cot B - cot A = ${frac('a<sup>2</sup> - b<sup>2</sup>', '2Δ')} এবং cot C - cot B = ${frac('b<sup>2</sup> - c<sup>2</sup>', '2Δ')}, তাই cot A, cot B, cot C সমান্তর প্রগমনভুক্ত।`
+        },
+        {
+          id: 50,
+          question: `ΔABC-এ অন্তর্বৃত্তের ব্যাসার্ধ r এবং পরিবৃত্তের ব্যাসার্ধ R হলে, r(cot ${frac('A', '2')} + cot ${frac('B', '2')} + cot ${frac('C', '2')}) এর মান নিচের কোনটি?`,
+          options: [`s`, `2s`, `R + r`, `4R`],
+          answer: 0,
+          explanation: `যেহেতু r = (s - a) tan ${frac('A', '2')}, তাই r cot ${frac('A', '2')} = s - a। একইভাবে r cot ${frac('B', '2')} = s - b এবং r cot ${frac('C', '2')} = s - c। যোগ করলে পাই (s - a) + (s - b) + (s - c) = 3s - 2s = s।`
+        }
+      ]
+};
+
+let nativeReviewFilter = "all";
+function setNativeReviewFilter(f){
+  nativeReviewFilter = f;
+  render();
+}
+
+function renderNativeAnswerScriptHtml(record, appId, backActionJs){
+  const bank = EMBEDDED_BANKS[appId] || EMBEDDED_BANKS["hsc-physics1-ch10-rpo"];
+  const qMap = new Map(bank.map(q => [q.id, q]));
+  const bnDigits = ['০','১','২','৩','৪','৫','৬','৭','৮','৯'];
+  const toBn = n => String(n).split('').map(d => bnDigits[Number(d)] || d).join('');
+  const optLabels = ['ক','খ','গ','ঘ'];
+
+  const allItems = (record.responses || []).map((resp, idx) => ({
+    ...resp, displayNum: idx + 1, qObj: qMap.get(resp.qid)
+  })).filter(it => it.qObj);
+
+  const filtered = allItems.filter(it => nativeReviewFilter === 'all' ? true : it.status === nativeReviewFilter);
+
+  const tabBtn = (key, label, count) => {
+    const active = nativeReviewFilter === key;
+    const style = active
+      ? 'background:rgba(249,115,22,.25);border:1.5px solid #f97316;color:#fdba74'
+      : 'background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.15);color:#cbd5e1';
+    return `<button type="button" class="btn btn-sm" style="${style}" onclick="setNativeReviewFilter('${key}')">${label} (${count})</button>`;
+  };
+
+  const cardsHtml = filtered.length === 0
+    ? '<div class="empty-state">এই ক্যাটাগরিতে কোনো প্রশ্ন নেই।</div>'
+    : filtered.map(item => {
+        const q = item.qObj;
+        let badge = '<span class="badge" style="background:rgba(245,158,11,.2);color:#fcd34d">উত্তর করেনি</span>';
+        let borderCol = 'rgba(245,158,11,.3)';
+        if(item.status === 'correct'){
+          badge = '<span class="badge" style="background:rgba(16,185,129,.2);color:#6ee7b7">সঠিক (+1.00)</span>';
+          borderCol = 'rgba(16,185,129,.4)';
+        } else if(item.status === 'wrong'){
+          badge = '<span class="badge" style="background:rgba(239,68,68,.2);color:#fca5a5">ভুল (-0.25)</span>';
+          borderCol = 'rgba(239,68,68,.4)';
+        }
+
+        const optsHtml = q.options.map((optText, optIdx) => {
+          const isRight = optIdx === q.answer;
+          const isWrong = item.status === 'wrong' && optIdx === item.selected;
+          let st = '';
+          let tag = '';
+          if(isRight){
+            st = 'background:rgba(16,185,129,.16);border-color:rgba(16,185,129,.6);color:#ecfdf5';
+            tag = ' <span style="color:#34d399;font-size:11px;font-weight:800">✓ সঠিক</span>';
+          } else if(isWrong){
+            st = 'background:rgba(239,68,68,.16);border-color:rgba(239,68,68,.6);color:#fef2f2';
+            tag = ' <span style="color:#f87171;font-size:11px;font-weight:800">✕ আপনার উত্তর</span>';
+          }
+          return `<div class="rev-opt" style="${st}"><span style="font-weight:800;min-width:22px">${optLabels[optIdx]}</span><span style="flex:1">${optText}${tag}</span></div>`;
+        }).join('');
+
+        return `<div class="rev-card" style="border-color:${borderCol}">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
+            <span class="badge badge-exam">${toBn(item.displayNum)}</span>${badge}
+          </div>
+          <div style="font-size:16px;font-weight:700;color:#fff;line-height:1.6;margin-bottom:10px">${q.question}</div>
+          <div>${optsHtml}</div>
+          <div style="margin-top:12px;padding:12px;border-radius:12px;background:rgba(249,115,22,.08);border:1px solid rgba(249,115,22,.25);font-size:13px;color:#e2e8f0;line-height:1.6">
+            <strong style="color:#fb923c">ব্যাখ্যা:</strong> ${q.explanation}
+          </div>
+        </div>`;
+      }).join('');
+
+  return `<div class="exam-window" style="max-width:860px;margin:0 auto">
+    <div class="topbar">
+      <div>
+        <div class="glow-item-title">📋 উত্তরপত্র — ${String(record.studentName||'').replace(/</g,'&lt;')}</div>
+        <div style="font-size:12px;color:#ffd166;margin-top:2px">মোট প্রাপ্ত নম্বর: ${Number(record.score||0).toFixed(2)} / 50</div>
+      </div>
+      <button type="button" class="btn btn-glass btn-sm" onclick="${backActionJs}">← ফিরে যান</button>
+    </div>
+    <div class="rev-tabs">
+      ${tabBtn('all', 'সব', allItems.length)}
+      ${tabBtn('correct', 'সঠিক', record.correctCount||0)}
+      ${tabBtn('wrong', 'ভুল', record.wrongCount||0)}
+      ${tabBtn('unanswered', 'উত্তর করেনি', record.skippedCount||0)}
+    </div>
+    <div>${cardsHtml}</div>
+  </div>`;
+}
+
 async function verifyEndedEmailInPortal(){
   if(!activeExam) return;
   const inp = document.getElementById("portalEndedEmailInput");
@@ -430,11 +1593,15 @@ async function verifyEndedEmailInPortal(){
 
     const [m1, m2] = await Promise.all([queryByEmail(primaryAppId), queryByEmail(secondaryAppId)]);
     const match = m1 || m2;
+    const matchedAppId = m1 ? primaryAppId : secondaryAppId;
     if(match){
       const base = normalizeUrl(activeExam.url);
       const sep = base.includes("?") ? "&" : "?";
-      activeExam._verifiedScriptUrl = `${base}${sep}script=${encodeURIComponent(match.deviceKey || "")}&email=${encodeURIComponent(match.studentEmail || email)}`;
+      activeExam._verifiedScriptUrl = `${base}${sep}mode=result&view=review&script=${encodeURIComponent(match.deviceKey || "")}&email=${encodeURIComponent(match.studentEmail || email)}`;
       activeExam._verifiedRecord = match;
+      activeExam._verifiedAppId = matchedAppId;
+      activeExam._openScriptIframe = false;
+      nativeReviewFilter = "all";
       render();
     } else {
       if(msg){ msg.textContent = "দু:খিত, এই ইমেইল আইডি দিয়ে নির্ধারিত সময়ের মধ্যে কোন পরীক্ষা দেওয়া হয় নি।"; msg.style.display = "block"; }
@@ -443,6 +1610,7 @@ async function verifyEndedEmailInPortal(){
     if(btn){ btn.disabled = false; btn.textContent = "📋 উত্তরপত্র দেখুন"; }
   }
 }
+
 
 function openResultsModal(examItemId){
   const modal = document.getElementById("resultsModal");
@@ -538,6 +1706,18 @@ function renderResultsTable(){
 }
 
 function openStudentScriptFromPortal(devEnc, emailEnc){
+  const appIdNow = document.getElementById("resSubjectSelect").value;
+  const devD = decodeURIComponent(devEnc);
+  const emD = decodeURIComponent(emailEnc).toLowerCase();
+  const recHit = fetchedResults.find(s => (devD && s.deviceKey === devD) || (emD && String(s.studentEmail||"").toLowerCase() === emD));
+  if(recHit && EMBEDDED_BANKS[appIdNow]){
+    closeResultsModal();
+    nativeReviewFilter = "all";
+    activeExam = { id: "native_admin_script", type: "exam", title: "শিক্ষার্থীর উত্তরপত্র", _verifiedRecord: recHit, _verifiedAppId: appIdNow, _openScriptIframe: true, ov: "open" };
+    examOpen = true;
+    render();
+    return;
+  }
   const appId = document.getElementById("resSubjectSelect").value;
   let baseUrl = (document.getElementById("resExamUrlInput").value || "").trim();
   if(!baseUrl){
@@ -567,7 +1747,7 @@ function openStudentScriptFromPortal(devEnc, emailEnc){
   }
   baseUrl = normalizeUrl(baseUrl);
   const sep = baseUrl.includes("?") ? "&" : "?";
-  const targetUrl = `${baseUrl}${sep}script=${devEnc}&email=${emailEnc}`;
+  const targetUrl = `${baseUrl}${sep}mode=result&view=review&script=${devEnc}&email=${emailEnc}`;
   closeResultsModal();
   activeExam = { id: "preview_script", type: "exam", title: "শিক্ষার্থীর উত্তরপত্র", url: targetUrl, ov: "open" };
   examOpen = true;
@@ -621,4 +1801,10 @@ function exportResultsCsv(){
   a.download = document.getElementById("resSubjectSelect").value + "_Results.csv";
   a.click();
 }
+window.addEventListener("message",e=>{
+  const d=e.data; if(!d||d.type!=="omi-review-back")return;
+  const f=document.getElementById("examFrame"); if(!f||e.source!==f.contentWindow)return;
+  if(activeExam&&activeExam._verifiedRecord){activeExam._openScriptIframe=false;render()}
+  else closeExamWindow();
+});
 </script></body></html>
