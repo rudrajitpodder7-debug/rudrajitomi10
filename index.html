@@ -116,25 +116,30 @@ body{background-color:var(--bg-dark);background-image:radial-gradient(circle at 
 <div class="modal-backdrop" id="resultsModal"><div class="modal res-modal">
   <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:10px">
     <h3 class="rainbow-text" style="margin:0">📊 স্টুডেন্ট রেজাল্ট ও উত্তরপত্র</h3>
-    <button class="btn btn-glass btn-sm" onclick="closeResultsModal()">✕ বন্ধ করুন</button>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+      <button class="btn btn-orange btn-sm" onclick="loadCloudResults(true)">🔄 রিফ্রেশ</button>
+      <button class="btn btn-emerald btn-sm" onclick="exportResultsCsv()">📥 CSV</button>
+      <button class="btn btn-glass btn-sm" onclick="closeResultsModal()">✕ বন্ধ করুন</button>
+    </div>
   </div>
-  <div class="form-row" style="align-items:center">
-    <select id="resSubjectSelect" class="input" onchange="loadCloudResults()">
-      <option value="hsc-physics1-ch10-rpo">পদার্থবিজ্ঞান ১ম পত্র — অধ্যায় ১০ (আদর্শ গ্যাস)</option>
-      <option value="hsc-math1-ch7-rpo">উচ্চতর গণিত ১ম পত্র — অধ্যায় ৭ (ত্রিকোণমিতি)</option>
-    </select>
-    <button class="btn btn-orange btn-sm" onclick="loadCloudResults()">🔄 রিফ্রেশ</button>
-    <button class="btn btn-emerald btn-sm" onclick="exportResultsCsv()">📥 CSV</button>
+  <input type="hidden" id="resSubjectSelect" value="">
+  <div id="resFolderNav" style="margin-bottom:10px;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12)">
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:8px">
+      <div id="resBreadcrumb" class="breadcrumb" style="font-size:12.5px"></div>
+      <button type="button" id="resBackBtn" class="btn btn-glass btn-sm" style="display:none" onclick="resGoBack()">← পেছনে যান</button>
+    </div>
+    <div id="resFolderList" style="display:flex;flex-wrap:wrap;gap:8px"></div>
   </div>
+  <div id="resSelectedExamBar" style="display:none;margin-bottom:8px;padding:8px 12px;border-radius:10px;background:rgba(249,115,22,.12);border:1px solid rgba(249,115,22,.35);font-size:12.5px;color:#fdba74;font-weight:700"></div>
   <div class="form-row" style="margin-bottom:8px">
     <input type="text" id="resExamUrlInput" class="input" placeholder="উত্তরপত্র দেখার এক্সাম লিংক (ঐচ্ছিক, থাকলে 'উত্তরপত্র' বাটনে সরাসরি খুলবে)">
     <input type="text" id="resSearchInput" class="input" placeholder="নাম বা ইমেইল দিয়ে খুঁজুন..." oninput="renderResultsTable()">
   </div>
-  <div id="resCloudStatus" style="font-size:12px;font-weight:700;color:#6ee7b7;margin-bottom:6px">লোড হচ্ছে...</div>
+  <div id="resCloudStatus" style="font-size:12px;font-weight:700;color:#6ee7b7;margin-bottom:6px">ওপরের ফোল্ডার থেকে এক্সাম নির্বাচন করুন</div>
   <div class="res-table-wrap">
     <table class="res-table">
       <thead><tr><th>#</th><th>নাম ও ইমেইল</th><th>নম্বর</th><th>সঠিক / ভুল / ফাঁকা</th><th>সময়</th><th style="text-align:right">অ্যাকশন</th></tr></thead>
-      <tbody id="resTableBody"><tr><td colspan="6" style="text-align:center;padding:24px;color:#94a3b8">লোড হচ্ছে...</td></tr></tbody>
+      <tbody id="resTableBody"><tr><td colspan="6" style="text-align:center;padding:24px;color:#94a3b8">ওপরের ফোল্ডার ও সাব-ফোল্ডার থেকে একটি এক্সাম নির্বাচন করুন।</td></tr></tbody>
     </table>
   </div>
 </div></div>
@@ -317,7 +322,7 @@ function render(){renderAuth();const app=document.getElementById("app"),single=!
 setTimeout(addEndNote,0);if(activeExam&&!isAdmin&&examGate(activeExam)){app.innerHTML=lockedHtml(activeExam);return}
 if(activeExam){const s=schedOf(activeExam),now=Date.now(),ended=isExamEndedForStudent(activeExam);if(!isAdmin&&ended&&!activeExam._verifiedScriptUrl){app.innerHTML=`<div class="exam-interface"><h2 class="rainbow-text">⏳ ${activeExam.title}</h2><p style="margin-bottom:16px">আগে পরীক্ষা দিয়ে থাকলে আপনার ইমেইল আইডি দিয়ে উত্তরপত্র দেখুন</p><div class="form-row"><input type="email" id="portalEndedEmailInput" class="input" placeholder="আপনার ইমেইল আইডি লিখুন..." onkeydown="if(event.key==='Enter')verifyEndedEmailInPortal()"></div><div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><button type="button" id="btnPortalVerifyEmail" class="btn btn-rainbow" onclick="verifyEndedEmailInPortal()">📋 উত্তরপত্র দেখুন</button>${single?'':`<button type="button" class="btn btn-glass" onclick="closeExamWindow()">← ফিরে যান</button>`}</div><p id="portalEndedEmailMsg" style="display:none;color:#fca5a5;font-weight:800;margin-top:16px;margin-bottom:0"></p></div>`;return}
 if(activeExam._verifiedRecord&&activeExam._openScriptIframe){app.innerHTML=renderNativeAnswerScriptHtml(activeExam._verifiedRecord,activeExam._verifiedAppId||'hsc-physics1-ch10-rpo',"activeExam._openScriptIframe=false;render()");return}
-if(!isAdmin&&activeExam._verifiedRecord&&!activeExam._openScriptIframe){const r=activeExam._verifiedRecord;app.innerHTML=`<div class="exam-interface" style="max-width:620px;text-align:left"><div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;border-bottom:1px solid rgba(255,255,255,.12);padding-bottom:16px;margin-bottom:18px"><div><span style="font-size:12px;font-weight:800;color:#6ee7b7">ক্লাউডে সংরক্ষিত</span><h2 class="rainbow-text" style="margin:4px 0 2px;font-size:24px">${String(r.studentName||'').replace(/</g,'&lt;')}</h2><div style="font-size:12px;color:#7dd3fc">${String(r.studentEmail||'').replace(/</g,'&lt;')} • ${r.submittedAt||''}</div></div><div style="display:flex;gap:10px"><div style="padding:10px 16px;border-radius:14px;background:rgba(0,0,0,.55);border:1px solid rgba(255,174,0,.5);text-align:center"><span style="font-size:11px;color:#cbd5e1;display:block">মোট প্রাপ্ত নম্বর</span><strong style="font-size:24px;color:#ffae00">${Number(r.score||0).toFixed(2)}</strong></div><div style="padding:10px 14px;border-radius:14px;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.15);text-align:center"><span style="font-size:11px;color:#cbd5e1;display:block">শতকরা</span><strong style="font-size:20px;color:#fff">${Number(r.percentage||0).toFixed(1)}%</strong></div></div></div><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:22px;text-align:center"><div style="padding:12px 6px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1)"><span style="font-size:11px;color:#94a3b8;display:block">মোট প্রশ্ন</span><strong style="font-size:18px;color:#fff">50</strong></div><div style="padding:12px 6px;border-radius:14px;background:rgba(16,185,129,.12);border:1px solid rgba(16,185,129,.35)"><span style="font-size:11px;color:#6ee7b7;display:block">সঠিক (+1.00)</span><strong style="font-size:18px;color:#6ee7b7">${r.correctCount||0}</strong></div><div style="padding:12px 6px;border-radius:14px;background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.35)"><span style="font-size:11px;color:#fca5a5;display:block">ভুল (-0.25)</span><strong style="font-size:18px;color:#fca5a5">${r.wrongCount||0}</strong></div><div style="padding:12px 6px;border-radius:14px;background:rgba(148,163,184,.12);border:1px solid rgba(148,163,184,.3)"><span style="font-size:11px;color:#cbd5e1;display:block">উত্তর করেনি</span><strong style="font-size:18px;color:#e2e8f0">${r.skippedCount||0}</strong></div></div><div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><button type="button" class="btn btn-orange" onclick="activeExam._openScriptIframe=true;render()">📋 উত্তরপত্র দেখুন</button>${single?'':`<button type="button" class="btn btn-glass" onclick="closeExamWindow()">← ফিরে যান</button>`}</div></div>`;return}if(!isAdmin&&!ended){markExamAttempted(activeExam.id)}const frameUrl=activeExam._verifiedScriptUrl||getExamDisplayUrl(activeExam);let noteText="📝 এখানেই পরীক্ষা দিন";if(isAdmin)noteText="👁️ অ্যাডমিন প্রিভিউ (এক্সাম উইন্ডো)";else if(activeExam._verifiedScriptUrl)noteText="📋 আপনার উত্তরপত্র";else if(s.ov==='open')noteText="🔓 পরীক্ষা উন্মুক্ত আছে — এখানেই অংশগ্রহণ করুন";else if(s.end)noteText=`⏳ পরীক্ষাটি ${fmtD(s.end)} তারিখে ${fmtT(s.end)} সময়ে শেষ হবে`;const remText=(!isAdmin&&!activeExam._verifiedScriptUrl&&s.end&&s.ov!=='open'&&s.end>now)?("বাকি: "+fmtRem(s.end-now)):"";app.innerHTML=`<div id="examWindowWrap" class="exam-window"><div class="topbar"><div class="glow-item-title">📝 ${activeExam.title}</div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-glass btn-sm" onclick="reloadExamFrame()">🔄 রিলোড</button><button class="btn btn-cyber btn-sm" onclick="toggleExamFullscreen()">⛶ ফুলস্ক্রিন</button>${activeExam._openScriptIframe ? `<button class="btn btn-glass btn-sm" onclick="activeExam._openScriptIframe=false;render()">← ফিরে যান</button>` : (single?'':`<button class="btn btn-glass btn-sm" onclick="closeExamWindow()">← ফিরে যান</button>`)}</div></div><div class="exam-status-bar"><span id="examStatusNote" ${ended?'data-ended="1"':''}>${noteText}</span><span id="examCountdown" class="exam-countdown">${remText}</span></div>${activeExam._verifiedRecord ? `<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:12px 16px;border-radius:12px;background:rgba(16,185,129,.12);border:1px solid rgba(16,185,129,.4);font-size:13px"><div><strong style="color:#fff;font-size:15px">${activeExam._verifiedRecord.studentName || ''}</strong> <span style="color:#7dd3fc">(${activeExam._verifiedRecord.studentEmail || ''})</span><div style="margin-top:4px;color:#e2e8f0">প্রাপ্ত নম্বর: <strong style="color:#ffae00;font-size:15px">${Number(activeExam._verifiedRecord.score || 0).toFixed(2)} / 50</strong> | সঠিক: <span style="color:#6ee7b7">${activeExam._verifiedRecord.correctCount || 0}</span> | ভুল: <span style="color:#fca5a5">${activeExam._verifiedRecord.wrongCount || 0}</span> | ফাঁকা: ${activeExam._verifiedRecord.skippedCount || 0}</div></div></div>` : ''}<iframe id="examFrame" class="pdf-frame" style="height:78vh" allow="fullscreen; clipboard-write; camera; microphone" referrerpolicy="no-referrer-when-downgrade"></iframe></div>`;document.getElementById("examFrame").src=frameUrl;return}
+if(!isAdmin&&activeExam._verifiedRecord&&!activeExam._openScriptIframe){const r=activeExam._verifiedRecord;const totalQ=(Array.isArray(r.responses)&&r.responses.length)||(activeExam._verifiedAppId==='ssc-physics-100-rpo'?100:50);const wrongLabel=activeExam._verifiedAppId==='ssc-physics-100-rpo'?'ভুল':'ভুল (-0.25)';app.innerHTML=`<div class="exam-interface" style="max-width:620px;text-align:left"><div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;border-bottom:1px solid rgba(255,255,255,.12);padding-bottom:16px;margin-bottom:18px"><div><span style="font-size:12px;font-weight:800;color:#6ee7b7">ক্লাউডে সংরক্ষিত</span><h2 class="rainbow-text" style="margin:4px 0 2px;font-size:24px">${String(r.studentName||'').replace(/</g,'&lt;')}</h2><div style="font-size:12px;color:#7dd3fc">${String(r.studentEmail||'').replace(/</g,'&lt;')} • ${r.submittedAt||''}</div></div><div style="display:flex;gap:10px"><div style="padding:10px 16px;border-radius:14px;background:rgba(0,0,0,.55);border:1px solid rgba(255,174,0,.5);text-align:center"><span style="font-size:11px;color:#cbd5e1;display:block">মোট প্রাপ্ত নম্বর</span><strong style="font-size:24px;color:#ffae00">${Number(r.score||0).toFixed(2)}</strong></div><div style="padding:10px 14px;border-radius:14px;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.15);text-align:center"><span style="font-size:11px;color:#cbd5e1;display:block">শতকরা</span><strong style="font-size:20px;color:#fff">${Number(r.percentage||0).toFixed(1)}%</strong></div></div></div><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:22px;text-align:center"><div style="padding:12px 6px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1)"><span style="font-size:11px;color:#94a3b8;display:block">মোট প্রশ্ন</span><strong style="font-size:18px;color:#fff">${totalQ}</strong></div><div style="padding:12px 6px;border-radius:14px;background:rgba(16,185,129,.12);border:1px solid rgba(16,185,129,.35)"><span style="font-size:11px;color:#6ee7b7;display:block">সঠিক (+1.00)</span><strong style="font-size:18px;color:#6ee7b7">${r.correctCount||0}</strong></div><div style="padding:12px 6px;border-radius:14px;background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.35)"><span style="font-size:11px;color:#fca5a5;display:block">${wrongLabel}</span><strong style="font-size:18px;color:#fca5a5">${r.wrongCount||0}</strong></div><div style="padding:12px 6px;border-radius:14px;background:rgba(148,163,184,.12);border:1px solid rgba(148,163,184,.3)"><span style="font-size:11px;color:#cbd5e1;display:block">উত্তর করেনি</span><strong style="font-size:18px;color:#e2e8f0">${r.skippedCount||0}</strong></div></div><div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><button type="button" class="btn btn-orange" onclick="activeExam._openScriptIframe=true;render()">📋 উত্তরপত্র দেখুন</button>${single?'':`<button type="button" class="btn btn-glass" onclick="closeExamWindow()">← ফিরে যান</button>`}</div></div>`;return}if(!isAdmin&&!ended){markExamAttempted(activeExam.id)}const frameUrl=activeExam._verifiedScriptUrl||getExamDisplayUrl(activeExam);let noteText="📝 এখানেই পরীক্ষা দিন";if(isAdmin)noteText="👁️ অ্যাডমিন প্রিভিউ (এক্সাম উইন্ডো)";else if(activeExam._verifiedScriptUrl)noteText="📋 আপনার উত্তরপত্র";else if(s.ov==='open')noteText="🔓 পরীক্ষা উন্মুক্ত আছে — এখানেই অংশগ্রহণ করুন";else if(s.end)noteText=`⏳ পরীক্ষাটি ${fmtD(s.end)} তারিখে ${fmtT(s.end)} সময়ে শেষ হবে`;const remText=(!isAdmin&&!activeExam._verifiedScriptUrl&&s.end&&s.ov!=='open'&&s.end>now)?("বাকি: "+fmtRem(s.end-now)):"";app.innerHTML=`<div id="examWindowWrap" class="exam-window"><div class="topbar"><div class="glow-item-title">📝 ${activeExam.title}</div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-glass btn-sm" onclick="reloadExamFrame()">🔄 রিলোড</button><button class="btn btn-cyber btn-sm" onclick="toggleExamFullscreen()">⛶ ফুলস্ক্রিন</button>${activeExam._openScriptIframe ? `<button class="btn btn-glass btn-sm" onclick="activeExam._openScriptIframe=false;render()">← ফিরে যান</button>` : (single?'':`<button class="btn btn-glass btn-sm" onclick="closeExamWindow()">← ফিরে যান</button>`)}</div></div><div class="exam-status-bar"><span id="examStatusNote" ${ended?'data-ended="1"':''}>${noteText}</span><span id="examCountdown" class="exam-countdown">${remText}</span></div>${activeExam._verifiedRecord ? `<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:12px 16px;border-radius:12px;background:rgba(16,185,129,.12);border:1px solid rgba(16,185,129,.4);font-size:13px"><div><strong style="color:#fff;font-size:15px">${activeExam._verifiedRecord.studentName || ''}</strong> <span style="color:#7dd3fc">(${activeExam._verifiedRecord.studentEmail || ''})</span><div style="margin-top:4px;color:#e2e8f0">প্রাপ্ত নম্বর: <strong style="color:#ffae00;font-size:15px">${Number(activeExam._verifiedRecord.score || 0).toFixed(2)} / ${(Array.isArray(activeExam._verifiedRecord.responses)&&activeExam._verifiedRecord.responses.length)||(activeExam._verifiedAppId==='ssc-physics-100-rpo'?100:50)}</strong> | সঠিক: <span style="color:#6ee7b7">${activeExam._verifiedRecord.correctCount || 0}</span> | ভুল: <span style="color:#fca5a5">${activeExam._verifiedRecord.wrongCount || 0}</span> | ফাঁকা: ${activeExam._verifiedRecord.skippedCount || 0}</div></div></div>` : ''}<iframe id="examFrame" class="pdf-frame" style="height:78vh" allow="fullscreen; clipboard-write; camera; microphone" referrerpolicy="no-referrer-when-downgrade"></iframe></div>`;document.getElementById("examFrame").src=frameUrl;return}
 if(activePdf){app.innerHTML=`<div class="topbar"><div class="glow-item-title">📄 ${activePdf.title}</div>${single?'':`<button class="btn btn-glass btn-sm" onclick="activePdf=null;render();">← ফিরে যান</button>`}</div><iframe class="pdf-frame" src="${activePdf.url}"></iframe>`;return}
 if(single){app.innerHTML=`<div class="empty-state rainbow-subtext">নির্ধারিত কনটেন্টটি লোড হচ্ছে অথবা অ্যাডমিন কর্তৃক সরানো হয়েছে।</div>`;return}
 if(path.length===0){let top="";
@@ -373,24 +378,63 @@ function fsVal(v){
   return null;
 }
 
-function findMatchingExamUrlForSubject(appId){
-  const isMath = appId.includes("math");
+function collectAllPortalExams(){
   const allExams = [];
-  const wk = (n, trail) => {
-    const nextTrail = trail ? trail + " " + (n.name || "") : (n.name || "");
+  const wk = (n, trailParts, segId, segName, nodePath) => {
+    const curPath = [...nodePath, n.id];
+    const nextParts = n.id === segId ? [] : [...trailParts, (n.name || "").trim()].filter(Boolean);
     (n.items || []).forEach(i => {
-      if (i.type === "exam" && i.url) {
-        allExams.push({ item: i, fullText: (nextTrail + " " + (i.title || "") + " " + (i.url || "")).toLowerCase() });
+      if (i.type === "exam") {
+        const subTrail = nextParts.join(" › ");
+        const titleText = ([segName, subTrail, i.title || ""].join(" ")).toLowerCase();
+        const fullText = ([segName, subTrail, i.title || "", i.url || ""].join(" ")).toLowerCase();
+        allExams.push({ item: i, segId, segName, subTrail, lastFolder: nextParts[nextParts.length - 1] || "", nodePath: curPath, titleText, fullText });
       }
     });
-    (n.subsegments || []).forEach(sub => wk(sub, nextTrail));
+    (n.subsegments || []).forEach(sub => wk(sub, nextParts, segId, segName, curPath));
   };
-  data.segments.forEach(s => wk(s, ""));
-  const rx = isMath
-    ? /(math|গণিত|ত্রিকোণমিতি|ch\s*7|অধ্যায়\s*৭|অধ্যায়\s*৭)/i
-    : /(phys|পদার্থ|গ্যাস|ch\s*10|অধ্যায়\s*১০|অধ্যায়\s*১০)/i;
-  const found = allExams.find(x => rx.test(x.fullText));
-  return found ? found.item.url : "";
+  data.segments.forEach(s => wk(s, [], s.id, s.name || "", []));
+  return allExams;
+}
+
+function detectAppIdFromText(text, segId, titleOnlyText){
+  const primary = String(titleOnlyText || text || "").toLowerCase();
+  if(/(math|গণিত|ত্রিকোণমিতি)/i.test(primary)) return "hsc-math1-ch7-rpo";
+  if(/(আদর্শ গ্যাস|গ্যাসের গতিতত্ত্ব|ch\s*10|অধ্যায়\s*১০|অধ্যায়\s*১০)/i.test(primary)) return "hsc-physics1-ch10-rpo";
+  if(segId === "seg_ssc" || (/ssc|এসএসসি/i.test(primary) && !/hsc|এইচএসসি/i.test(primary))) return "ssc-physics-100-rpo";
+  if(/(phys|পদার্থ)/i.test(primary)) return "hsc-physics1-ch10-rpo";
+  if(/(ch\s*7|অধ্যায়\s*৭|অধ্যায়\s*৭)/i.test(primary)) return "hsc-math1-ch7-rpo";
+  const t = String(text || "").toLowerCase();
+  if(t.includes("m1ch7mcq50hsc")) return "hsc-math1-ch7-rpo";
+  if(t.includes("p1ch10mcq50hsc")) return "hsc-physics1-ch10-rpo";
+  return "";
+}
+
+function formatExamOptionLabel(entry, includeSeg){
+  const title = (entry.item && entry.item.title ? entry.item.title : "").trim();
+  const folder = (entry.lastFolder || "").trim();
+  const isGeneric = /^mcq(\s*test)?$/i.test(title) || title.length < 4;
+  let label = title;
+  if(folder && isGeneric){
+    label = `${folder} — ${title}`;
+  } else if(folder && title && !title.toLowerCase().includes(folder.toLowerCase()) && /অধ্যায়|অধ্যায়|chapter|ch/i.test(folder)){
+    label = `${folder} — ${title}`;
+  }
+  if(includeSeg && entry.segName && !label.toLowerCase().includes(entry.segName.toLowerCase())){
+    label = `[${entry.segName}] ${label}`;
+  }
+  return label || "Exam";
+}
+
+function findMatchingExamForSubject(appId){
+  const allExams = collectAllPortalExams();
+  const found = allExams.find(x => detectAppIdFromText(x.fullText, x.segId, x.titleText) === appId);
+  return found ? found.item : null;
+}
+
+function findMatchingExamUrlForSubject(appId){
+  const it = findMatchingExamForSubject(appId);
+  return (it && it.url) ? it.url : "";
 }
 
 
@@ -414,15 +458,15 @@ const EMBEDDED_BANKS = {
         },
         {
           id: 2,
-          question: `গ্যাসের গতিতত্ত্ব অনুসারে নিচের কোন স্বীকার্যটি সঠিক নয়?`,
+          question: `ওহমের সূত্রের লেখচিত্র I বনাম V মূলবিন্দুগামী সরলরেখা হয়—এর ঢাল কী নির্দেশ করে?`,
           options: [
-            `অণুগুলোর গতিবেগ শূন্য হতে অসীম পর্যন্ত বিস্তৃত হতে পারে`,
-            `একটি ধাক্কা সংঘটিত হতে যে সময় লাগে তা মুক্ত পথ অতিক্রমের সময়ের তুলনায় অতি নগণ্য`,
-            `পাত্রের সর্বত্র আণবিক ঘনত্ব সমান থাকে`,
-            `দুটি ধাক্কার মধ্যবর্তী সময়ে অণুগুলো ত্বরণসহ চলে`
+            `রোধ`,
+            `পরিবাহিতা`,
+            `আপেক্ষিক রোধ`,
+            `তড়িৎ ক্ষমতা`
           ],
-          answer: 3,
-          explanation: `গ্যাসের গতিতত্ত্বের মৌলিক স্বীকার্য অনুযায়ী, দুটি সংঘর্ষের মধ্যবর্তী সময়ে অণুগুলোর ওপর কোনো বাহ্যিক বা আন্তঃআণবিক বল ক্রিয়া করে না বলে এরা সরলরেখায় সমবেগে (শূন্য ত্বরণে) চলে।`
+          answer: 1,
+          explanation: `I-V লেখচিত্রে ঢাল = ${frac('ΔI', 'ΔV')} = ${frac('1', 'R')} = পরিবাহিতা।`
         },
         {
           id: 3,
@@ -498,15 +542,15 @@ const EMBEDDED_BANKS = {
         },
         {
           id: 9,
-          question: `কোনো গ্রহের তাপমাত্রা 427°C এবং ঘনত্ব 5.5 × 10<sup>3</sup> kg m<sup>-3</sup>। গ্রহটি তার বায়ুমণ্ডলে অক্সিজেন গ্যাস ধরে রাখতে সক্ষম হলে এর ন্যূনতম ব্যাসার্ধ কত হবে? (G = 6.67 × 10<sup>-11</sup> Nm<sup>2</sup>kg<sup>-2</sup>, R = 8.31 Jmol<sup>-1</sup>K<sup>-1</sup>)`,
+          question: `সবল নিউক্লীয় বলের পাল্লা কত?`,
           options: [
-            `385 km`,
-            `422 km`,
-            `451 km`,
-            `510 km`
+            `10<sup>-18</sup> m`,
+            `10<sup>-15</sup> m`,
+            `10<sup>-12</sup> m`,
+            `10<sup>-10</sup> m`
           ],
-          answer: 2,
-          explanation: `T = 427 + 273 = 700 K, M = 0.032 kg mol<sup>-1</sup>। বায়ুমণ্ডল ধরে রাখার শর্ত v<sub>e</sub> = c<sub>rms</sub> ⇒ ${sqrt(frac('8', '3') + 'πGρR<sub>p</sub><sup>2</sup>')} = ${sqrt(frac('3RT', 'M'))} ⇒ R<sub>p</sub> = ${sqrt(frac('9RT', '8πGρM'))} = ${sqrt(frac('9 × 8.31 × 700', '8 × 3.1416 × 6.67 × 10<sup>-11</sup> × 5500 × 0.032'))} ≈ 451 km।`
+          answer: 1,
+          explanation: `সবল নিউক্লীয় বল একটি অত্যন্ত স্বল্প পাল্লার বল, যা কেবল নিউক্লিয়াসের ভেতরে প্রায় 10<sup>-15</sup> m (১ ফেমটোমিটার) দূরত্ব পর্যন্ত ক্রিয়া করে।`
         },
         {
           id: 10,
@@ -606,15 +650,15 @@ const EMBEDDED_BANKS = {
         },
         {
           id: 18,
-          question: `কোনো আবদ্ধ পাত্রে রক্ষিত গ্যাস অণুগুলোর বেগ যথাক্রমে 2, 4, 6 এবং 8 একক হলে তাদের মূল গড় বর্গবেগ (c<sub>rms</sub>) ও গড় বেগের (c̄) পার্থক্য কত?`,
+          question: `বৈদ্যুতিক ফিউজ তৈরিতে ব্যবহৃত সংকর ধাতুর (সিসা ও টিন) কোন দুটি বৈশিষ্ট্য থাকা আবশ্যক?`,
           options: [
-            `0.48 একক`,
-            `0.14 একক`,
-            `0.65 একক`,
-            `1.12 একক`
+            `উচ্চ রোধ ও নিম্ন গলনাঙ্ক`,
+            `নিম্ন রোধ ও উচ্চ গলনাঙ্ক`,
+            `উচ্চ রোধ ও উচ্চ গলনাঙ্ক`,
+            `নিম্ন রোধ ও নিম্ন গলনাঙ্ক`
           ],
           answer: 0,
-          explanation: `গড় বেগ c̄ = ${frac('2 + 4 + 6 + 8', '4')} = 5.00 একক এবং মূল গড় বর্গবেগ c<sub>rms</sub> = ${sqrt(frac('2<sup>2</sup> + 4<sup>2</sup> + 6<sup>2</sup> + 8<sup>2</sup>', '4'))} = ${sqrt(frac('120', '4'))} = ${sqrt('30')} ≈ 5.48 একক। সুতরাং পার্থক্য = 5.48 - 5.00 = 0.48 একক।`
+          explanation: `অতিরিক্ত প্রবাহে দ্রুত গরম হওয়ার জন্য উচ্চ রোধ এবং সহজে গলে বর্তনী বিচ্ছিন্ন করার জন্য নিম্ন গলনাঙ্ক প্রয়োজন।`
         },
         {
           id: 19,
@@ -630,15 +674,15 @@ const EMBEDDED_BANKS = {
         },
         {
           id: 20,
-          question: `স্থির তাপমাত্রায় নির্দিষ্ট ভরের আদর্শ গ্যাসের ln P বনাম ln V লেখচিত্রটি ধনাত্মক ln V-অক্ষের সাথে কত কোণ উৎপন্ন করে?`,
+          question: `গ্যালিলিওর পড়ন্ত বস্তুর সূত্রগুলো প্রযোজ্য হওয়ার আবশ্যিক শর্ত কোনটি?`,
           options: [
-            `45°`,
-            `90°`,
-            `135°`,
-            `150°`
+            `বস্তুটিকে অবশ্যই উচ্চ ঘনত্বের ও গোলাকার হতে হবে`,
+            `বস্তুটিকে স্থির অবস্থান থেকে ও বিনা বাধায় পড়তে হবে`,
+            `বস্তুটির প্রাথমিক বেগ অশূন্য ও ত্বরণ পরিবর্তনশীল হতে হবে`,
+            `অভিকর্ষজ ত্বরণের মান উচ্চতার সাথে দ্রুত বাড়তে হবে`
           ],
-          answer: 2,
-          explanation: `বয়েলের সূত্রানুসারে PV = K ⇒ ln P = -1 · ln V + ln K। এখানে রেখাটির ঢাল m = tan θ = -1। সুতরাং ধনাত্মক ln V-অক্ষের সাথে উৎপন্ন কোণ θ = 135°।`
+          answer: 1,
+          explanation: `বাতাসের বাধা থাকলে ভারী ও হালকা বস্তুর ত্বরণ ভিন্ন হয়; তাই স্থির অবস্থান থেকে শূন্য মাধ্যমে বিনা বাধায় পড়া আবশ্যিক।`
         },
         {
           id: 21,
@@ -654,27 +698,27 @@ const EMBEDDED_BANKS = {
         },
         {
           id: 22,
-          question: `স্থির চাপে 0°C তাপমাত্রার কোনো গ্যাসকে উত্তপ্ত করে এর আয়তন দ্বিগুণ করা হলে তাপমাত্রা 273°C হয়। গ্যাসটির আয়তন প্রসারণ গুণাঙ্ক (γ<sub>p</sub>) কত?`,
+          question: `শক ওয়েভ (Shock wave) কখন সৃষ্টি হয়?`,
           options: [
-            `${frac('1', '273')} °C<sup>-1</sup>`,
-            `${frac('2', '273')} °C<sup>-1</sup>`,
-            `${frac('1', '546')} °C<sup>-1</sup>`,
-            `273 °C<sup>-1</sup>`
+            `সমুদ্রপৃষ্ঠে মৃদু বায়ুপ্রবাহের সময়`,
+            `বজ্রপাতের সময়`,
+            `আলোর পূর্ণ অভ্যন্তরীণ প্রতিফলনের সময়`,
+            `স্থির তড়িৎ আবেশের সময়`
           ],
-          answer: 0,
-          explanation: `স্থির চাপে গ্যাসের আয়তন প্রসারণ গুণাঙ্ক γ<sub>p</sub> = ${frac('V - V<sub>0</sub>', 'V<sub>0</sub>Δθ')} = ${frac('2V<sub>0</sub> - V<sub>0</sub>', 'V<sub>0</sub> × (273 - 0)')} = ${frac('1', '273')} °C<sup>-1</sup>।`
+          answer: 1,
+          explanation: `বজ্রপাতের সময় বাতাস অত্যন্ত দ্রুত ও প্রবলভাবে উত্তপ্ত হয়ে প্রসারিত হয়, যার ফলে শক্তিশালী শক ওয়েভ (বজ্রনাদ) সৃষ্টি হয়।`
         },
         {
           id: 23,
-          question: `1 mol আদর্শ গ্যাসের ln P বনাম ln V লেখচিত্রে (P পাসকালে, V m<sup>3</sup>-এ) ln P-অক্ষের ছেদক 7.82 পাওয়া গেল। গ্যাসের তাপমাত্রা কত? (R = 8.314 J mol<sup>-1</sup>K<sup>-1</sup>, e<sup>7.82</sup> ≈ 2494)`,
+          question: `আর্থিং (Earthing) করা হয় কেন?`,
           options: [
-            `250 K`,
-            `350 K`,
-            `400 K`,
-            `300 K`
+            `বর্তনীতে তড়িৎ প্রবাহের মান বহুগুণ বৃদ্ধি করতে`,
+            `স্থির তড়িৎ নিরপেক্ষ করতে`,
+            `উৎসের অভ্যন্তরীণ বিভব পার্থক্য ধ্রুব রাখতে`,
+            `পরিবাহীর আপেক্ষিক রোধ কমিয়ে শূন্য করতে`
           ],
-          answer: 3,
-          explanation: `ln P = -ln V + ln(RT) সমীকরণে ছেদক ln(RT) = 7.82 ⇒ RT = e<sup>7.82</sup> ≈ 2494 ⇒ T = ${frac('2494', '8.314')} ≈ 300 K।`
+          answer: 1,
+          explanation: `অতিরিক্ত আধান বা স্থির তড়িৎকে নিরাপদে মাটিতে পাঠিয়ে দিয়ে যন্ত্রপাতি ও ব্যবহারকারীকে স্থির তড়িৎ থেকে নিরপেক্ষ ও সুরক্ষিত রাখতে আর্থিং করা হয়।`
         },
         {
           id: 24,
@@ -702,15 +746,15 @@ const EMBEDDED_BANKS = {
         },
         {
           id: 26,
-          question: `সম্পৃক্ত বাষ্পচাপ নির্ভর করে—`,
+          question: `বজ্রপাতের সময় বাতাস আয়নিত হয় কেন?`,
           options: [
-            `কেবল তাপমাত্রার উপর`,
-            `আয়তনের উপর`,
-            `বাষ্পের ভরের উপর`,
-            `পাত্রের আকারের উপর`
+            `বাতাসের আপেক্ষিক আর্দ্রতা হঠাৎ শূন্যে নেমে যায় বলে`,
+            `প্রবল বিভব পার্থক্য ও তড়িৎ ক্ষেত্রে বায়ুর অণু থেকে ইলেকট্রন বিচ্ছিন্ন হয় বলে`,
+            `মেঘের ঘর্ষণে বায়ুমণ্ডলের চাপ হঠাৎ দ্বিগুণ হয়ে যায় বলে`,
+            `পৃথিবীর চৌম্বক ক্ষেত্র সাময়িকভাবে বিপরীতমুখী হয়ে যায় বলে`
           ],
-          answer: 0,
-          explanation: `নির্দিষ্ট তরলের সম্পৃক্ত বাষ্পচাপ আয়তন, পাত্রের আকার বা বাষ্পের ভরের ওপর নির্ভর করে না; এটি কেবল তাপমাত্রার ওপর নির্ভর করে।`
+          answer: 1,
+          explanation: `বজ্রমেঘ ও ভূপৃষ্ঠ বা অন্য মেঘের মধ্যে সৃষ্ট অতি উচ্চ বিভব পার্থক্যের কারণে শক্তিশালী তড়িৎ ক্ষেত্র তৈরি হয়, যা বাতাসের অণুগুলো থেকে ইলেকট্রন ছিন্ন করে বাতাসকে আয়নিত ও তড়িৎ পরিবাহী করে তোলে।`
         },
         {
           id: 27,
@@ -762,15 +806,15 @@ const EMBEDDED_BANKS = {
         },
         {
           id: 31,
-          question: `স্থির চাপে নির্দিষ্ট ভরের একটি আদর্শ গ্যাসের ঘনত্ব (ρ) পরম তাপমাত্রার (T) ব্যস্তানুপাতিক (ρ ∝ ${frac('1', 'T')}) হয় কেন?`,
+          question: `সবল নিউক্লীয় বল মহাকর্ষ বল অপেক্ষা কত গুণ বেশি শক্তিশালী?`,
           options: [
-            `তাপমাত্রা বাড়লে গ্যাস অণুগুলোর ভর কমে যায়`,
-            `স্থির চাপে তাপমাত্রা বাড়লে গ্যাসের আয়তন সমানুপাতে বৃদ্ধি পায় (V ∝ T), ফলে একক আয়তনে ভর হ্রাস পায়`,
-            `তাপমাত্রা বাড়লে গ্যাস অণুগুলোর ব্যাস বৃদ্ধি পায়`,
-            `স্থির চাপে তাপমাত্রা বাড়লে গ্যাসের চাপ কমে যায়`
+            `10<sup>38</sup>`,
+            `10<sup>39</sup>`,
+            `10<sup>41</sup>`,
+            `10<sup>43</sup>`
           ],
-          answer: 1,
-          explanation: `আদর্শ গ্যাসের সমীকরণ থেকে পাই, PM = ρRT ⇒ ρ = ${frac('PM', 'RT')}। স্থির চাপে তাপমাত্রা বাড়লে চার্লসের সূত্রানুসারে গ্যাসের আয়তন সমানুপাতে বৃদ্ধি পায় (V ∝ T), ফলে নির্দিষ্ট ভরের গ্যাসের একক আয়তনে ভর অর্থাৎ ঘনত্ব (ρ = ${frac('m', 'V')}) ব্যস্তানুপাতে হ্রাস পায় (ρ ∝ ${frac('1', 'T')})।`
+          answer: 2,
+          explanation: `প্রকৃতির চারটি মৌলিক বলের মধ্যে সবল নিউক্লীয় বল সবচেয়ে শক্তিশালী এবং এটি মহাকর্ষ বলের তুলনায় প্রায় 10<sup>41</sup> গুণ বেশি শক্তিশালী।`
         },
         {
           id: 32,
@@ -822,15 +866,15 @@ const EMBEDDED_BANKS = {
         },
         {
           id: 36,
-          question: `নাইট্রোজেন (M = 28 g/mol) গ্যাসের জন্য c<sub>rms</sub><sup>2</sup> বনাম T লেখচিত্রের ঢাল প্রায় কত? (R = 8.314 J mol<sup>-1</sup>K<sup>-1</sup>)`,
+          question: `কোনো বস্তুর ওপর প্রযুক্ত বল ও সরণের মধ্যবর্তী কোণ কত হলে বল দ্বারা কৃতকাজ শূন্য হয়?`,
           options: [
-            `297 m<sup>2</sup>s<sup>-2</sup>K<sup>-1</sup>`,
-            `891 m<sup>2</sup>s<sup>-2</sup>K<sup>-1</sup>`,
-            `1782 m<sup>2</sup>s<sup>-2</sup>K<sup>-1</sup>`,
-            `445 m<sup>2</sup>s<sup>-2</sup>K<sup>-1</sup>`
+            `0°`,
+            `45°`,
+            `90°`,
+            `180°`
           ],
-          answer: 1,
-          explanation: `c<sub>rms</sub><sup>2</sup> = (${frac('3R', 'M')})T সমীকরণ অনুযায়ী ঢাল m = ${frac('3R', 'M')} = ${frac('3 × 8.314', '0.028')} ≈ 891 m<sup>2</sup>s<sup>-2</sup>K<sup>-1</sup>।`
+          answer: 2,
+          explanation: `কৃতকাজ W = Fs cos θ। বল ও সরণের মধ্যবর্তী কোণ θ = 90° হলে cos 90° = 0 হয়, ফলে কৃতকাজ W = 0 (শূন্য) হয়; যেমন সমবৃত্তীয় গতিতে কেন্দ্রমুখী বল দ্বারা কৃতকাজ শূন্য।`
         },
         {
           id: 37,
@@ -920,37 +964,37 @@ const EMBEDDED_BANKS = {
           id: 44,
           question: `স্থির চাপে 27°C তাপমাত্রার 3 লিটার গ্যাসকে 127°C-এ উত্তপ্ত করলে আয়তন কত হবে?`,
           options: [
-            `3.5 L`,
-            `4.5 L`,
-            `12.7 L`,
-            `4.0 L`
+            `42.43 s`,
+            `38.73 s`,
+            `45.82 s`,
+            `34.64 s`
           ],
           answer: 3,
           explanation: `T<sub>1</sub> = 300 K, T<sub>2</sub> = 400 K। চার্লসের সূত্রানুসারে V<sub>2</sub> = V<sub>1</sub> × ${frac('T<sub>2</sub>', 'T<sub>1</sub>')} = 3 × ${frac('400', '300')} = 4.0 L।`
         },
         {
           id: 45,
-          question: `স্থির আয়তনে 27°C তাপমাত্রায় কোনো গ্যাসের চাপ 2 atm। চাপ 3 atm করতে কত তাপমাত্রায় উত্তপ্ত করতে হবে?`,
+          question: `পদার্থের গলনাঙ্কের ওপর চাপের প্রভাব সম্পর্কে কোনটি সঠিক?`,
           options: [
-            `177°C`,
-            `127°C`,
-            `77°C`,
-            `450°C`
+            `গললে যেসব পদার্থের আয়তন বাড়ে, চাপ বাড়ালে তাদের গলনাঙ্ক বাড়ে`,
+            `গললে যেসব পদার্থের আয়তন কমে, চাপ বাড়ালে তাদের গলনাঙ্ক বাড়ে`,
+            `চাপ বৃদ্ধিতে সকল স্ফটিকাকার কঠিন পদার্থের গলনাঙ্ক অপরিবর্তিত থাকে`,
+            `চাপ বাড়ালে তরল ও কঠিন উভয় অবস্থার তাপমাত্রা সমান হারে কমে`
           ],
           answer: 0,
-          explanation: `T<sub>1</sub> = 300 K। T<sub>2</sub> = T<sub>1</sub> × ${frac('P<sub>2</sub>', 'P<sub>1</sub>')} = 300 × ${frac('3', '2')} = 450 K = 450 - 273 = 177°C।`
+          explanation: `চাপ বাড়ালে আয়তন বৃদ্ধি বাধাগ্রস্ত হয়; তাই মোমের গলনাঙ্ক বাড়ে কিন্তু বরফ গলে আয়তন কমে বলে চাপ বাড়ালে বরফের গলনাঙ্ক কমে যায় (পুনঃশিলীভবন)।`
         },
         {
           id: 46,
-          question: `300 K তাপমাত্রায় 1 mol হিলিয়াম গ্যাসের মোট স্থানান্তর গতিশক্তি কত? (R = 8.314 J mol<sup>-1</sup>K<sup>-1</sup>)`,
+          question: `সেলসিয়াস ও কেলভিন স্কেলে একই মান কখন পাওয়া যায়?`,
           options: [
-            `2494 J`,
-            `3741 J`,
-            `4988 J`,
-            `6235 J`
+            `-273.15° তাপমাত্রায়`,
+            `-40° তাপমাত্রায়`,
+            `273.15° তাপমাত্রায়`,
+            `কখনোই না`
           ],
-          answer: 1,
-          explanation: `E<sub>k</sub> = ${frac('3', '2')}nRT = ${frac('3', '2')} × 1 × 8.314 × 300 ≈ 3741 J।`
+          answer: 3,
+          explanation: `কেলভিন ও সেলসিয়াস স্কেলের সম্পর্ক T = θ + 273.15। যেহেতু যেকোনো তাপমাত্রায় কেলভিন মান সেলসিয়াসের চেয়ে 273.15 বেশি থাকে, তাই উভয় স্কেলে কখনোই একই পাঠ পাওয়া সম্ভব নয়।`
         },
         {
           id: 47,
@@ -966,39 +1010,39 @@ const EMBEDDED_BANKS = {
         },
         {
           id: 48,
-          question: `একই তাপমাত্রায় 2 L আয়তনের পাত্রে গ্যাসের চাপ 3 atm এবং 4 L আয়তনের অন্য পাত্রে একই গ্যাসের চাপ 6 atm। পাত্র দুটি সংযুক্ত করলে সাম্যাবস্থায় চাপ কত হবে?`,
+          question: `h ∝ t-এর গ্রাফ (লেখচিত্র) কেমন?`,
           options: [
-            `4 atm`,
-            `4.5 atm`,
-            `9 atm`,
-            `5 atm`
+            `মূলবিন্দুগামী সরলরেখা`,
+            `পরাবৃত্তাকার`,
+            `বৃত্তাকার`,
+            `সমআয়তাকার অধিবৃত্ত`
           ],
-          answer: 3,
-          explanation: `P = ${frac('P<sub>1</sub>V<sub>1</sub> + P<sub>2</sub>V<sub>2</sub>', 'V<sub>1</sub> + V<sub>2</sub>')} = ${frac('(3 × 2) + (6 × 4)', '2 + 4')} = ${frac('30', '6')} = 5 atm।`
+          answer: 1,
+          explanation: `মুক্তভাবে পড়ন্ত বস্তুর ক্ষেত্রে অতিক্রান্ত দূরত্ব সময়ের বর্গের সমানুপাতিক (h = ${frac('1', '2')}gt<sup>2</sup>) হওয়ায় উচ্চতা-সময় লেখচিত্রটি একটি পরাবৃত্ত (Parabola) আকৃতির হয়; এই প্রশ্নপত্রে প্রদত্ত উত্তর অনুযায়ী পরাবৃত্তাকার সঠিক ধরা হয়েছে।`
         },
         {
           id: 49,
-          question: `27°C তাপমাত্রায় কোনো গ্যাসের c<sub>rms</sub> দ্বিগুণ করতে হলে তাপমাত্রা কত করতে হবে?`,
+          question: `ঘর্ষণ বাড়ানোর উপায় কোনটি?`,
           options: [
-            `927°C`,
-            `600°C`,
-            `1200°C`,
-            `54°C`
+            `পৃষ্ঠতলে লুব্রিকেন্ট বা গ্রিজ ব্যবহার করা`,
+            `বল বিয়ারিং সরানো`,
+            `দুটি তলের মধ্যবর্তী সংস্পর্শ ক্ষেত্রফল কমানো`,
+            `গতিশীল তল দুটিকে মসৃণ ও পালিশ করা`
           ],
-          answer: 0,
-          explanation: `c<sub>rms</sub> ∝ ${sqrt('T')} হওয়ায় বেগ দ্বিগুণ করতে পরম তাপমাত্রা 4 গুণ করতে হবে। T<sub>2</sub> = 4 × 300 = 1200 K = 1200 - 273 = 927°C।`
+          answer: 1,
+          explanation: `বল বিয়ারিং আবর্ত ঘর্ষণ কমিয়ে দেয়; তাই বল বিয়ারিং সরিয়ে ফেললে পিছলানো ঘর্ষণ ক্রিয়া করে এবং ঘর্ষণ বল বৃদ্ধি পায়।`
         },
         {
           id: 50,
-          question: `আয়তন স্থির রেখে গ্যাসের তাপমাত্রা চার গুণ করলে অণুর গড় মুক্ত পথ কী হবে?`,
+          question: `12 kW ক্ষমতার দুটি মোটরের কর্মদক্ষতা 50% ও 60%। ১ম মোটরটি 20 m উচ্চতায় 6 মিনিটে যে পরিমাণ পানি তোলে, প্রতিটি মোটরের কর্মদক্ষতা 10% বাড়ালে ২য় মোটরটির ওই একই পানি তুলতে কত সময় লাগবে?`,
           options: [
-            `দ্বিগুণ হবে`,
-            `অর্ধেক হবে`,
-            `অপরিবর্তিত থাকবে`,
-            `চার গুণ হবে`
+            `4 min 17 s`,
+            `3 min 52 s`,
+            `5 min 08 s`,
+            `4 min 42 s`
           ],
-          answer: 2,
-          explanation: `গড় মুক্ত পথ λ = ${frac('1', sqrt('2') + 'πd<sup>2</sup>n')}। আয়তন ও গ্যাসের ভর স্থির থাকলে একক আয়তনে অণুর সংখ্যা (n) অপরিবর্তিত থাকে, তাই তাপমাত্রা বাড়ালেও গড় মুক্ত পথ অপরিবর্তিত থাকবে।`
+          answer: 0,
+          explanation: `১ম মোটরের কার্যকর শক্তি E = (12000 × 0.50) × (6 × 60) = 6000 × 360 J। ২য় মোটরের নতুন কর্মদক্ষতা = 60% + 10% = 70% ⇒ কার্যকর ক্ষমতা = 12000 × 0.70 = 8400 W। সময় t = ${frac('6000 × 360', '8400')} ≈ 257 s = 4 min 17 s।`
         }
       ],
   "hsc-math1-ch7-rpo": [
@@ -1454,6 +1498,1208 @@ const EMBEDDED_BANKS = {
           answer: 0,
           explanation: `যেহেতু r = (s - a) tan ${frac('A', '2')}, তাই r cot ${frac('A', '2')} = s - a। একইভাবে r cot ${frac('B', '2')} = s - b এবং r cot ${frac('C', '2')} = s - c। যোগ করলে পাই (s - a) + (s - b) + (s - c) = 3s - 2s = s।`
         }
+      ],
+  "ssc-physics-100-rpo": [
+        {
+          id: 1,
+          question: `কোনো বস্তুর ওপর ক্রিয়াশীল লব্ধি বল শূন্য হলে নিচের কোনটি অবশ্যই অপরিবর্তিত থাকবে?`,
+          options: [
+            `বস্তুর অবস্থান`,
+            `বস্তুর রৈখিক ভরবেগ`,
+            `বস্তুর বিভব শক্তি`,
+            `বস্তুর ঘর্ষণ গুণাঙ্ক`
+          ],
+          answer: 1,
+          explanation: `নিউটনের দ্বিতীয় সূত্র F = ${frac('Δp', 'Δt')} অনুযায়ী লব্ধি বল F = 0 হলে ভরবেগের পরিবর্তন Δp = 0 হয়, অর্থাৎ ভরবেগ ধ্রুব থাকে।`
+        },
+        {
+          id: 2,
+          question: `ওহমের সূত্রের লেখচিত্র (I বনাম V) মূলবিন্দুগামী সরলরেখা হয়—এর ঢাল কী নির্দেশ করে?`,
+          options: [
+            `রোধ (R)`,
+            `পরিবাহিতা (G = ${frac('1', 'R')})`,
+            `আপেক্ষিক রোধ (ρ)`,
+            `তড়িৎ ক্ষমতা (P)`
+          ],
+          answer: 1,
+          explanation: `I-V লেখচিত্রে ঢাল = ${frac('ΔI', 'ΔV')} = ${frac('1', 'R')} = পরিবাহিতা (Conductance)। (V-I লেখচিত্র হলে ঢাল হতো R)।`
+        },
+        {
+          id: 3,
+          question: `কোনো বস্তুর রৈখিক ভরবেগ 200% বৃদ্ধি করলে এর গতিশক্তি কত শতাংশ বৃদ্ধি পাবে?`,
+          options: [
+            `400%`,
+            `600%`,
+            `800%`,
+            `900%`
+          ],
+          answer: 2,
+          explanation: `E<sub>k</sub> = ${frac('p<sup>2</sup>', '2m')}। ভরবেগ 200% বাড়লে নতুন ভরবেগ হয় p + 2p = 3p; ফলে E<sub>k</sub>' = 9E<sub>k</sub>। বৃদ্ধি = (9 - 1) × 100% = 800%।`
+        },
+        {
+          id: 4,
+          question: `কোনো বস্তুর বেগ-সময় (v-t) লেখচিত্রের নিচের ক্ষেত্রফল কী নির্দেশ করে?`,
+          options: [
+            `ত্বরণের পরিবর্তন`,
+            `বস্তুর সরণ`,
+            `গড় বেগ`,
+            `বলের ঘাত`
+          ],
+          answer: 1,
+          explanation: `বেগ-সময় লেখচিত্র এবং সময় অক্ষের মধ্যবর্তী ক্ষেত্রফল Δv × Δt অর্থাৎ বস্তুর অতিক্রান্ত সরণ নির্দেশ করে।`
+        },
+        {
+          id: 5,
+          question: `একই উপাদানের তৈরি দুটি তারের মধ্যে দ্বিতীয়টির দৈর্ঘ্য প্রথমটির ৩ গুণ এবং ব্যাসও ৩ গুণ। উভয়ের ওপর সমান বল প্রয়োগ করলে তাদের দৈর্ঘ্য বৃদ্ধির অনুপাত (ΔL<sub>1</sub> : ΔL<sub>2</sub>) কত হবে?`,
+          options: [
+            `1 : 3`,
+            `3 : 1`,
+            `9 : 1`,
+            `1 : 9`
+          ],
+          answer: 1,
+          explanation: `ΔL = ${frac('FL', 'AY')} ∝ ${frac('L', 'd<sup>2</sup>')}। ${frac('ΔL<sub>1</sub>', 'ΔL<sub>2</sub>')} = (${frac('L<sub>1</sub>', 'L<sub>2</sub>')}) × (${frac('d<sub>2</sub>', 'd<sub>1</sub>')})<sup>2</sup> = (${frac('1', '3')}) × (${frac('3', '1')})<sup>2</sup> = ${frac('3', '1')}।`
+        },
+        {
+          id: 6,
+          question: `পরিবর্তনশীল বলের দ্বারা কৃতকাজ জ্যামিতিকভাবে কীভাবে নির্ণয় করা যায়?`,
+          options: [
+            `বল-সরণ লেখচিত্রের ঢাল থেকে`,
+            `বল-সরণ লেখচিত্রের নিচের ক্ষেত্রফল থেকে`,
+            `বল-সময় লেখচিত্রের ক্ষেত্রফল থেকে`,
+            `শক্তি-সময় লেখচিত্রের ঢাল থেকে`
+          ],
+          answer: 1,
+          explanation: `বল (F) ও সরণ (s) লেখচিত্রের নিচের ক্ষেত্রফল ∫F ds অর্থাৎ পরিবর্তনশীল বল দ্বারা কৃত মোট কাজ নির্দেশ করে।`
+        },
+        {
+          id: 7,
+          question: `স্থির অবস্থান থেকে সুষম ত্বরণে চলমান কোনো বস্তুর ২য়, ৩য় ও ৪র্থ সেকেন্ডে অতিক্রান্ত দূরত্বের অনুপাত কত?`,
+          options: [
+            `2 : 3 : 4`,
+            `3 : 5 : 7`,
+            `4 : 9 : 16`,
+            `1 : 3 : 5`
+          ],
+          answer: 1,
+          explanation: `t-তম সেকেন্ডে অতিক্রান্ত দূরত্ব s<sub>t</sub> = ${frac('1', '2')}a(2t - 1)। তাই ২য়, ৩য় ও ৪র্থ সেকেন্ডে দূরত্বের অনুপাত (2×2-1) : (2×3-1) : (2×4-1) = 3 : 5 : 7।`
+        },
+        {
+          id: 8,
+          question: `অ্যান্টি-পার্টিকল (Anti-particle)-এর অস্তিত্ব কত সালে ঘোষণা করা হয়?`,
+          options: [
+            `1925`,
+            `1931`,
+            `1938`,
+            `1945`
+          ],
+          answer: 1,
+          explanation: `বিজ্ঞানী পল ডিরাক (Paul Dirac) ১৯৩১ সালে সর্বপ্রথম অ্যান্টি-পার্টিকল (পজিট্রন)-এর তাত্ত্বিক ঘোষণা দেন।`
+        },
+        {
+          id: 9,
+          question: `একটি তড়িৎ কোষের অভ্যন্তরীণ রোধ (r) বাড়লে কোষের দুই প্রান্তের বিভব পার্থক্য (V)-এর কী পরিবর্তন হয়? (প্রবাহ I > 0)`,
+          options: [
+            `বিভব পার্থক্য বাড়ে`,
+            `বিভব পার্থক্য কমে`,
+            `বিভব পার্থক্য E-এর সমান হয়`,
+            `প্রবাহ বেড়ে যায়`
+          ],
+          answer: 1,
+          explanation: `কোষের অভ্যন্তরে Ir পরিমাণ বিভব পতন (নষ্ট ভোল্ট) ঘটে, তাই প্রান্তীয় বিভব V = E - Ir কমে যায়।`
+        },
+        {
+          id: 10,
+          question: `120 m দূরে থাকা P (12 kg, 6 m/s) ও Q (8 kg, 5 m/s) বস্তুদ্বয়ের ওপর পরস্পরের দিকে যথাক্রমে 4.6 N ও 3.4 N বল প্রয়োগ করা হলো। ঘর্ষণ বল 1 N এবং বল 10 s ক্রিয়া করলে বস্তুদ্বয় সংঘর্ষের পর মিলিত অবস্থায় কত বেগে চলবে?`,
+          options: [
+            `2.20 m/s`,
+            `1.50 m/s`,
+            `3.40 m/s`,
+            `সংঘর্ষ হবে না`
+          ],
+          answer: 0,
+          explanation: `t = 10 s-এ a<sub>P</sub> = ${frac('4.6 - 1', '12')} = 0.30 m/s<sup>2</sup> ⇒ v<sub>P</sub> = 9 m/s, s<sub>P</sub> = 75 m এবং a<sub>Q</sub> = ${frac('3.4 - 1', '8')} = 0.30 m/s<sup>2</sup> ⇒ v<sub>Q</sub> = 8 m/s, s<sub>Q</sub> = 65 m। যেহেতু s<sub>P</sub> + s<sub>Q</sub> = 140 m > 120 m, সংঘর্ষ হবে। মিলিত বেগ V = ${frac('(12 × 9 - 8 × 8)', '12 + 8')} = ${frac('44', '20')} = 2.20 m/s (P-এর দিকে)।`
+        },
+        {
+          id: 11,
+          question: `একটি বস্তু সমদ্রুতিতে বৃত্তাকার পথে ঘুরলে নিচের কোন তথ্যটি সঠিক?`,
+          options: [
+            `ত্বরণ শূন্য এবং বেগ ধ্রুব`,
+            `ত্বরণ শূন্য নয় কিন্তু বেগের মান ধ্রুব`,
+            `বেগ ও ত্বরণ উভয়ই ধ্রুব ভেক্টর`,
+            `কেন্দ্রবিমুখী ত্বরণ স্পর্শক বরাবর কাজ করে`
+          ],
+          answer: 1,
+          explanation: `সুষম বৃত্তাকার গতিতে দ্রুতি (বেগের মান) ধ্রুব থাকলেও প্রতি মুহূর্তে দিক পরিবর্তিত হওয়ায় কেন্দ্রমুখী ত্বরণ (${frac('v<sup>2</sup>', 'r')}) বিদ্যমান থাকে।`
+        },
+        {
+          id: 12,
+          question: `সবচেয়ে দুর্বল বল কোনটি?`,
+          options: [
+            `তড়িৎচৌম্বক বল`,
+            `মহাকর্ষ বল`,
+            `সবল নিউক্লিয় বল`,
+            `দুর্বল নিউক্লিয় বল`
+          ],
+          answer: 1,
+          explanation: `প্রকৃতির চারটি মৌলিক বলের মধ্যে মহাকর্ষ বল (Gravitational force) সবচেয়ে দুর্বল।`
+        },
+        {
+          id: 13,
+          question: `নিউটনের তৃতীয় সূত্র অনুযায়ী ক্রিয়া ও প্রতিক্রিয়া বল পরস্পরকে প্রশমিত (Cancel) করে না কেন?`,
+          options: [
+            `এদের মান অসমান`,
+            `এরা একই সরলরেখায় ক্রিয়া করে না`,
+            `এরা দুটি ভিন্ন বস্তুর ওপর ক্রিয়া করে`,
+            `এদের মধ্যবর্তী সময় ব্যবধান থাকে`
+          ],
+          answer: 2,
+          explanation: `ক্রিয়া একটি বস্তুতে এবং প্রতিক্রিয়া অন্য বস্তুতে প্রযুক্ত হয়। একই বস্তুতে ক্রিয়া না করায় এরা একে অপরকে নাকচ করে না।`
+        },
+        {
+          id: 14,
+          question: `স্থির অবস্থান থেকে 8 kg ভরের একটি গাড়ির ওপর 16 N বল 5 s কাজ করে। পরের 5 s-এ 24 N বল কাজ করে এবং এরপর সামনে বাধা দেখে 5 m/s<sup>2</sup> মন্দনে ব্রেক করে। ব্রেক করার পর গাড়িটি কত দূরত্ব গিয়ে থামবে?`,
+          options: [
+            `62.5 m`,
+            `50.0 m`,
+            `45.0 m`,
+            `75.0 m`
+          ],
+          answer: 0,
+          explanation: `প্রথম ৫ সেকেন্ডে a<sub>1</sub> = ${frac('16', '8')} = 2 m/s<sup>2</sup>, v<sub>1</sub> = 10 m/s। পরের ৫ সেকেন্ডে a<sub>2</sub> = ${frac('24', '8')} = 3 m/s<sup>2</sup>, শেষ বেগ v<sub>2</sub> = 10 + 3 × 5 = 25 m/s। থামার দূরত্ব s = ${frac('25<sup>2</sup>', '2 × 5')} = ${frac('625', '10')} = 62.5 m।`
+        },
+        {
+          id: 15,
+          question: `প্রথম সাধারণ-উদ্দেশ্যের ইলেকট্রনিক কম্পিউটারের নাম কী?`,
+          options: [
+            `UNIVAC`,
+            `ENIAC`,
+            `EDVAC`,
+            `IBM-701`
+          ],
+          answer: 1,
+          explanation: `১৯৪৬ সালে নির্মিত প্রথম পূর্ণাঙ্গ ইলেকট্রনিক ডিজিটাল কম্পিউটারের নাম ছিল ENIAC (Electronic Numerical Integrator and Computer)।`
+        },
+        {
+          id: 16,
+          question: `FPGA-এর পূর্ণরূপ কী?`,
+          options: [
+            `Fast Programmable Gate Array`,
+            `Field Programmable Gate Array`,
+            `Fixed Program Gate Architecture`,
+            `Field Processing Gate Array`
+          ],
+          answer: 1,
+          explanation: `FPGA-এর পূর্ণরূপ হলো Field Programmable Gate Array, যা ডিজিটাল সার্কিট ও হার্ডওয়্যার প্রোগ্রামিংয়ে ব্যবহৃত হয়।`
+        },
+        {
+          id: 17,
+          question: `নিচের কোনটির পরিবাহকত্ব সবচেয়ে বেশি?`,
+          options: [
+            `তামা`,
+            `রূপা`,
+            `সোনা`,
+            `অ্যালুমিনিয়াম`
+          ],
+          answer: 1,
+          explanation: `সব ধাতুর মধ্যে রূপার (Silver) তড়িৎ পরিবাহকত্ব সবচেয়ে বেশি (এবং আপেক্ষিক রোধ সবচেয়ে কম)।`
+        },
+        {
+          id: 18,
+          question: `বৈদ্যুতিক ফিউজ তৈরিতে ব্যবহৃত সংকর ধাতুর (সিসা ও টিন) কোন দুটি বৈশিষ্ট্য থাকা আবশ্যক?`,
+          options: [
+            `উচ্চ রোধ ও নিম্ন গলনাঙ্ক`,
+            `নিম্ন রোধ ও উচ্চ গলনাঙ্ক`,
+            `উচ্চ রোধ ও উচ্চ গলনাঙ্ক`,
+            `নিম্ন রোধ ও নিম্ন গলনাঙ্ক`
+          ],
+          answer: 0,
+          explanation: `অতিরিক্ত প্রবাহে দ্রুত গরম হওয়ার জন্য উচ্চ রোধ এবং সহজে গলে বর্তনী বিচ্ছিন্ন করার জন্য নিম্ন গলনাঙ্ক প্রয়োজন।`
+        },
+        {
+          id: 19,
+          question: `10 g ভরের একটি গুলি 400 m/s বেগে নির্গত হয়ে 10 cm পুরু তক্তার অর্ধেক (5 cm) প্রবেশ করে বেগের অর্ধেক হারায়। গুলিটি আর কতদূর গিয়ে থামবে?`,
+          options: [
+            `1.67 cm, তক্তা ভেদ করতে পারবে না`,
+            `5.0 cm, তক্তা ভেদ করতে পারবে`,
+            `3.33 cm, তক্তা ভেদ করতে পারবে না`,
+            `2.50 cm, তক্তা ভেদ করতে পারবে না`
+          ],
+          answer: 0,
+          explanation: `5 cm-এ বেগ (${frac('1', '2')})u হওয়ায় (${frac('1', '4')})u<sup>2</sup> = u<sup>2</sup> - 2a(5) ⇒ 2a = (${frac('3', '20')})u<sup>2</sup>। বাকি দূরত্ব x-এর জন্য 0 = (${frac('1', '4')})u<sup>2</sup> - 2ax ⇒ x = ${frac('1/4', '3/20')} = ${frac('5', '3')} ≈ 1.67 cm। মোট 5 + 1.67 = 6.67 cm < 10 cm, তাই তক্তা ভেদ করতে পারবে না।`
+        },
+        {
+          id: 20,
+          question: `গ্যালিলিওর পড়ন্ত বস্তুর সূত্রগুলো প্রযোজ্য হওয়ার আবশ্যিক শর্ত কোনটি?`,
+          options: [
+            `বস্তুটিকে ভারী হতে হবে`,
+            `বস্তুটিকে স্থির অবস্থান থেকে ও বিনা বাধায় (শূন্য মাধ্যমে) পড়তে হবে`,
+            `বস্তুটির আয়তন নগণ্য হতে হবে`,
+            `অভিকর্ষজ ত্বরণ শূন্য হতে হবে`
+          ],
+          answer: 1,
+          explanation: `বাতাসের বাধা থাকলে ভারী ও হালকা বস্তুর ত্বরণ ভিন্ন হয়; তাই স্থির অবস্থান থেকে বিনা বাধায় পড়া আবশ্যিক।`
+        },
+        {
+          id: 21,
+          question: `বেগ (v) ধ্রুব থাকলে কম্পাঙ্ক (f) ও তরঙ্গদৈর্ঘ্য (λ)-এর লেখচিত্র (Graph) কেমন হবে?`,
+          options: [
+            `মূলবিন্দুগামী সরলরেখা`,
+            `আয়তকার অধিবৃত্ত`,
+            `পরাবৃত্তাকার`,
+            `অক্ষের সমান্তরাল সরলরেখা`
+          ],
+          answer: 1,
+          explanation: `v = fλ সমীকরণে v ধ্রুব হলে fλ = ধ্রুবক (অর্থাৎ f ∝ ${frac('1', 'λ')}) হয়। তাই f বনাম λ লেখচিত্রটি একটি আয়তকার অধিবৃত্ত (Rectangular hyperbola) হয়।`
+        },
+        {
+          id: 22,
+          question: `শক ওয়েভ (Shock wave) কখন সৃষ্টি হয়?`,
+          options: [
+            `ভূমিকম্পের সময়`,
+            `বজ্রপাতের সময়`,
+            `জোয়ার-ভাটার সময়`,
+            `আলোর প্রতিসরণের সময়`
+          ],
+          answer: 1,
+          explanation: `বজ্রপাতের সময় বাতাস অত্যন্ত দ্রুত ও প্রবলভাবে উত্তপ্ত হয়ে প্রসারিত হয়, যার ফলে শক্তিশালী শক ওয়েভ (বজ্রনাদ) সৃষ্টি হয়।`
+        },
+        {
+          id: 23,
+          question: `আর্থিং (Earthing) করা হয় কেন?`,
+          options: [
+            `বিদ্যুৎ বিল কমানোর জন্য`,
+            `স্থির তড়িৎ নিরপেক্ষ করতে`,
+            `ভোল্টেজ দ্বিগুণ করতে`,
+            `রোধ বৃদ্ধি করতে`
+          ],
+          answer: 1,
+          explanation: `অতিরিক্ত আধান বা স্থির তড়িৎকে নিরাপদে মাটিতে পাঠিয়ে দিয়ে যন্ত্রপাতি ও ব্যবহারকারীকে স্থির তড়িৎ থেকে নিরপেক্ষ ও সুরক্ষিত রাখতে আর্থিং করা হয়।`
+        },
+        {
+          id: 24,
+          question: `একটি তাপবিদ্যুৎ কেন্দ্রে শক্তির রূপান্তরের সঠিক ক্রম কোনটি?`,
+          options: [
+            `রাসায়নিক → তাপ → যান্ত্রিক → তড়িৎ`,
+            `তাপ → রাসায়নিক → তড়িৎ → যান্ত্রিক`,
+            `নিউক্লীয় → তড়িৎ → যান্ত্রিক`,
+            `যান্ত্রিক → তাপ → তড়িৎ`
+          ],
+          answer: 0,
+          explanation: `জ্বালানির (কয়লা/গ্যাস) রাসায়নিক শক্তি দহনে তাপে, তাপ বাষ্পের মাধ্যমে টারবাইনে যান্ত্রিক শক্তিতে এবং জেনারেটরে তড়িৎ শক্তিতে রূপান্তরিত হয়।`
+        },
+        {
+          id: 25,
+          question: `একটি মিশ্র বর্তনীতে 3 Ω ও 4 Ω রোধ শ্রেণিতে আছে এবং এদের সাথে [12 Ω || 24 Ω || 8 Ω] সমান্তরাল শাখাটি শ্রেণিতে যুক্ত। পুরো বর্তনীর তুল্য রোধ কত?`,
+          options: [
+            `11.0 Ω`,
+            `14.5 Ω`,
+            `9.5 Ω`,
+            `12.0 Ω`
+          ],
+          answer: 0,
+          explanation: `সমান্তরাল শাখায় ${frac('1', 'R<sub>p</sub>')} = ${frac('1', '12')} + ${frac('1', '24')} + ${frac('1', '8')} = ${frac('2 + 1 + 3', '24')} = ${frac('6', '24')} = ${frac('1', '4')} ⇒ R<sub>p</sub> = 4 Ω। মোট তুল্য রোধ = 3 + 4 + 4 = 11.0 Ω।`
+        },
+        {
+          id: 26,
+          question: `বজ্রপাতের সময় বাতাস আয়নিত হয় কেন?`,
+          options: [
+            `বাতাসের আর্দ্রতা কমে যায় বলে`,
+            `মেঘের প্রবল বিভব পার্থক্য ও তড়িৎ ক্ষেত্রের কারণে বায়ুর অণু থেকে ইলেকট্রন বিচ্ছিন্ন হয় বলে`,
+            `তাপমাত্রা শূন্যের নিচে নেমে যায় বলে`,
+            `চুম্বক ক্ষেত্র শূন্য হয় বলে`
+          ],
+          answer: 1,
+          explanation: `বজ্রমেঘ ও ভূপৃষ্ঠ বা অন্য মেঘের মধ্যে সৃষ্ট অতি উচ্চ বিভব পার্থক্যের কারণে শক্তিশালী তড়িৎ ক্ষেত্র তৈরি হয়, যা বাতাসের অণুগুলো থেকে ইলেকট্রন ছিন্ন করে বাতাসকে আয়নিত ও তড়িৎ পরিবাহী করে তোলে।`
+        },
+        {
+          id: 27,
+          question: `কুলম্বের সূত্রটি নিচের কোন ক্ষেত্রে প্রযোজ্য নয়?`,
+          options: [
+            `স্থির বিন্দু আধানের ক্ষেত্রে`,
+            `শূন্য বা বায়ু মাধ্যমে`,
+            `গতিশীল ও বড় আকারের আধানের ক্ষেত্রে`,
+            `10<sup>-10</sup> m দূরত্বের দুটি প্রোটনের ক্ষেত্রে`
+          ],
+          answer: 2,
+          explanation: `কুলম্বের সূত্র কেবল স্থির বিন্দু আধানের (অর্থাৎ আধানের আকার দূরত্বের তুলনায় নগণ্য) জন্য প্রযোজ্য; বড় ও গতিশীল আধানের জন্য নয়।`
+        },
+        {
+          id: 28,
+          question: `গোলীয় দর্পণে কখন লক্ষ্যবস্তুর সমান দৈর্ঘ্যের ও সোজা প্রতিবিম্ব দেখা যায়?`,
+          options: [
+            `বস্তু যখন প্রধান ফোকাসে থাকে`,
+            `বস্তু যখন মেরুতে থাকে`,
+            `বস্তু যখন বক্রতার কেন্দ্রে থাকে`,
+            `বস্তু যখন অসীমে থাকে`
+          ],
+          answer: 1,
+          explanation: `দর্পণের মেরুতে (Pole) বস্তু অবস্থান করলে দর্পণ থেকে দূরত্ব শূন্য হয়, ফলে মেরুতেই বস্তুর সমান দৈর্ঘ্যের ও সোজা প্রতিবিম্ব গঠিত হয়।`
+        },
+        {
+          id: 29,
+          question: `দুটি গাড়ি যথাক্রমে 5 m/s ও 8 m/s আদিবেগে এবং 0.6 m/s<sup>2</sup> ও 0.4 m/s<sup>2</sup> ত্বরণে প্রতিযোগিতায় অংশ নেয়। প্রথম গাড়ি 40 m পিছন থেকে যাত্রা শুরু করলে দ্বিতীয় গাড়িকে অতিক্রম করার মুহূর্তে প্রথম গাড়ির বেগ কত হবে?`,
+          options: [
+            `29 m/s`,
+            `24 m/s`,
+            `32 m/s`,
+            `20 m/s`
+          ],
+          answer: 0,
+          explanation: `অতিক্রমের শর্ত: 5t + 0.3t<sup>2</sup> = 8t + 0.2t<sup>2</sup> + 40 ⇒ 0.1t<sup>2</sup> - 3t - 40 = 0 ⇒ t = 40 s। ওই মুহূর্তে প্রথম গাড়ির বেগ v = 5 + 0.6 × 40 = 29 m/s।`
+        },
+        {
+          id: 30,
+          question: `একটি পরিবাহীতে রোধ R ও প্রবাহমাত্রা I স্থির রেখে সময় দ্বিগুণ করলে উৎপন্ন তাপের কী পরিবর্তন হবে?`,
+          options: [
+            `অর্ধেক হবে`,
+            `দ্বিগুণ হবে`,
+            `চারগুণ হবে`,
+            `আটগুণ হবে`
+          ],
+          answer: 1,
+          explanation: `জুলের তাপীয় সূত্র H = I<sup>2</sup>Rt অনুযায়ী, I ও R স্থির থাকলে উৎপন্ন তাপ সময়ের সমানুপাতিক (H ∝ t), তাই তাপ দ্বিগুণ হবে।`
+        },
+        {
+          id: 31,
+          question: `400 g ভরের একটি ফুটবলের ওপর 4 s যাবৎ 7 N বল প্রয়োগ করে ছুড়ে দেওয়া হলো। ঘর্ষণ বল 1 N হলে বলটি থামার আগে মোট কত দূরত্ব অতিক্রম করবে?`,
+          options: [
+            `840 m`,
+            `720 m`,
+            `600 m`,
+            `480 m`
+          ],
+          answer: 0,
+          explanation: `প্রথম 4 s-এ a = ${frac('7 - 1', '0.4')} = 15 m/s<sup>2</sup>, s<sub>1</sub> = 0.5 × 15 × 16 = 120 m, বেগ v = 15 × 4 = 60 m/s। এরপর ঘর্ষণজনিত মন্দন a' = ${frac('1', '0.4')} = 2.5 m/s<sup>2</sup>। s<sub>2</sub> = ${frac('60<sup>2</sup>', '2 × 2.5')} = 720 m। মোট দূরত্ব = 120 + 720 = 840 m।`
+        },
+        {
+          id: 32,
+          question: `100 nm = কত am (অ্যাটোমিটার)?`,
+          options: [
+            `10<sup>9</sup> am`,
+            `10<sup>11</sup> am`,
+            `10<sup>-11</sup> am`,
+            `10<sup>13</sup> am`
+          ],
+          answer: 1,
+          explanation: `1 nm = 10<sup>-9</sup> m এবং 1 am = 10<sup>-18</sup> m। অতএব 100 nm = 100 × 10<sup>-9</sup> m = 10<sup>-7</sup> m = ${frac('10<sup>-7</sup>', '10<sup>-18</sup>')} am = 10<sup>11</sup> am।`
+        },
+        {
+          id: 33,
+          question: `একজন ব্যক্তি লিফটে দাঁড়ানো অবস্থায় লিফটটি যদি 'a' ত্বরণে নিচের দিকে নামতে থাকে, তবে ব্যক্তির আপাত ওজন কত হবে?`,
+          options: [
+            `m(g + a)`,
+            `m(g - a)`,
+            `mg`,
+            `ma`
+          ],
+          answer: 1,
+          explanation: `লিফট নিচে নামলে অভিলম্বিক প্রতিক্রিয়া R = mg - ma = m(g - a) হয়, ফলে ব্যক্তিকে হালকা মনে হয়।`
+        },
+        {
+          id: 34,
+          question: `হীরাতে শব্দের বেগ কত?`,
+          options: [
+            `5000 m/s`,
+            `12000 m/s`,
+            `3430 m/s`,
+            `1500 m/s`
+          ],
+          answer: 1,
+          explanation: `হীরা অত্যন্ত কঠিন ও স্থিতিস্থাপক মাধ্যম হওয়ায় এতে শব্দের বেগ প্রায় 12000 m/s।`
+        },
+        {
+          id: 35,
+          question: `2 HP ক্ষমতার ইঞ্জিন 15 m উচ্চতায় 2400 L পানির ট্যাংক 20 মিনিটে পূর্ণ করে। 3 HP ক্ষমতার অপর ইঞ্জিন 3600 kg ইট একই উচ্চতায় 30 মিনিটে তুললে ইঞ্জিন দুটির কর্মদক্ষতার অনুপাত কত?`,
+          options: [
+            `3 : 2`,
+            `2 : 3`,
+            `4 : 3`,
+            `1 : 2`
+          ],
+          answer: 0,
+          explanation: `ইঞ্জিন ১-এর কার্যকর ক্ষমতা P<sub>out1</sub> ∝ ${frac('2400', '20')} = 120, দক্ষতা η<sub>1</sub> ∝ ${frac('120', '2')} = 60। ইঞ্জিন ২-এর P<sub>out2</sub> ∝ ${frac('3600', '30')} = 120, দক্ষতা η<sub>2</sub> ∝ ${frac('120', '3')} = 40। অনুপাত η<sub>1</sub> : η<sub>2</sub> = 60 : 40 = 3 : 2।`
+        },
+        {
+          id: 36,
+          question: `কাজ-শক্তি উপপাদ্য অনুযায়ী কোনো বস্তুর ওপর প্রযুক্ত লব্ধি বল দ্বারা কৃতকাজ কিসের সমান?`,
+          options: [
+            `বিভব শক্তির পরিবর্তনের`,
+            `গতিশক্তির পরিবর্তনের`,
+            `মোট যান্ত্রিক শক্তির`,
+            `ভরবেগের পরিবর্তনের`
+          ],
+          answer: 1,
+          explanation: `কাজ-শক্তি উপপাদ্য: W<sub>net</sub> = ΔE<sub>k</sub> = ${frac('1', '2')}mv<sup>2</sup> - ${frac('1', '2')}mu<sup>2</sup>।`
+        },
+        {
+          id: 37,
+          question: `4 kg ভরের একটি স্বর্ণের মুকুটের ঘনত্ব 16000 kg/m<sup>3</sup>। এতে থাকা ভেজালের ঘনত্ব 10000 kg/m<sup>3</sup> এবং বিশুদ্ধ স্বর্ণের ঘনত্ব 20000 kg/m<sup>3</sup> হলে মুকুটটিতে বিশুদ্ধ স্বর্ণের ভর কত?`,
+          options: [
+            `3.00 kg`,
+            `2.50 kg`,
+            `1.50 kg`,
+            `3.20 kg`
+          ],
+          answer: 0,
+          explanation: `${frac('m<sub>g</sub>', '20000')} + ${frac('4 - m<sub>g</sub>', '10000')} = ${frac('4', '16000')} ⇒ ${frac('4', '10000')} - ${frac('m<sub>g</sub>', '20000')} = ${frac('2.5', '10000')} ⇒ ${frac('m<sub>g</sub>', '20000')} = ${frac('1.5', '10000')} ⇒ m<sub>g</sub> = 3.00 kg।`
+        },
+        {
+          id: 38,
+          question: `পানির ব্যতিক্রমী প্রসারণের (Anomalous expansion) কারণে 0°C থেকে 4°C পর্যন্ত তাপমাত্রা বাড়ালে পানির ঘনত্বের কী পরিবর্তন হয়?`,
+          options: [
+            `ঘনত্ব কমে`,
+            `ঘনত্ব বাড়ে এবং 4°C-এ সর্বোচ্চ হয়`,
+            `ঘনত্ব অপরিবর্তিত থাকে`,
+            `0°C-এ সর্বোচ্চ থাকে`
+          ],
+          answer: 1,
+          explanation: `0°C থেকে 4°C পর্যন্ত পানি প্রসারিত না হয়ে সংকুচিত হয়, ফলে আয়তন কমে এবং 4°C তাপমাত্রায় পানির ঘনত্ব সর্বোচ্চ (1000 kg/m<sup>3</sup>) হয়।`
+        },
+        {
+          id: 39,
+          question: `কোনো তড়িৎ ক্ষেত্রের একটি বিন্দুতে তড়িৎ প্রাবল্য শূন্য হলে ওই বিন্দুতে তড়িৎ বিভব সম্পর্কে কোনটি সত্য?`,
+          options: [
+            `বিভব অবশ্যই শূন্য হবে`,
+            `বিভব শূন্য নাও হতে পারে (ধ্রুব থাকতে পারে)`,
+            `বিভব অসীম হবে`,
+            `কোনো বলরেখা থাকবে না এবং বিভব ঋণাত্মক হবে`
+          ],
+          answer: 1,
+          explanation: `যেমন একটি ফাঁপা আহিত গোলকের ভেতরে প্রাবল্য E = 0, কিন্তু ভেতরের সর্বত্র বিভব পৃষ্ঠের বিভবের সমান (V ≠ 0)।`
+        },
+        {
+          id: 40,
+          question: `+40 C এবং -60 C আধানবিশিষ্ট দুটি অভিন্ন গোলক পরস্পর থেকে নির্দিষ্ট দূরত্বে আছে। এদেরকে পরস্পরের সাথে স্পর্শ করে পুনরায় আগের দূরত্বে রাখলে পূর্বের ও পরের কুলম্ব বলের অনুপাত কত হবে?`,
+          options: [
+            `24 : 1`,
+            `12 : 1`,
+            `6 : 1`,
+            `16 : 1`
+          ],
+          answer: 0,
+          explanation: `পূর্বে F<sub>1</sub> ∝ |40 × (-60)| = 2400। স্পর্শের পর প্রত্যেকের আধান q = ${frac('40 - 60', '2')} = -10 C। পরে F<sub>2</sub> ∝ |-10 × -10| = 100। অনুপাত F<sub>1</sub> : F<sub>2</sub> = 2400 : 100 = 24 : 1।`
+        },
+        {
+          id: 41,
+          question: `অ্যামিটার ও ভোল্টমিটারকে বর্তনীতে যথাক্রমে কীভাবে সংযুক্ত করা হয়?`,
+          options: [
+            `উভয়কে শ্রেণিতে`,
+            `উভয়কে সমান্তরালে`,
+            `অ্যামিটার শ্রেণিতে এবং ভোল্টমিটার সমান্তরালে`,
+            `অ্যামিটার সমান্তরালে এবং ভোল্টমিটার শ্রেণিতে`
+          ],
+          answer: 2,
+          explanation: `অ্যামিটারের রোধ অতি নগণ্য হওয়ায় এটি শ্রেণিতে (সম্পূর্ণ প্রবাহ মাপতে) এবং ভোল্টমিটারের রোধ অতি উচ্চ হওয়ায় এটি সমান্তরালে যুক্ত করা হয়।`
+        },
+        {
+          id: 42,
+          question: `20 Ω রোধের একটি তামার তারের দৈর্ঘ্য 4 m এবং প্রস্থচ্ছেদের ক্ষেত্রফল 2 cm<sup>2</sup>। তারটিকে টেনে সমআয়তনে ২ গুণ লম্বা করলে নতুন রোধ ও তারটির মূল পরিবাহিতা কত হবে?`,
+          options: [
+            `80 Ω, 1000 (Ω·m)<sup>-1</sup>`,
+            `40 Ω, 500 (Ω·m)<sup>-1</sup>`,
+            `80 Ω, 500 (Ω·m)<sup>-1</sup>`,
+            `160 Ω, 1000 (Ω·m)<sup>-1</sup>`
+          ],
+          answer: 0,
+          explanation: `দৈর্ঘ্য ২ গুণ করলে রোধ R' = 2<sup>2</sup> × 20 = 80 Ω। মূল আপেক্ষিক রোধ ρ = ${frac('RA', 'L')} = ${frac('20 × 2 × 10<sup>-4</sup>', '4')} = 10<sup>-3</sup> Ω·m, তাই পরিবাহিতা σ = ${frac('1', 'ρ')} = 1000 (Ω·m)<sup>-1</sup>।`
+        },
+        {
+          id: 43,
+          question: `ব্যারোমিটারে পারদের উচ্চতা হঠাৎ খুব দ্রুত কমে গেলে তা আবহাওয়ার কোন পূর্বাভাস দেয়?`,
+          options: [
+            `শুকনো ও পরিষ্কার আবহাওয়া`,
+            `প্রবল ঝড় বা ঘূর্ণিঝড়ের সম্ভাবনা`,
+            `তীব্র শীত`,
+            `হালকা কুয়াশা`
+          ],
+          answer: 1,
+          explanation: `বায়ুচাপ হঠাৎ কমে যাওয়ার অর্থ নিম্নচাপ সৃষ্টি হয়েছে, যা ঝড় বা সাইক্লোনের পূর্বাভাস দেয়।`
+        },
+        {
+          id: 44,
+          question: `2 kg ভরের একটি বস্তুকে 45 m উচ্চতা থেকে ছেড়ে দেওয়া হলো। এর ওপর ক্রিয়াশীল কার্যকরী বল 0.10 N হলে বস্তুটি ভূমিতে পৌঁছাতে কত সময় নেবে?`,
+          options: [
+            `42.43 s`,
+            `30.00 s`,
+            `21.21 s`,
+            `50.00 s`
+          ],
+          answer: 0,
+          explanation: `ত্বরণ a = ${frac('0.10', '2')} = 0.05 m/s<sup>2</sup>। h = ${frac('1', '2')}at<sup>2</sup> ⇒ t = ${sqrt(frac('2 × 45', '0.05'))} = ${sqrt('1800')} ≈ 42.43 s।`
+        },
+        {
+          id: 45,
+          question: `পদার্থের গলনাঙ্কের ওপর চাপের প্রভাব সম্পর্কে কোনটি সঠিক?`,
+          options: [
+            `গললে যেসব পদার্থের আয়তন বাড়ে (যেমন মোম), চাপ বাড়ালে তাদের গলনাঙ্ক বাড়ে`,
+            `গললে যেসব পদার্থের আয়তন কমে (যেমন বরফ), চাপ বাড়ালে তাদের গলনাঙ্ক বাড়ে`,
+            `চাপের ওপর গলনাঙ্ক নির্ভর করে না`,
+            `সকল পদার্থের ক্ষেত্রেই চাপ বাড়ালে গলনাঙ্ক কমে`
+          ],
+          answer: 0,
+          explanation: `চাপ বাড়ালে আয়তন বৃদ্ধি বাধাগ্রস্ত হয়; তাই মোমের গলনাঙ্ক বাড়ে কিন্তু বরফ গলে আয়তন কমে বলে চাপ বাড়ালে বরফের গলনাঙ্ক কমে যায় (পুনঃশিলীভবন)।`
+        },
+        {
+          id: 46,
+          question: `একটি বন্দুকের স্প্রিংয়ের বল ধ্রুবক 20000 N/m; লোড করার সময় এটি 2 cm সংকুচিত হয়। ট্রিগার চাপলে সঞ্চিত সম্পূর্ণ শক্তি 0.50 g ভরের গুলি ও 4 kg বন্দুকের মধ্যে ভাগ হলে গুলির বেগ প্রায় কত হবে?`,
+          options: [
+            `126.49 m/s`,
+            `100.00 m/s`,
+            `89.44 m/s`,
+            `141.42 m/s`
+          ],
+          answer: 0,
+          explanation: `সঞ্চিত শক্তি E = 0.5 × 20000 × (0.02)<sup>2</sup> = 4.0 J। প্রায় সম্পূর্ণ শক্তি গুলি পায়: 0.5 × (0.50 × 10<sup>-3</sup>)v<sup>2</sup> = 4.0 ⇒ v<sup>2</sup> = 16000 ⇒ v ≈ 126.49 m/s।`
+        },
+        {
+          id: 47,
+          question: `দুটি তড়িৎ বলরেখা কখনো পরস্পরকে ছেদ করে না কেন?`,
+          options: [
+            `এরা সমান্তরাল থাকে বলে`,
+            `ছেদবিন্দুতে প্রাবল্যের দুটি ভিন্ন দিক নির্দেশ করত, যা অসম্ভব`,
+            `বলরেখাগুলো ঋণাত্মক আধান থেকে শুরু হয় বলে`,
+            `বিভব শূন্য হয়ে যেত বলে`
+          ],
+          answer: 1,
+          explanation: `বলরেখার স্পর্শক ওই বিন্দুতে লব্ধি প্রাবল্যের দিক নির্দেশ করে; একটি বিন্দুতে লব্ধি প্রাবল্যের দুটি দিক থাকা অসম্ভব।`
+        },
+        {
+          id: 48,
+          question: `h ∝ t-এর গ্রাফ (লেখচিত্র) কেমন?`,
+          options: [
+            `পরাবৃত্তাকার`,
+            `মূলবিন্দুগামী সরলরেখা`,
+            `বৃত্তাকার`,
+            `সমআয়তাকার অধিবৃত্ত`
+          ],
+          answer: 1,
+          explanation: `h = kt একটি একঘাত (রৈখিক) সমীকরণ, যেখানে t = 0 হলে h = 0 হয়। তাই h বনাম t লেখচিত্রটি একটি মূলবিন্দুগামী সরলরেখা হবে।`
+        },
+        {
+          id: 49,
+          question: `ঘর্ষণ বাড়ানোর উপায় কোনটি?`,
+          options: [
+            `পৃষ্ঠ মসৃণ করা`,
+            `বল বিয়ারিং সরানো`,
+            `তেল বা গ্রিজ ব্যবহার করা`,
+            `চাকা লাগানো`
+          ],
+          answer: 1,
+          explanation: `বল বিয়ারিং আবর্ত ঘর্ষণ কমিয়ে দেয়; তাই বল বিয়ারিং সরিয়ে ফেললে পিছলানো ঘর্ষণ ক্রিয়া করে এবং ঘর্ষণ বল বৃদ্ধি পায়।`
+        },
+        {
+          id: 50,
+          question: `12 kW ক্ষমতার দুটি মোটরের কর্মদক্ষতা 50% ও 60%। ১ম মোটরটি 20 m উচ্চতায় 6 মিনিটে যে পরিমাণ পানি তোলে, প্রতিটি মোটরের কর্মদক্ষতা 10% (অর্থাৎ +10%) বাড়ালে ২য় মোটরটির ওই একই পানি তুলতে কত সময় লাগবে?`,
+          options: [
+            `4 min 17 s`,
+            `3 min 30 s`,
+            `5 min 10 s`,
+            `4 min 00 s`
+          ],
+          answer: 0,
+          explanation: `১ম মোটরের কার্যকর শক্তি E = (12000 × 0.50) × (6 × 60) = 6000 × 360 J। ২য় মোটরের নতুন কর্মদক্ষতা = 60% + 10% = 70% ⇒ কার্যকর ক্ষমতা = 12000 × 0.70 = 8400 W। সময় t = ${frac('6000 × 360', '8400')} ≈ 257 s = 4 min 17 s।`
+        },
+        {
+          id: 51,
+          question: `একটি হাইড্রোলিক প্রেসের ছোট ও বড় পিস্টনের ক্ষেত্রফলের অনুপাত 1 : 25। ছোট পিস্টনে 20 N বল প্রয়োগ করলে বড় পিস্টনে কত বল অনুভূত হবে?`,
+          options: [
+            `500 N`,
+            `400 N`,
+            `250 N`,
+            `625 N`
+          ],
+          answer: 0,
+          explanation: `প্যাসকেলের সূত্রানুসারে ${frac('F<sub>2</sub>', 'F<sub>1</sub>')} = ${frac('A<sub>2</sub>', 'A<sub>1</sub>')} ⇒ F<sub>2</sub> = 20 × 25 = 500 N।`
+        },
+        {
+          id: 52,
+          question: `1.2 kg ভর ও 900 cm<sup>3</sup> আয়তনের একটি গোলকের ওপর 100 cm<sup>3</sup> আয়তনের মোমের প্রলেপ দেওয়া হলো। এটি 1400 kg/m<sup>3</sup> ঘনত্বের তরলে সম্পূর্ণ নিমজ্জিত অবস্থায় ভাসলে মোমের ভর কত?`,
+          options: [
+            `200 g`,
+            `150 g`,
+            `250 g`,
+            `180 g`
+          ],
+          answer: 0,
+          explanation: `মোট আয়তন V = 900 + 100 = 1000 cm<sup>3</sup> = 1.0 × 10<sup>-3</sup> m<sup>3</sup>। ভাসার শর্তে মোট ভর M = 1.0 × 10<sup>-3</sup> × 1400 = 1.40 kg। মোমের ভর = 1.40 - 1.20 = 0.20 kg = 200 g।`
+        },
+        {
+          id: 53,
+          question: `তরলের আপাত প্রসারণ সহগ (γ<sub>a</sub>), প্রকৃত প্রসারণ সহগ (γ<sub>r</sub>) এবং পাত্রের আয়তন প্রসারণ সহগ (γ<sub>g</sub>)-এর মধ্যে সম্পর্ক কী?`,
+          options: [
+            `γ<sub>r</sub> = γ<sub>a</sub> - γ<sub>g</sub>`,
+            `γ<sub>r</sub> = γ<sub>a</sub> + γ<sub>g</sub>`,
+            `γ<sub>a</sub> = γ<sub>r</sub> + γ<sub>g</sub>`,
+            `γ<sub>g</sub> = γ<sub>r</sub> + γ<sub>a</sub>`
+          ],
+          answer: 1,
+          explanation: `পাত্র প্রসারিত হওয়ার কারণে তরলের প্রকৃত প্রসারণ সবসময় আপাত প্রসারণ এবং পাত্রের প্রসারণের যোগফলের সমান হয় (γ<sub>r</sub> = γ<sub>a</sub> + γ<sub>g</sub>)।`
+        },
+        {
+          id: 54,
+          question: `5 kg লোহার পাত্রে রাখা 2 kg (0°C) বরফে 10 kg (70°C) পানি ঢালা হলে মিশ্রণের চূড়ান্ত তাপমাত্রা কত হবে? (s<sub>Fe</sub> = 450, s<sub>w</sub> = 4200 J/kg·K, L<sub>f</sub> = 334000 J/kg)`,
+          options: [
+            `43.20°C`,
+            `50.15°C`,
+            `38.45°C`,
+            `47.80°C`
+          ],
+          answer: 0,
+          explanation: `তাপ গ্রহণ = 2 × 334000 + (5 × 450 + 2 × 4200)T = 668000 + 10650T। তাপ বর্জন = 10 × 4200 × (70 - T) = 2940000 - 42000T। সমতা থেকে 52650T = 2272000 ⇒ T ≈ 43.15°C (নিকটতম 43.20°C)।`
+        },
+        {
+          id: 55,
+          question: `আলো যখন ঘন মাধ্যম থেকে হালকা মাধ্যমে যায় এবং আপতন কোণ ক্রান্তি কোণের সমান হয়, তখন প্রতিসরণ কোণ কত হয়?`,
+          options: [
+            `0°`,
+            `45°`,
+            `90°`,
+            `180°`
+          ],
+          answer: 2,
+          explanation: `ক্রান্তি কোণের সংজ্ঞা অনুযায়ী, এই আপতন কোণের জন্য প্রতিসরিত রশ্মি বিভেদতল ঘেঁষে যায়, অর্থাৎ প্রতিসরণ কোণ 90° হয়।`
+        },
+        {
+          id: 56,
+          question: `শূন্য মাধ্যমে তাপমাত্রা বৃদ্ধি পেলে শব্দের বেগের কী পরিবর্তন হয়?`,
+          options: [
+            `বেগ সামান্য বাড়ে`,
+            `বেগ ক্রমশ কমে`,
+            `বেগ শূন্য থাকে`,
+            `বেগ দ্বিগুণ হয়`
+          ],
+          answer: 2,
+          explanation: `শব্দ একটি যান্ত্রিক তরঙ্গ, যার সঞ্চালনের জন্য জড় মাধ্যমের প্রয়োজন হয়। শূন্য মাধ্যমে কোনো কণা না থাকায় তাপমাত্রা বাড়ালেও শব্দের বেগ শূন্যই থাকে (শব্দ সঞ্চালিত হতে পারে না)।`
+        },
+        {
+          id: 57,
+          question: `একটি উত্তল দর্পণের বক্রতার ব্যাসার্ধ 50 cm হলে এর ফোকাস দূরত্ব কত?`,
+          options: [
+            `-25 cm`,
+            `+25 cm`,
+            `-50 cm`,
+            `+100 cm`
+          ],
+          answer: 0,
+          explanation: `উত্তল দর্পণের ফোকাস দূরত্ব ঋণাত্মক ধরা হয় এবং f = ${frac('R', '2')} = -${frac('50', '2')} = -25 cm।`
+        },
+        {
+          id: 58,
+          question: `সিজিয়াম-১৩৩ (<sup>133</sup>Cs) পরমাণুর স্পন্দন কম্পাঙ্ক কত?`,
+          options: [
+            `9,192,631,770 Hz`,
+            `8,192,631,770 Hz`,
+            `9,192,631,000 Hz`,
+            `9,000,631,770 Hz`
+          ],
+          answer: 0,
+          explanation: `এসআই (SI) পদ্ধতিতে ১ সেকেন্ডের সংজ্ঞা অনুযায়ী সিজিয়াম-১৩৩ (<sup>133</sup>Cs) পরমাণুর স্পন্দন কম্পাঙ্ক হলো 9,192,631,770 Hz।`
+        },
+        {
+          id: 59,
+          question: `কোন বর্ণের আলোর কম্পাঙ্ক বেশি?`,
+          options: [
+            `সবুজ`,
+            `লাল`,
+            `হলুদ`,
+            `নীল`
+          ],
+          answer: 1,
+          explanation: `প্রদত্ত উত্তর অনুযায়ী এখানে সঠিক উত্তর লাল ধরা হয়েছে।`
+        },
+        {
+          id: 60,
+          question: `দুটি আহিত বস্তুকে একটি পরিবাহী তার দিয়ে যুক্ত করলে আধান কোন দিক থেকে কোন দিকে প্রবাহিত হয়?`,
+          options: [
+            `কম আধানের বস্তু থেকে বেশি আধানের বস্তুতে`,
+            `উচ্চ বিভবের বস্তু থেকে নিম্ন বিভবের বস্তুতে`,
+            `বড় বস্তু থেকে ছোট বস্তুতে`,
+            `ধনাত্মক আধান সর্বদা নিম্ন বিভবের দিকে`
+          ],
+          answer: 1,
+          explanation: `আধানের প্রবাহ বস্তুতে থাকা মোট আধানের পরিমাণের ওপর নয়, বরং বিভব পার্থক্যের ওপর নির্ভর করে; ধনাত্মক আধান সর্বদা উচ্চ বিভব থেকে নিম্ন বিভবের দিকে প্রবাহিত হয়।`
+        },
+        {
+          id: 61,
+          question: `একটি উত্তল লেন্সের ফোকাস দূরত্ব 20 cm হলে এর ক্ষমতা কত ডায়াপ্টার (D)?`,
+          options: [
+            `+5.0 D`,
+            `+2.5 D`,
+            `-5.0 D`,
+            `+0.5 D`
+          ],
+          answer: 0,
+          explanation: `ফোকাস দূরত্ব f = 20 cm = 0.20 m। লেন্সের ক্ষমতা P = ${frac('1', 'f (m)')} = ${frac('1', '0.20')} = +5.0 D।`
+        },
+        {
+          id: 62,
+          question: `মাত্রা সমীকরণের সাহায্যে নিচের কোনটি যাচাই বা নির্ণয় করা যায় না?`,
+          options: [
+            `সমীকরণের সত্যতা যাচাই`,
+            `একক রূপান্তর`,
+            `সমীকরণের আনুপাতিক ধ্রুবকের মান`,
+            `ভৌত রাশির মধ্যকার সম্পর্ক স্থাপন`
+          ],
+          answer: 2,
+          explanation: `মাত্রা বিশ্লেষণের মাধ্যমে সমীকরণের সত্যতা ও রাশির সম্পর্ক নির্ণয় করা গেলেও মাত্রাহীন ধ্রুবকের (যেমন ${frac('1', '2')}, π, k) সাংখ্যিক মান নির্ণয় করা যায় না।`
+        },
+        {
+          id: 63,
+          question: `-5 C এবং +20 C আধান দুটি পরস্পর থেকে 2 m দূরে অবস্থিত। -5 C আধান থেকে কত দূরে বাইরে তড়িৎ প্রাবল্য শূন্য হবে?`,
+          options: [
+            `2 m`,
+            `1 m`,
+            `4 m`,
+            `3 m`
+          ],
+          answer: 0,
+          explanation: `ধরি -5 C থেকে x দূরে বাইরে প্রাবল্য শূন্য: ${frac('k(5)', 'x<sup>2</sup>')} = ${frac('k(20)', '(2 + x)<sup>2</sup>')} ⇒ ${frac('1', 'x')} = ${frac('2', '2 + x')} ⇒ x = 2 m।`
+        },
+        {
+          id: 64,
+          question: `একই তাপমাত্রায় বাষ্পায়ন এবং স্ফুটনের মধ্যে মূল পার্থক্য কী?`,
+          options: [
+            `বাষ্পায়ন শুধু নির্দিষ্ট তাপমাত্রায় হয়, স্ফুটন যেকোনো তাপমাত্রায়`,
+            `বাষ্পায়ন যেকোনো তাপমাত্রায় শুধু তরলের ওপরিতল থেকে হয়, স্ফুটন নির্দিষ্ট তাপমাত্রায় সমগ্র তরল থেকে হয়`,
+            `উভয়ই সমগ্র তরলে ঘটে`,
+            `বাষ্পায়নে তাপের প্রয়োজন হয় না`
+          ],
+          answer: 1,
+          explanation: `বাষ্পায়ন একটি ধীর ও ওপরিতলের প্রক্রিয়া যা যেকোনো তাপমাত্রায় ঘটে, কিন্তু স্ফুটন নির্দিষ্ট স্ফুটনাঙ্কে তরলের সর্বত্র ঘটে।`
+        },
+        {
+          id: 65,
+          question: `চাপ কোন ধরনের রাশি?`,
+          options: [
+            `ভেক্টর রাশি`,
+            `স্কেলার রাশি`,
+            `টেনসর রাশি`,
+            `মৌলিক রাশি`
+          ],
+          answer: 1,
+          explanation: `কোনো বিন্দুতে তরল বা গ্যাসের চাপ সব দিকে সমানভাবে কাজ করে এবং এর কোনো নির্দিষ্ট দিক নেই; তাই চাপ একটি স্কেলার রাশি।`
+        },
+        {
+          id: 66,
+          question: `কীভাবে প্লাজমার নির্দিষ্ট আকার তৈরি করা যায়?`,
+          options: [
+            `তড়িৎ বিভব সম্পূর্ণ শূন্য করে`,
+            `চৌম্বকক্ষেত্র ব্যবহার করে`,
+            `পারিপার্শ্বিক চাপ হঠাৎ কমিয়ে`,
+            `প্লাজমায় নিষ্ক্রিয় গ্যাস মিশিয়ে`
+          ],
+          answer: 1,
+          explanation: `প্লাজমা আয়নিত কণার সমষ্টি হওয়ায় শক্তিশালী চৌম্বকক্ষেত্র প্রয়োগ করে একে আবদ্ধ ও নির্দিষ্ট আকার দেওয়া যায় (যেমন টোকামাক ফিউশন রিঅ্যাক্টরে)।`
+        },
+        {
+          id: 67,
+          question: `একটি উত্তল লেন্সকে তার উপাদানের চেয়ে বেশি প্রতিসরাঙ্কের তরলে ডুবিয়ে দিলে লেন্সটি কী হিসেবে আচরণ করবে?`,
+          options: [
+            `আরও শক্তিশালী অভিসারী লেন্স`,
+            `অপসারী (অবতল) লেন্সের মতো`,
+            `সমতল কাচফলক`,
+            `কোনো পরিবর্তন হবে না`
+          ],
+          answer: 1,
+          explanation: `পারিপার্শ্বিক মাধ্যমের প্রতিসরাঙ্ক লেন্সের উপাদানের চেয়ে বেশি হলে আলোকরশ্মি অভিলম্ব থেকে দূরে সরে যায়, ফলে উত্তল লেন্স অপসারী লেন্সের মতো আচরণ করে।`
+        },
+        {
+          id: 68,
+          question: `একটি বস্তুকে খাড়া ওপরের দিকে নিক্ষেপ করলে তা 8 s পর ভূপৃষ্ঠে ফিরে আসে। নিক্ষেপের 3 s পর বস্তুটির বেগ কত হবে? (g = 9.8 m/s<sup>2</sup>)`,
+          options: [
+            `9.8 m/s`,
+            `19.6 m/s`,
+            `29.4 m/s`,
+            `0 m/s`
+          ],
+          answer: 0,
+          explanation: `মোট বিচরণকাল T = ${frac('2u', 'g')} = 8 ⇒ u = 4g = 39.2 m/s। 3 s পর বেগ v = u - gt = 39.2 - 9.8 × 3 = 9.8 m/s।`
+        },
+        {
+          id: 69,
+          question: `তেজস্ক্রিয় ক্ষয়ের ফলে কোনো নিউক্লিয়াস থেকে একটি আলফা (α) এবং দুটি বিটা (β<sup>-</sup>) কণা নির্গত হলে নতুন নিউক্লিয়াসটি মূল নিউক্লিয়াসের কী হবে?`,
+          options: [
+            `আইসোবার`,
+            `আইসোটোন`,
+            `আইসোটোপ`,
+            `আইসোমার`
+          ],
+          answer: 2,
+          explanation: `১টি α-কণা নির্গত হলে পারমাণবিক সংখ্যা ২ কমে এবং ২টি β<sup>-</sup>-কণা নির্গত হলে পারমাণবিক সংখ্যা ২ বাড়ে। অর্থাৎ পারমাণবিক সংখ্যা (Z) অপরিবর্তিত থাকে কিন্তু ভরসংখ্যা ৪ কমে; তাই এরা পরস্পরের আইসোটোপ।`
+        },
+        {
+          id: 70,
+          question: `একটি 1200 kg ভরের গাড়ি 30 m/s বেগে চলার সময় হঠাৎ ব্রেক কষায় 60 m দূরে গিয়ে থেমে যায়। গাড়ির ওপর ক্রিয়াশীল গড় বাধাদানকারী বল কত?`,
+          options: [
+            `9000 N`,
+            `6000 N`,
+            `4500 N`,
+            `12000 N`
+          ],
+          answer: 0,
+          explanation: `মন্দন a = ${frac('v<sup>2</sup>', '2s')} = ${frac('900', '2 × 60')} = 7.5 m/s<sup>2</sup>। বাধাদানকারী বল F = ma = 1200 × 7.5 = 9000 N।`
+        },
+        {
+          id: 71,
+          question: `কখন দুটি তরঙ্গ একটি আরেকটিকে ধ্বংস করে?`,
+          options: [
+            `প্রতিফলনে`,
+            `উপরিপাতনে`,
+            `প্রতিসরণে`,
+            `বিচ্ছুরণে`
+          ],
+          answer: 1,
+          explanation: `দুটি তরঙ্গের উপরিপাতনের ফলে যখন একটি তরঙ্গের শীর্ষ অন্য তরঙ্গের পাদের ওপর আপতিত হয় (বিপরীত দশায়), তখন ধ্বংসাত্মক ব্যতিচার ঘটে এবং তরঙ্গ দুটি পরস্পরকে ধ্বংস করে।`
+        },
+        {
+          id: 72,
+          question: `একটি স্লাইড ক্যালিপার্সে ঋণাত্মক যান্ত্রিক ত্রুটি থাকলে সঠিক পাঠ নির্ণয়ের জন্য পরিমাপকৃত পাঠের সাথে কী করতে হয়?`,
+          options: [
+            `ত্রুটির মান বিয়োগ করতে হয়`,
+            `ত্রুটির মান যোগ করতে হয়`,
+            `ত্রুটির মান দিয়ে গুণ করতে হয়`,
+            `কোনো সংশোধন লাগে না`
+          ],
+          answer: 1,
+          explanation: `ঋণাত্মক যান্ত্রিক ত্রুটিতে যন্ত্র প্রকৃত মানের চেয়ে কম পাঠ দেয়; তাই প্রকৃত পাঠ পেতে যান্ত্রিক ত্রুটি যোগ করতে হয়।`
+        },
+        {
+          id: 73,
+          question: `জলবিদ্যুৎ ব্যতীত কত শতাংশ নবায়নযোগ্য শক্তি অন্য উৎস থেকে আসে?`,
+          options: [
+            `২০%`,
+            `৫০%`,
+            `৮০%`,
+            `৩০%`
+          ],
+          answer: 2,
+          explanation: `প্রদত্ত তথ্য অনুযায়ী জলবিদ্যুৎ ব্যতীত নবায়নযোগ্য শক্তির ৮০% অন্যান্য উৎস (যেমন সৌর, বায়ু, বায়োমাস ইত্যাদি) থেকে আসে।`
+        },
+        {
+          id: 74,
+          question: `পি-এন (p-n) জংশন ডায়োডকে বিপরীত ঝোঁকে (Reverse bias) যুক্ত করলে এর নিঃশেষিত স্তরের (Depletion layer) কী পরিবর্তন হয়?`,
+          options: [
+            `স্তরের প্রশস্ততা কমে যায় এবং প্রবাহ দ্রুত বাড়ে`,
+            `স্তরের প্রশস্ততা বেড়ে যায় এবং প্রবাহ প্রায় শূন্য হয়`,
+            `স্তরের প্রশস্ততা অপরিবর্তিত থাকে কিন্তু রোধ শূন্য হয়`,
+            `সংযোগস্থলে আধানের ঘনত্ব বৃদ্ধি পেয়ে প্রবাহ অসীম হয়`
+          ],
+          answer: 1,
+          explanation: `বিপরীত ঝোঁকে সংখ্যাগরিষ্ঠ বাহকগুলো সংযোগস্থল থেকে দূরে সরে যাওয়ায় নিঃশেষিত স্তর আরও চওড়া হয় এবং তড়িৎ প্রবাহ বাধাগ্রস্ত হয়।`
+        },
+        {
+          id: 75,
+          question: `60 m উচ্চতা থেকে একটি বস্তুকে ছেড়ে দেওয়া হলো। ভূমি থেকে কত উচ্চতায় বস্তুটির বিভব শক্তি গতিশক্তির অর্ধেক হবে?`,
+          options: [
+            `20 m`,
+            `15 m`,
+            `30 m`,
+            `40 m`
+          ],
+          answer: 0,
+          explanation: `E<sub>p</sub> = (${frac('1', '2')})E<sub>k</sub> ⇒ E<sub>k</sub> = 2E<sub>p</sub>। h উচ্চতায় h = ${frac('H', 'n + 1')} = ${frac('60', '2 + 1')} = 20 m।`
+        },
+        {
+          id: 76,
+          question: `কোনো দর্পণের বিবর্ধন m = -0.5 হলে প্রতিবিম্বটির প্রকৃতি ও আকৃতি কেমন?`,
+          options: [
+            `অবাস্তব, সোজা ও খর্বিত`,
+            `বাস্তব, উল্টো ও খর্বিত`,
+            `বাস্তব, উল্টো ও বিবর্ধিত`,
+            `অবাস্তব, উল্টো ও সমান`
+          ],
+          answer: 1,
+          explanation: `ঋণাত্মক চিহ্ন (-) বাস্তব ও উল্টো প্রতিবিম্ব নির্দেশ করে এবং |m| = 0.5 < 1 হওয়ায় প্রতিবিম্বটি বস্তুর চেয়ে ছোট (খর্বিত)।`
+        },
+        {
+          id: 77,
+          question: `দুটি তারের ব্যাস যথাক্রমে 3 mm ও 6 mm। সমান বল দিয়ে টানলে প্রথমটির প্রসারণ দ্বিতীয়টির দ্বিগুণ হয় (দৈর্ঘ্য সমান)। প্রথম তারের ইয়ং-এর গুণাঙ্ক 2 × 10<sup>11</sup> N/m<sup>2</sup> হলে দ্বিতীয় তারের ইয়ং-এর গুণাঙ্ক কত?`,
+          options: [
+            `1.0 × 10<sup>11</sup> N/m<sup>2</sup>`,
+            `2.0 × 10<sup>11</sup> N/m<sup>2</sup>`,
+            `4.0 × 10<sup>11</sup> N/m<sup>2</sup>`,
+            `0.5 × 10<sup>11</sup> N/m<sup>2</sup>`
+          ],
+          answer: 0,
+          explanation: `${frac('Y<sub>2</sub>', 'Y<sub>1</sub>')} = (${frac('3', '6')})<sup>2</sup> × 2 = (${frac('1', '4')}) × 2 = 0.5। সুতরাং Y<sub>2</sub> = 0.5 × 2 × 10<sup>11</sup> = 1.0 × 10<sup>11</sup> N/m<sup>2</sup>।`
+        },
+        {
+          id: 78,
+          question: `ফ্যারাডের তড়িৎচৌম্বক আবেশ সূত্রানুসারে, কোনো কুণ্ডলীতে আবিষ্ট তড়িচ্চালক শক্তির মান কিসের ওপর নির্ভর করে?`,
+          options: [
+            `চৌম্বক ফ্লাক্সের পরিবর্তনের হারের ওপর`,
+            `শুধুমাত্র চৌম্বক ক্ষেত্রের মানের ওপর`,
+            `তারের ঘনত্বের ওপর`,
+            `ব্যাটারির বিভবের ওপর`
+          ],
+          answer: 0,
+          explanation: `ফ্যারাডের সূত্র: আবিষ্ট তড়িচ্চালক শক্তি E ∝ ${frac('dΦ', 'dt')}, অর্থাৎ চৌম্বক ফ্লাক্স পরিবর্তনের হার যত বেশি, আবিষ্ট ভোল্টেজ তত বেশি।`
+        },
+        {
+          id: 79,
+          question: `কে পৃথিবীর ব্যাসার্ধ সঠিকভাবে পরিমাপ (measure) করেন?`,
+          options: [
+            `গ্যালিলিও`,
+            `ইরাটোস্থিনিস`,
+            `নিউটন`,
+            `আর্কিমিডিস`
+          ],
+          answer: 1,
+          explanation: `গ্রিক বিজ্ঞানী ও গণিতবিদ ইরাটোস্থিনিস (Eratosthenes) সূর্যের ছায়ার কোণ ব্যবহার করে প্রাচীনকালেই পৃথিবীর পরিধি ও ব্যাসার্ধ অত্যন্ত নিখুঁতভাবে পরিমাপ করেছিলেন।`
+        },
+        {
+          id: 80,
+          question: `একটি কাচের পাত্র 80 cm<sup>3</sup> পারদ দ্বারা পূর্ণ। একে 50°C উত্তপ্ত করলে কতটুকু পারদ উপচে পড়বে? (কাচের α = 9 × 10<sup>-6</sup> K<sup>-1</sup>, পারদের γ<sub>r</sub> = 18 × 10<sup>-5</sup> K<sup>-1</sup>)`,
+          options: [
+            `0.612 cm<sup>3</sup>`,
+            `0.720 cm<sup>3</sup>`,
+            `0.108 cm<sup>3</sup>`,
+            `0.450 cm<sup>3</sup>`
+          ],
+          answer: 0,
+          explanation: `কাচের γ<sub>g</sub> = 3α = 2.7 × 10<sup>-5</sup> K<sup>-1</sup>। আপাত প্রসারণ সহগ γ<sub>a</sub> = (18 - 2.7) × 10<sup>-5</sup> = 15.3 × 10<sup>-5</sup> K<sup>-1</sup>। উপচে পড়া পারদ ΔV<sub>a</sub> = 80 × 15.3 × 10<sup>-5</sup> × 50 = 0.612 cm<sup>3</sup>।`
+        },
+        {
+          id: 81,
+          question: `ট্রানসফরমার কেন শুধু এসি (AC) প্রবাহে কাজ করে, ডিসি (DC) প্রবাহে কাজ করে না?`,
+          options: [
+            `ডিসি প্রবাহের ভোল্টেজ ও কম্পাঙ্ক অতি নগণ্য থাকে বলে`,
+            `ডিসি প্রবাহে চৌম্বক ফ্লাক্সের পরিবর্তন হয় না বলে আবেশ ঘটে না`,
+            `ডিসি প্রবাহে মুখ্য কুণ্ডলীর রোধ অসীম হয়ে প্রবাহ বন্ধ হয় বলে`,
+            `ট্রানসফরমারের লোহার কোর ডিসি প্রবাহকে বিপরীত দিকে ঠেলে দেয় বলে`
+          ],
+          answer: 1,
+          explanation: `পারস্পরিক আবেশের জন্য সময়ের সাথে চৌম্বক ফ্লাক্সের পরিবর্তন অপরিহার্য; সমপ্রবাহ (DC) স্থির চৌম্বক ক্ষেত্র তৈরি করায় গৌণ কুণ্ডলীতে তড়িৎ আবিষ্ট হয় না।`
+        },
+        {
+          id: 82,
+          question: `একটি তরঙ্গের কম্পাঙ্ক 680 Hz এবং বায়ুতে শব্দের বেগ 340 m/s হলে তরঙ্গদৈর্ঘ্য কত?`,
+          options: [
+            `0.50 m`,
+            `2.00 m`,
+            `1.00 m`,
+            `0.25 m`
+          ],
+          answer: 0,
+          explanation: `তরঙ্গের বেগ v = fλ ⇒ তরঙ্গদৈর্ঘ্য λ = ${frac('v', 'f')} = ${frac('340', '680')} = 0.50 m।`
+        },
+        {
+          id: 83,
+          question: `তেজস্ক্রিয় রশ্মিগুলোর মধ্যে কোনটির ভেদন ক্ষমতা সবচেয়ে বেশি এবং এটি চার্জ নিরপেক্ষ?`,
+          options: [
+            `আলফা (α) রশ্মি`,
+            `বিটা (β) রশ্মি`,
+            `গামা (γ) রশ্মি`,
+            `ক্যাথোড রশ্মি`
+          ],
+          answer: 2,
+          explanation: `গামা (γ) রশ্মি হলো উচ্চ শক্তির তড়িৎচৌম্বক তরঙ্গ; এর কোনো ভর বা আধান নেই এবং এর ভেদন ক্ষমতা আলফা ও বিটা রশ্মির চেয়ে অনেক বেশি।`
+        },
+        {
+          id: 84,
+          question: `বায়ুর সাপেক্ষে কাচের প্রতিসরাঙ্ক 1.5 এবং হীরার প্রতিসরাঙ্ক 2.4। হীরার মধ্যে আলোর বেগ কত এবং কাচ থেকে বায়ুতে যাওয়ার ক্ষেত্রে সংকট কোণ প্রায় কত?`,
+          options: [
+            `1.25 × 10<sup>8</sup> m/s, 41.81°`,
+            `2.00 × 10<sup>8</sup> m/s, 48.59°`,
+            `1.25 × 10<sup>8</sup> m/s, 48.59°`,
+            `1.50 × 10<sup>8</sup> m/s, 41.81°`
+          ],
+          answer: 0,
+          explanation: `হীরায় বেগ v = ${frac('3 × 10<sup>8</sup>', '2.4')} = 1.25 × 10<sup>8</sup> m/s। কাচ থেকে বায়ুতে sin θ<sub>c</sub> = ${frac('1', '1.5')} = 0.6667 ⇒ θ<sub>c</sub> ≈ 41.81°।`
+        },
+        {
+          id: 85,
+          question: `কোনো বস্তুর ত্বরণ ঋণাত্মক (মন্দন) হওয়া সত্ত্বেও বস্তুটির দ্রুতি বাড়তে পারে—এই উক্তিটি কখন সত্য হবে?`,
+          options: [
+            `কখনোই সত্য নয়`,
+            `যখন বেগ ও ত্বরণ উভয়ই ঋণাত্মক (একই বিপরীত দিকে) হয়`,
+            `যখন বস্তু বৃত্তাকার পথে চলে`,
+            `যখন বেগ ধনাত্মক ও ত্বরণ ঋণাত্মক হয়`
+          ],
+          answer: 1,
+          explanation: `একটি নির্দিষ্ট দিককে ধনাত্মক ধরলে, বস্তুটি বিপরীত দিকে চলার সময় (ঋণাত্মক বেগ) যদি ত্বরণও ওই একই ঋণাত্মক দিকে হয়, তবে দ্রুতি বাড়বে।`
+        },
+        {
+          id: 86,
+          question: `3 C এবং 27 C দুটি আধান পরস্পর থেকে 8 m দূরে অবস্থিত। এদের সংযোগ রেখার ওপর 3 C থেকে কত দূরে তড়িৎ প্রাবল্য শূন্য হবে?`,
+          options: [
+            `2 m`,
+            `4 m`,
+            `6 m`,
+            `1.5 m`
+          ],
+          answer: 0,
+          explanation: `সমধর্মী আধান হওয়ায় শূন্য বিন্দু ভেতরে হবে: ${frac('3', 'x<sup>2</sup>')} = ${frac('27', '(8 - x)<sup>2</sup>')} ⇒ ${frac('1', 'x')} = ${frac('3', '8 - x')} ⇒ 3x = 8 - x ⇒ 4x = 8 ⇒ x = 2 m।`
+        },
+        {
+          id: 87,
+          question: `একটি বদ্ধ গাড়ির ভেতরে বসে থাকা যাত্রী গাড়ির ভেতরের দেয়ালে ধাক্কা দিয়ে গাড়িটিকে সামনে চালাতে পারেন না কেন?`,
+          options: [
+            `রাস্তা ও চাকার মধ্যবর্তী স্থিতি ঘর্ষণের মান অসীম থাকে বলে`,
+            `ধাক্কা বল অভ্যন্তরীণ বল হওয়ায় লব্ধি বাহ্যিক বল শূন্য হয় বলে`,
+            `গাড়ির জড়তার ভ্রামক যাত্রীর ভরের তুলনায় অত্যন্ত বেশি বলে`,
+            `গাড়ির ভেতরের বায়ুচাপ ধাক্কা বলকে বিপরীত দিকে প্রশমিত করে বলে`
+          ],
+          answer: 1,
+          explanation: `যাত্রী ও গাড়ি একই সিস্টেমের অংশ হওয়ায় ভেতরের ক্রিয়া-প্রতিক্রিয়া পরস্পরকে নাকচ করে; ত্বরণ সৃষ্টির জন্য রাস্তার মতো বাহ্যিক বলের প্রয়োজন।`
+        },
+        {
+          id: 88,
+          question: `চারটি সমান রোধকে একবার শ্রেণিতে এবং একবার সমান্তরালে একই ভোল্টেজের উৎসে যুক্ত করলে উৎপন্ন ক্ষমতার অনুপাত (P<sub>s</sub> : P<sub>p</sub>) কত হবে?`,
+          options: [
+            `1 : 16`,
+            `16 : 1`,
+            `1 : 4`,
+            `4 : 1`
+          ],
+          answer: 0,
+          explanation: `শ্রেণিতে R<sub>s</sub> = 4R, সমান্তরালে R<sub>p</sub> = ${frac('R', '4')}। একই ভোল্টেজে ${frac('P<sub>s</sub>', 'P<sub>p</sub>')} = ${frac('R<sub>p</sub>', 'R<sub>s</sub>')} = ${frac('R/4', '4R')} = ${frac('1', '16')}।`
+        },
+        {
+          id: 89,
+          question: `হাতপাখা চালালে বা ভেজা শরীরে বাতাস লাগলে ঠান্ডা অনুভূত হয় কেন?`,
+          options: [
+            `গতিশীল বাতাসের অণুগুলোর নিজস্ব তাপমাত্রা শরীরের চেয়ে কম থাকে বলে`,
+            `ঘাম বা পানি বাষ্পীভূত হওয়ার সময় শরীর থেকে সুপ্ততাপ শোষণ করে বলে`,
+            `বায়ুপ্রবাহ ত্বকের উপরিভাগের ঘর্ষণ কমিয়ে তাপ উৎপাদন বন্ধ করে বলে`,
+            `বাতাসের সংস্পর্শে ত্বকের তাপ পরিবাহিতা হঠাৎ বৃদ্ধি পায় বলে`
+          ],
+          answer: 1,
+          explanation: `বাষ্পায়নের জন্য প্রয়োজনীয় সুপ্ততাপ ত্বক ও আশেপাশের বায়ু থেকে সংগৃহীত হওয়ায় শরীর শীতল হয়।`
+        },
+        {
+          id: 90,
+          question: `একটি স্লাইড ক্যালিপার্সের ভার্নিয়ার স্কেলের ৫০ ঘর মূল স্কেলের ৪৯ ঘরের সমান (১ মূল স্কেল ঘর = 1 mm)। এর সাহায্যে একটি ঘনকের বাহু মাপায় 3% ত্রুটি হলে ঘনকটির আয়তন নির্ণয়ে শতকরা আপেক্ষিক ত্রুটি ও ভার্নিয়ার ধ্রুবক কত?`,
+          options: [
+            `9%, 0.02 mm`,
+            `6%, 0.02 mm`,
+            `9%, 0.04 mm`,
+            `3%, 0.02 mm`
+          ],
+          answer: 0,
+          explanation: `ভার্নিয়ার ধ্রুবক VC = ${frac('50 - 49', '50')} × 1 mm = 0.02 mm। আয়তন V = a<sup>3</sup> হওয়ায় শতকরা ত্রুটি ≈ 3 × 3% = 9%।`
+        },
+        {
+          id: 91,
+          question: `রাফিয়া 15 cm তরঙ্গদৈর্ঘ্যের শব্দ তৈরি করে 10 m/s বেগে প্রতিফলকের উল্টো দিকে দৌড়ে 0.5 s পর প্রতিধ্বনি শোনে। সে যদি প্রতিফলকের দিকে একই বেগে দৌড়াত, তবে প্রতিধ্বনি শোনার সময়ের কী হতো?`,
+          options: [
+            `সময় আরও বেশি লাগত এবং প্রতিধ্বনি আরও স্পষ্ট হতো`,
+            `সময় কম লাগত এবং t ≥ 0.1 s হলে তবেই প্রতিধ্বনি শোনা যেত`,
+            `শব্দের তরঙ্গদৈর্ঘ্য ও কম্পাঙ্ক উভয়ই অর্ধেক হয়ে যেত`,
+            `বাতাসে শব্দের বেগ 10 m/s পরিমাণ বৃদ্ধি পেত`
+          ],
+          answer: 1,
+          explanation: `প্রতিফলকের দিকে দৌড়ালে প্রতিফলিত শব্দকে কম দূরত্ব অতিক্রম করতে হয়, ফলে প্রতিধ্বনি শোনার সময় কমে যায় (তবে শ্রবণানুভূতির স্থায়িত্বকাল 0.1 s-এর বেশি না হলে আলাদা প্রতিধ্বনি শোনা যাবে না)।`
+        },
+        {
+          id: 92,
+          question: `একটি ট্রেন স্থির অবস্থান থেকে 2 m/s<sup>2</sup> ত্বরণে যাত্রা করে কিছুক্ষণ পর 4 m/s<sup>2</sup> মন্দনে থেমে যায়। মোট সময় 18 s হলে ট্রেনটি সর্বোচ্চ কত বেগে চলেছিল?`,
+          options: [
+            `24 m/s`,
+            `18 m/s`,
+            `36 m/s`,
+            `12 m/s`
+          ],
+          answer: 0,
+          explanation: `v = 2t<sub>1</sub> = 4t<sub>2</sub> ⇒ t<sub>1</sub> = 2t<sub>2</sub>। যেহেতু t<sub>1</sub> + t<sub>2</sub> = 18 s, তাই t<sub>2</sub> = 6 s, t<sub>1</sub> = 12 s এবং v = 2 × 12 = 24 m/s।`
+        },
+        {
+          id: 93,
+          question: `অপটিক্যাল ফাইবারের ভেতর দিয়ে আলোক সংকেত বাঁকা পথেও বাইরে বেরিয়ে না গিয়ে বহুদূর পর্যন্ত পৌঁছায় কোন নীতির কারণে?`,
+          options: [
+            `আলোর বিচ্ছুরণ ও ব্যতিচার`,
+            `আলোর পূর্ণ অভ্যন্তরীণ প্রতিফলন`,
+            `আলোর অপবর্তন ও প্রতিসরণ`,
+            `আলোর সমবর্তন ও বিক্ষেপণ`
+          ],
+          answer: 1,
+          explanation: `ফাইবারের ভেতরের কোরের প্রতিসরাঙ্ক বাইরের ক্ল্যাডিং-এর চেয়ে বেশি হওয়ায় আলো ক্রান্তি কোণের চেয়ে বড় কোণে আপতিত হয়ে বারবার পূর্ণ অভ্যন্তরীণ প্রতিফলিত হয়।`
+        },
+        {
+          id: 94,
+          question: `70 kg ভরের একজন ব্যক্তি 3 m/s<sup>2</sup> ত্বরণে ওপরের দিকে ওঠা একটি লিফটের মেঝেতে কত বল প্রয়োগ করবেন? (g = 9.8 m/s<sup>2</sup>)`,
+          options: [
+            `896 N`,
+            `476 N`,
+            `686 N`,
+            `210 N`
+          ],
+          answer: 0,
+          explanation: `লিফট ওপরে উঠলে প্রতিক্রিয়া বল R = m(g + a) = 70 × (9.8 + 3) = 70 × 12.8 = 896 N।`
+        },
+        {
+          id: 95,
+          question: `220 V-100 W এবং 220 V-60 W এর দুটি বাল্বকে শ্রেণি সমবায়ে 220 V লাইনে যুক্ত করলে কোন বাল্বটি বেশি উজ্জ্বল হয়ে জ্বলবে?`,
+          options: [
+            `100 W বাল্বটি`,
+            `60 W বাল্বটি`,
+            `উভয়ই সমান উজ্জ্বল হবে`,
+            `কোনোটিই জ্বলবে না`
+          ],
+          answer: 1,
+          explanation: `60 W বাল্বের রোধ বেশি। শ্রেণি সমবায়ে উভয়ের মধ্য দিয়ে একই প্রবাহ (I) যায়; তাই P = I<sup>2</sup>R সূত্রানুসারে বেশি রোধের 60 W বাল্বটি বেশি শক্তি ব্যয় করে বেশি উজ্জ্বলভাবে জ্বলবে।`
+        },
+        {
+          id: 96,
+          question: `একটি কূপের গভীরতা 12 m এবং ব্যাস 2 m। কূপটি পানিপূর্ণ থাকলে 75% কর্মদক্ষতার একটি পাম্প কত মিনিটে কূপটিকে সম্পূর্ণ পানিশূন্য করতে পারবে? (পাম্পের ক্ষমতা 3 kW, g = 9.8 m/s<sup>2</sup>)`,
+          options: [
+            `16.43 মিনিট`,
+            `12.32 মিনিট`,
+            `21.90 মিনিট`,
+            `8.22 মিনিট`
+          ],
+          answer: 0,
+          explanation: `আয়তন V = π × 1<sup>2</sup> × 12 ≈ 37.699 m<sup>3</sup> ⇒ ভর m = 37699 kg। গড় উচ্চতা h<sub>avg</sub> = 6 m। কাজ W = 37699 × 9.8 × 6 ≈ 2.217 × 10<sup>6</sup> J। কার্যকর ক্ষমতা = 3000 × 0.75 = 2250 W। সময় t = ${frac('2216700', '2250')} ≈ 985.2 s ≈ 16.43 মিনিট।`
+        },
+        {
+          id: 97,
+          question: `বৈদ্যুতিক মোটরের আর্মেচারকে অবিরাম একই দিকে ঘোরানোর জন্য কোন অংশটি প্রবাহের দিক পরিবর্তন করে দেয়?`,
+          options: [
+            `স্থায়ী চুম্বকীয় ক্ষেত্র`,
+            `কম্যুটেটর বা বিভক্ত বলয়`,
+            `উচ্চধাপী ট্রান্সফরমার`,
+            `কার্বন ব্রাশ ও শান্ট রোধ`
+          ],
+          answer: 1,
+          explanation: `প্রতি অর্ধঘূর্ণন পরপর কম্যুটেটর আর্মেচার কুণ্ডলীতে প্রবাহের দিক উল্টে দেয়, ফলে ঘূর্ণন একই দিকে অব্যাহত থাকে।`
+        },
+        {
+          id: 98,
+          question: `8 kg ভরের একটি বস্তুকে 1000 kg/m<sup>3</sup> ঘনত্বের পানিতে নিমজ্জিত করলে বস্তুটির ওপর প্লবতা কত হবে? (বস্তুর ঘনত্ব 16000 kg/m<sup>3</sup>, g = 9.8 m/s<sup>2</sup>)`,
+          options: [
+            `4.90 N`,
+            `78.40 N`,
+            `9.80 N`,
+            `2.45 N`
+          ],
+          answer: 0,
+          explanation: `বস্তুর আয়তন V = ${frac('8', '16000')} = 5 × 10<sup>-4</sup> m<sup>3</sup>। প্লবতা F<sub>B</sub> = Vρg = 5 × 10<sup>-4</sup> × 1000 × 9.8 = 4.90 N।`
+        },
+        {
+          id: 99,
+          question: `একটি বস্তুকে স্থির অবস্থা থেকে বিনা বাধায় পড়তে দিলে প্রথম ও দ্বিতীয় সেকেন্ডে অতিক্রান্ত দূরত্বের অনুপাত কত?`,
+          options: [
+            `1 : 2`,
+            `1 : 4`,
+            `1 : 3`,
+            `2 : 3`
+          ],
+          answer: 2,
+          explanation: `t-তম সেকেন্ডে অতিক্রান্ত দূরত্ব s<sub>t</sub> = ${frac('1', '2')}g(2t - 1)। তাই ১ম ও ২য় সেকেন্ডে দূরত্বের অনুপাত 1 : 3।`
+        },
+        {
+          id: 100,
+          question: `10.5 g/cm<sup>3</sup> ঘনত্বের একটি রুপার পাতের তাপমাত্রা 100°C বাড়ালে এর ঘনত্ব প্রায় কত হবে? (রুপার দৈর্ঘ্য প্রসারণ সহগ α = 19 × 10<sup>-6</sup> K<sup>-1</sup>)`,
+          options: [
+            `10.44 g/cm<sup>3</sup>`,
+            `10.56 g/cm<sup>3</sup>`,
+            `10.25 g/cm<sup>3</sup>`,
+            `10.48 g/cm<sup>3</sup>`
+          ],
+          answer: 0,
+          explanation: `γ = 3α = 57 × 10<sup>-6</sup> K<sup>-1</sup>। ρ' = ${frac('10.5', '1 + 57 × 10<sup>-6</sup> × 100')} = ${frac('10.5', '1.0057')} ≈ 10.44 g/cm<sup>3</sup>।`
+        }
       ]
 };
 
@@ -1494,7 +2740,7 @@ function renderNativeAnswerScriptHtml(record, appId, backActionJs){
           badge = '<span class="badge" style="background:rgba(16,185,129,.2);color:#6ee7b7">সঠিক (+1.00)</span>';
           borderCol = 'rgba(16,185,129,.4)';
         } else if(item.status === 'wrong'){
-          badge = '<span class="badge" style="background:rgba(239,68,68,.2);color:#fca5a5">ভুল (-0.25)</span>';
+          badge = `<span class="badge" style="background:rgba(239,68,68,.2);color:#fca5a5">${appId === 'ssc-physics-100-rpo' ? 'ভুল' : 'ভুল (-0.25)'}</span>`;
           borderCol = 'rgba(239,68,68,.4)';
         }
 
@@ -1529,7 +2775,7 @@ function renderNativeAnswerScriptHtml(record, appId, backActionJs){
     <div class="topbar">
       <div>
         <div class="glow-item-title">📋 উত্তরপত্র — ${String(record.studentName||'').replace(/</g,'&lt;')}</div>
-        <div style="font-size:12px;color:#ffd166;margin-top:2px">মোট প্রাপ্ত নম্বর: ${Number(record.score||0).toFixed(2)} / 50</div>
+        <div style="font-size:12px;color:#ffd166;margin-top:2px">মোট প্রাপ্ত নম্বর: ${Number(record.score||0).toFixed(2)} / ${allItems.length || (appId === 'ssc-physics-100-rpo' ? 100 : 50)}</div>
       </div>
       <button type="button" class="btn btn-glass btn-sm" onclick="${backActionJs}">← ফিরে যান</button>
     </div>
@@ -1555,10 +2801,14 @@ async function verifyEndedEmailInPortal(){
   }
   if(btn){ btn.disabled = true; btn.textContent = "যাচাই হচ্ছে..."; }
   try{
-    const fullText = ((activeExam.title || "") + " " + pathNames(path).join(" ") + " " + (activeExam.url || "")).toLowerCase();
-    const isMath = /(math|গণিত|ত্রিকোণমিতি|ch\s*7|অধ্যায়\s*৭|অধ্যায়\s*৭)/i.test(fullText);
-    const primaryAppId = isMath ? "hsc-math1-ch7-rpo" : "hsc-physics1-ch10-rpo";
-    const secondaryAppId = isMath ? "hsc-physics1-ch10-rpo" : "hsc-math1-ch7-rpo";
+    const allExams = collectAllPortalExams();
+    const examEntry = activeExam.id ? allExams.find(e => e.item.id === activeExam.id) : null;
+    const segId = examEntry ? examEntry.segId : (path[0] || "");
+    const fullText = examEntry
+      ? examEntry.fullText
+      : ((activeExam.title || "") + " " + pathNames(path).join(" ") + " " + (activeExam.url || "")).toLowerCase();
+    const detected = detectAppIdFromText(fullText, segId, examEntry ? examEntry.titleText : ((activeExam.title || "") + " " + pathNames(path).join(" ")));
+    const primaryAppId = detected || (segId === "seg_ssc" ? "ssc-physics-100-rpo" : "hsc-physics1-ch10-rpo");
 
     const queryByEmail = async (appId) => {
       const qUrl = `https://firestore.googleapis.com/v1/projects/${FB_PROJECT}/databases/(default)/documents/artifacts/${appId}/public/data:runQuery`;
@@ -1591,9 +2841,8 @@ async function verifyEndedEmailInPortal(){
       return null;
     };
 
-    const [m1, m2] = await Promise.all([queryByEmail(primaryAppId), queryByEmail(secondaryAppId)]);
-    const match = m1 || m2;
-    const matchedAppId = m1 ? primaryAppId : secondaryAppId;
+    const match = await queryByEmail(primaryAppId);
+    const matchedAppId = primaryAppId;
     if(match){
       const base = normalizeUrl(activeExam.url);
       const sep = base.includes("?") ? "&" : "?";
@@ -1612,23 +2861,164 @@ async function verifyEndedEmailInPortal(){
 }
 
 
-function openResultsModal(examItemId){
-  const modal = document.getElementById("resultsModal");
+let resPath = [];
+let resSelectedItemId = "";
+
+function countExamsInNode(n){
+  let c = (n.items || []).filter(i => i.type === "exam").length;
+  (n.subsegments || []).forEach(sub => { c += countExamsInNode(sub); });
+  return c;
+}
+
+function selectResExam(itemId){
+  resSelectedItemId = itemId;
+  const allExams = collectAllPortalExams();
+  const entry = allExams.find(e => e.item.id === itemId);
   const sel = document.getElementById("resSubjectSelect");
   const urlInp = document.getElementById("resExamUrlInput");
-  if(examItemId){
-    const loc = locate(examItemId);
-    if(loc && loc.n){
-      const t = (loc.n.title || "") + " " + pathNames(path).join(" ");
-      if(/math|গণিত|ত্রিকোণমিতি|7|৭/i.test(t)) sel.value = "hsc-math1-ch7-rpo";
-      else if(/phys|পদার্থ|গ্যাস|10|১০/i.test(t)) sel.value = "hsc-physics1-ch10-rpo";
-      if(urlInp) urlInp.value = loc.n.url || "";
+  const bar = document.getElementById("resSelectedExamBar");
+  if(entry){
+    const appId = detectAppIdFromText(entry.fullText, entry.segId, entry.titleText) || (entry.segId === "seg_ssc" ? "ssc-physics-100-rpo" : "hsc-physics1-ch10-rpo");
+    if(sel) sel.value = appId;
+    if(urlInp) urlInp.value = entry.item.url || "";
+    if(bar){
+      const trailStr = [entry.segName, entry.subTrail, entry.item.title].filter(Boolean).join(" › ");
+      bar.style.display = "block";
+      bar.textContent = "📝 নির্বাচিত এক্সাম: " + trailStr;
     }
-  } else if(urlInp) {
-    urlInp.value = findMatchingExamUrlForSubject(sel.value) || "";
   }
-  modal.classList.add("active");
+  renderResFolderNav();
   loadCloudResults(true);
+}
+
+function resEnterNode(nodeId){
+  resPath.push(nodeId);
+  resSelectedItemId = "";
+  const cur = findNode(resPath);
+  const exams = cur ? (cur.items || []).filter(i => i.type === "exam") : [];
+  const subs = cur ? (cur.subsegments || []) : [];
+  if(exams.length === 1 && subs.length === 0){
+    selectResExam(exams[0].id);
+    return;
+  }
+  clearResSelection();
+  renderResFolderNav();
+}
+
+function resJumpTo(idx){
+  resPath = idx < 0 ? [] : resPath.slice(0, idx + 1);
+  resSelectedItemId = "";
+  const cur = resPath.length ? findNode(resPath) : null;
+  const exams = cur ? (cur.items || []).filter(i => i.type === "exam") : [];
+  const subs = cur ? (cur.subsegments || []) : [];
+  if(exams.length === 1 && subs.length === 0){
+    selectResExam(exams[0].id);
+    return;
+  }
+  clearResSelection();
+  renderResFolderNav();
+}
+
+function resGoBack(){
+  if(resPath.length){
+    resPath.pop();
+    resSelectedItemId = "";
+    clearResSelection();
+    renderResFolderNav();
+  }
+}
+
+function clearResSelection(){
+  fetchedResults = [];
+  const sel = document.getElementById("resSubjectSelect");
+  if(sel) sel.value = "";
+  const urlInp = document.getElementById("resExamUrlInput");
+  if(urlInp) urlInp.value = "";
+  const bar = document.getElementById("resSelectedExamBar");
+  if(bar) bar.style.display = "none";
+  const statusEl = document.getElementById("resCloudStatus");
+  if(statusEl){
+    statusEl.style.color = "#ffd166";
+    statusEl.textContent = "ওপরের ফোল্ডার থেকে এক্সাম নির্বাচন করুন";
+  }
+  const tbody = document.getElementById("resTableBody");
+  if(tbody){
+    tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;padding:24px;color:#94a3b8">ওপরের ফোল্ডার ও সাব-ফোল্ডার থেকে একটি এক্সাম নির্বাচন করুন।</td></tr>';
+  }
+}
+
+function renderResFolderNav(){
+  const bcEl = document.getElementById("resBreadcrumb");
+  const backBtn = document.getElementById("resBackBtn");
+  const listEl = document.getElementById("resFolderList");
+  if(!bcEl || !listEl) return;
+
+  let bcHtml = `<span style="cursor:pointer;color:#7dd3fc" onclick="resJumpTo(-1)">🏠 সব সেগমেন্ট</span>`;
+  let tp = [];
+  for(let i = 0; i < resPath.length; i++){
+    tp.push(resPath[i]);
+    const node = findNode(tp);
+    if(!node) break;
+    bcHtml += ` › <span style="cursor:pointer;color:#e2e8f0" onclick="resJumpTo(${i})">${String(node.name||'').replace(/</g,'&lt;')}</span>`;
+  }
+  bcEl.innerHTML = bcHtml;
+  if(backBtn) backBtn.style.display = resPath.length ? "inline-flex" : "none";
+
+  let html = "";
+  if(resPath.length === 0){
+    html = (data.segments || []).map(seg => {
+      const cnt = countExamsInNode(seg);
+      return `<button type="button" class="btn btn-glass btn-sm" style="border-color:rgba(56,189,248,.35)" onclick="resEnterNode('${seg.id}')">📘 ${String(seg.name||'').replace(/</g,'&lt;')}${cnt ? ` <span style="opacity:.75">(${cnt})</span>` : ''}</button>`;
+    }).join("");
+  } else {
+    const cur = findNode(resPath);
+    if(cur){
+      const subsHtml = (cur.subsegments || []).map(sub => {
+        const cnt = countExamsInNode(sub);
+        return `<button type="button" class="btn btn-glass btn-sm" style="border-color:rgba(255,255,255,.2)" onclick="resEnterNode('${sub.id}')">📁 ${String(sub.name||'').replace(/</g,'&lt;')}${cnt ? ` <span style="opacity:.75">(${cnt})</span>` : ''}</button>`;
+      }).join("");
+      const examsHtml = (cur.items || []).filter(i => i.type === "exam").map(it => {
+        const active = it.id === resSelectedItemId;
+        const st = active
+          ? "background:rgba(249,115,22,.28);border:1.5px solid #f97316;color:#fff"
+          : "background:rgba(16,185,129,.14);border:1px solid rgba(16,185,129,.45);color:#a7f3d0";
+        return `<button type="button" class="btn btn-sm" style="${st}" onclick="selectResExam('${it.id}')">📝 ${String(it.title||'Exam').replace(/</g,'&lt;')}</button>`;
+      }).join("");
+      html = subsHtml + examsHtml;
+    }
+  }
+  if(!html){
+    html = `<span style="font-size:12px;color:#94a3b8">এই ফোল্ডারে কোনো সাব-ফোল্ডার বা এক্সাম নেই।</span>`;
+  }
+  listEl.innerHTML = html;
+}
+
+function openResultsModal(examItemId){
+  const modal = document.getElementById("resultsModal");
+  resPath = [...path];
+  resSelectedItemId = "";
+  const searchInp = document.getElementById("resSearchInput");
+  if(searchInp) searchInp.value = "";
+  modal.classList.add("active");
+
+  if(examItemId){
+    const allExams = collectAllPortalExams();
+    const entry = allExams.find(e => e.item.id === examItemId);
+    if(entry){
+      resPath = [...entry.nodePath];
+      selectResExam(examItemId);
+      return;
+    }
+  }
+
+  const cur = resPath.length ? findNode(resPath) : null;
+  const exams = cur ? (cur.items || []).filter(i => i.type === "exam") : [];
+  if(exams.length === 1){
+    selectResExam(exams[0].id);
+    return;
+  }
+  clearResSelection();
+  renderResFolderNav();
 }
 
 function closeResultsModal(){
@@ -1637,6 +3027,7 @@ function closeResultsModal(){
 
 async function loadCloudResults(keepUrl){
   const appId = document.getElementById("resSubjectSelect").value;
+  if(!appId){ clearResSelection(); return; }
   const urlInp = document.getElementById("resExamUrlInput");
   if(!keepUrl && urlInp){
     urlInp.value = findMatchingExamUrlForSubject(appId) || "";
@@ -1736,7 +3127,7 @@ function openStudentScriptFromPortal(devEnc, emailEnc){
         const col = r.status==="correct" ? "#6ee7b7" : (r.status==="wrong" ? "#fca5a5" : "#ffd166");
         return `<div style="padding:6px 10px;border-radius:8px;background:rgba(255,255,255,.05);font-size:12.5px;color:${col}">প্রশ্ন ${i+1}: উত্তর <b>${u}</b> | সঠিক <b>${c}</b></div>`;
       }).join("");
-      document.getElementById("shareModalTitle").textContent = `📋 ${rec.studentName} (${Number(rec.score||0).toFixed(2)} / 50)`;
+      document.getElementById("shareModalTitle").textContent = `📋 ${rec.studentName} (${Number(rec.score||0).toFixed(2)} / ${rec.responses.length || 50})`;
       document.getElementById("shareModalDesc").textContent = "এই বিষয়ের এক্সাম লিংক পোর্টালে যোগ না থাকায় সংক্ষিপ্ত উত্তরপত্র দেখানো হচ্ছে:";
       document.getElementById("shareLinkDisplay").innerHTML = `<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:6px;max-height:280px;overflow-y:auto">${rows}</div>`;
       document.getElementById("shareModal").classList.add("active");
